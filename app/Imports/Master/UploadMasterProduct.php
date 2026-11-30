@@ -11,6 +11,14 @@ use Maatwebsite\Excel\Concerns\WithCalculatedFormulas;
 
 class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedFormulas
 {
+    private $betsColumns = [
+        'min_be_d', 'toleransi_be_d', 'max_be_d',
+        'min_be_exp', 'toleransi_be_exp', 'max_be_exp',
+        'min_be_e', 'toleransi_be_e', 'max_be_e',
+        'min_ts_d1', 'toleransi_ts_d1', 'max_ts_d1',
+        'min_ts_d2', 'toleransi_ts_d2', 'max_ts_d2',
+        'min_ts_l', 'toleransi_ts_l', 'max_ts_l',
+    ];
 
     public function model(array $row)
     {
@@ -37,6 +45,11 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
         $marking_wt = strtoupper($row['marking_wt'] ?? '');
         $avg_wt = strtoupper($row['avg_wt'] ?? '');
         $max_wt = strtoupper($row['max_wt'] ?? '');
+
+        $extra = [];
+        foreach ($this->betsColumns as $col) {
+            $extra[$col] = ($row[$col] ?? '') === '' ? null : $row[$col];
+        }
 
         // Check if a record with the same seri, join, ukuran, marking exists
         $existingProduct = MasterProduct::where([
@@ -70,6 +83,7 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'marking_wt' => $marking_wt,
             'avg_wt' => $avg_wt,
             'max_wt' => $max_wt,
+        ] + $extra + [
             'user_id' => auth()->user()->id,
             'created_at'=>date('Y-m-d H:i:s')
         ]]);
@@ -95,6 +109,7 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'marking_wt' => $marking_wt,
             'avg_wt' => $avg_wt,
             'max_wt' => $max_wt,
+        ] + $extra + [
             'user_id' => auth()->user()->id,
             'created_at'=>date('Y-m-d H:i:s')
         ]);

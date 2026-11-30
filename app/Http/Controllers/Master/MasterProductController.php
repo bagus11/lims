@@ -14,6 +14,15 @@ use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 class MasterProductController extends Controller
 {
+    private $betsColumns = [
+        'min_be_d', 'toleransi_be_d', 'max_be_d',
+        'min_be_exp', 'toleransi_be_exp', 'max_be_exp',
+        'min_be_e', 'toleransi_be_e', 'max_be_e',
+        'min_ts_d1', 'toleransi_ts_d1', 'max_ts_d1',
+        'min_ts_d2', 'toleransi_ts_d2', 'max_ts_d2',
+        'min_ts_l', 'toleransi_ts_l', 'max_ts_l',
+    ];
+
     function index() {
         return view('master.master_product.master_product-index');
     }
@@ -52,23 +61,23 @@ class MasterProductController extends Controller
 
     function downloadFormatCsvMasterProduct()
     {
-        $headers = [
+        $headers = array_merge([
             'seri','join','ukuran','marking','berat_pcs','berat','kode_ts','kode_ts_2',
             'kode_be','kode_be_2','marking_2','formula','min_od','toleransi_od','marking_od',
             'avg_od','max_od','min_wt','toleransi_wt','marking_wt','avg_wt','max_wt'
-        ];
+        ], $this->betsColumns);
 
         $rows = [
-            [
+            array_merge([
                 'PVC 1"','SOCKET','32 MM','A','0.5','1.2','TS-001','REV A',
                 'BE-100','REV B','MARKING A','A + B','31.8','0.2','31.8 ± 0.2',
                 '31.9','32.0','2.0','0.1','2.0 ± 0.1','2.0','2.1'
-            ],
-            [
+            ], ['63','0.3','63.3','63','0.3','63.3','63','0.3','63.3','63','0.3','63.3','63','0.3','63.3','63','10','73']),
+            array_merge([
                 'PVC 2"','SPIGOT','63 MM','B','1.8','3.5','TS-002','',
                 'BE-200','','MARKING B','C + D','62.5','0.3','62.5 ± 0.3',
                 '62.7','62.9','3.0','0.2','3.0 ± 0.2','3.1','3.2'
-            ],
+            ], array_fill(0, 18, '')),
         ];
 
         $fileName = 'format_master_product_' . date('YmdHis') . '.csv';
@@ -114,6 +123,9 @@ class MasterProductController extends Controller
                 'avg_wt' => $request->detail_average_wt ==null ?'' : $request->detail_average_wt,
                 'updated_at'=>date('Y-m-d H:i:s')
             ];
+            foreach ($this->betsColumns as $col) {
+                $post[$col] = $request->input('detail_' . $col);
+            }
             $post_log=[
                 'seri' => $detail->seri,
                 'join' => $detail->join,
@@ -138,6 +150,9 @@ class MasterProductController extends Controller
                 'user_id' => auth()->user()->id,
                 'created_at'=>date('Y-m-d H:i:s')
             ];
+            foreach ($this->betsColumns as $col) {
+                $post_log[$col] = $request->input('detail_' . $col);
+            }
             DB::transaction(function() use($post,$post_log,$request) {
               MasterProduct::find($request->id)->update($post);
               LogMasterProduct::create($post_log);
