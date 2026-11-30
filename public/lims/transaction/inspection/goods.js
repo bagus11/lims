@@ -480,6 +480,9 @@ $(document).on('change input', '.bets_value', function () {
             // pipa; sembunyikan section pipa (General/Detail/Material/WT/Eval)
             // agar tidak menampilkan baris kosong.
             $('.js-pipe-section').toggle(response.detail != null)
+            // Fieldset Approval hanya dipakai dari dashboard (inbox approver);
+            // di halaman Goods containernya selalu hidden -> sembunyikan shell-nya.
+            $('#ig_approval_container').closest('fieldset').toggle(!$('#ig_approval_container').prop('hidden'))
 
             if (response.detail) {
                 $('#label_inspector').html(response.detail.inspector ? ': ' + escapeHtml(response.detail.inspector_relation.name) : ': ')
