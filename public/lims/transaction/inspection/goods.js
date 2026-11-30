@@ -688,6 +688,8 @@ $(document).on('change input', '.bets_value', function () {
             window.open(`exportInspectionGoodProgress/${detail_code}`, '_blank');
         } else if (type == 2) {
             window.open(`exportInspectionGoodProgressExcel/${detail_code}`, '_blank');
+        } else if (type == 3) {
+            window.open(`exportInspectionGoodBets/${detail_code}`, '_blank');
         } else {
             toastr['warning']('Pilih tipe file dulu')
         }

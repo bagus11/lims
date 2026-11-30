@@ -170,4 +170,26 @@ class InspectionGoodsBetsTest extends TestCase
         $this->assertCount(1, $list['data']);
         $this->assertCount(2, $list['logs'][$bets->inspection_sub_detail]); // created + updated
     }
+
+    public function test_bets_report_pdf_streams()
+    {
+        [$approvalHeader, $machine, $creator] = $this->fixtures();
+        $this->actingAs($creator);
+        $product = MasterProduct::create(array_merge($this->legacyMasterProductDefaults(), [
+            'seri' => 'S-6,3', 'join' => 'TEST', 'ukuran' => '63 MM', 'marking' => 'TEST-BETS-RPT',
+            'user_id' => $creator->id, 'min_be_d' => '63', 'max_be_d' => '63.3',
+            'min_be_exp' => '77', 'max_be_exp' => '77.3', 'min_be_e' => '115', 'max_be_e' => '120',
+        ]));
+        $code = $this->postJson(route('addInspectionGoodsHeader'), ['location_id' => $approvalHeader->location])
+            ->assertOk()->json('data.inspection_code');
+        $detail = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 1)->firstOrFail();
+        $this->postJson(route('addInspectionGoodsBets'), [
+            'detail_inspection_code_id' => $detail->detail_inspection_code,
+            'bets_type' => BetsSpec::TYPE_BE, 'product' => $product->id,
+            'machine_id' => $machine->id, 'inspector' => $creator->id, 'p1_r1_1' => 64.5,
+        ])->assertOk();
+
+        $this->get('exportInspectionGoodBets/' . str_replace('/', '_', $detail->detail_inspection_code))
+            ->assertOk();
+    }
 }

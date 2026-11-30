@@ -802,6 +802,63 @@ class GoodsController extends Controller
             $mpdf->Output('LIMS_Inspection_Goods_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.pdf', 'I');
     }
 
+    function exportInspectionGoodBets($x) {
+        $detail_code = str_replace("_", "/", $x);
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detail_code)->first();
+        if (!$detail) {
+            abort(404, 'Inspection shift transaction not found');
+        }
+        if (!$this->canViewShift($detail_code)) {
+            abort(403, 'You are not allowed to access this transaction');
+        }
+        $headers = InspectionGood::with(['locationRelation'])->where('inspection_code', $detail->inspection_code)->first();
+        $entries = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'userRelation'])
+            ->where('inspection_detail', $detail_code)->orderBy('id')->get();
+        if ($entries->isEmpty()) {
+            abort(404, 'Tidak ada entry Bell End / TS End pada shift ini');
+        }
+
+        $check_approval = ApprovalHistory::where('transaction_code', $detail_code)->first();
+        $set_approval = ApprovalHistory::where('transaction_code', $detail_code)->get();
+        $approval = '';
+        if ($check_approval !== null) {
+            $approvalHeader = ApprovalHeader::where([
+                'inspection_type' => 3, 'type' => 1,
+                'shift' => $detail->shift, 'location' => $headers->location_id,
+            ])->first();
+            if ($approvalHeader) {
+                $approval = ApprovalDetail::with(['userRelation'])->where('approval_code', $approvalHeader->approval_code)->get();
+            }
+        }
+
+        $data = [
+            'headers' => $headers,
+            'detail' => $detail,
+            'be' => $entries->where('type', BetsSpec::TYPE_BE)->values(),
+            'ts' => $entries->where('type', BetsSpec::TYPE_TS)->values(),
+            'approval' => $approval,
+            'set_approval' => $set_approval,
+        ];
+        $cetak = view('report.inspection.report_inspection_goods_bets', $data);
+        $imageLogo = '<img src="' . public_path('icon.png') . '" width="70px" style="float: right;"/>';
+        $header = '<table width="100%"><tr><td style="padding-left:10px;">
+            <span style="font-size: 16px; font-weight: bold;"> PT PRALON</span><br>
+            <span style="font-size:9px;">Synergy Building #08-08 Tangerang 15143 - Indonesia +62 21 304 38808</span>
+            </td><td style="width:33%"></td><td style="width: 50px; text-align:right;">' . $imageLogo . '</td></tr></table><hr>';
+        $footer = '<hr><table width="100%" style="font-size: 8px;margin-top:-5px"><tr>
+            <td width="60%" align="left"><b>Disclaimer</b><br>this document is strictly private, confidential and personal to recipients and should not be copied, distributed or reproduced in whole or in part, not passed to any third party.</td>
+            <td width="30%" align="center">05/QC/12-2004.Rev-02</td>
+            <td width="10%" style="text-align: right;"> {PAGENO}</td></tr></table>';
+
+        $mpdf = new PDF(['tempDir' => storage_path('app/mpdf')]);
+        $mpdf->SetHTMLHeader($header);
+        $mpdf->SetHTMLFooter($footer);
+        $mpdf->AddPage('L', '', '', '', '', 2, 2, 18, 18, 2, 0); // landscape: kolom entry lebar
+        $mpdf->WriteHTML($cetak);
+        while (ob_get_level()) { ob_end_clean(); }
+        $mpdf->Output('LIMS_Inspection_BETS_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.pdf', 'I');
+    }
+
     function exportInspectionGoodProgressExcel($x) {
         $detail_code = str_replace("_", "/", $x);
         $detail = InspectionGoodsDetail::where('detail_inspection_code', $detail_code)->first();
