@@ -1026,12 +1026,33 @@ $(document).on('change input', '.bets_value', function () {
             }
         }).columns.adjust();
     }
-    function betsValueCell(entry, field, param) {
-        var v = entry[field]
-        if (v === null || v === undefined || v === '') return '<td style="text-align:center">-</td>'
+    // Satu sel titik ukur; merah bila di luar spesifikasi, abu-abu bila kosong.
+    function betsPointCell(value, out) {
+        var base = 'text-align:center;padding:6px 8px;border:1px solid #e2e8f0;'
+        if (value === null || value === undefined || value === '') {
+            return '<td style="' + base + 'color:#94a3b8">–</td>'
+        }
+        if (out) {
+            return '<td style="' + base + 'color:#dc3545;font-weight:600;background:#fdeaec">' + escapeHtml(value) + '</td>'
+        }
+        return '<td style="' + base + '">' + escapeHtml(value) + '</td>'
+    }
+
+    // Status satu parameter dari seluruh titik ukurnya.
+    function betsParamStatus(entry, param, fields) {
         var min = parseFloat(entry[param + '_min']), max = parseFloat(entry[param + '_max'])
-        var out = !isNaN(min) && !isNaN(max) && (parseFloat(v) < min || parseFloat(v) > max)
-        return '<td style="text-align:center;' + (out ? 'color:#dc3545;font-weight:bold' : '') + '">' + escapeHtml(v) + '</td>'
+        if (isNaN(min) || isNaN(max)) return { label: 'Tanpa spesifikasi', style: 'color:#94a3b8' }
+        var filled = false, out = false
+        fields.forEach(function (f) {
+            var v = entry[f]
+            if (v === null || v === undefined || v === '') return
+            filled = true
+            if (parseFloat(v) < min || parseFloat(v) > max) out = true
+        })
+        if (!filled) return { label: 'Belum diisi', style: 'color:#94a3b8' }
+        return out
+            ? { label: 'Di luar spesifikasi', style: 'color:#dc3545;font-weight:600' }
+            : { label: 'Sesuai', style: 'color:#16a34a;font-weight:600' }
     }
 
     function renderBetsList(entries, shiftLocked) {
@@ -1039,33 +1060,78 @@ $(document).on('change input', '.bets_value', function () {
         // punya entry BE/TS (mis. shift pipa biasa).
         $('#bets_list_container').closest('fieldset').toggle(entries.length > 0)
         if (!entries.length) {
-            $('#bets_list_container').html('<p class="text-muted" style="font-size:11px">Tidak ada entry.</p>')
+            $('#bets_list_container').html('<p class="text-muted" style="font-size:12px">Belum ada entri Bell End / TS End pada shift ini.</p>')
             return
         }
+        var th = 'padding:6px 8px;border:1px solid #e2e8f0;'
+        var td = 'padding:6px 8px;border:1px solid #e2e8f0;'
         var html = ''
         entries.forEach(function (entry) {
             var labels = BETS_LABELS[String(entry.type)]
-            var editBtn = shiftLocked ? '' : '<button class="edit_bets btn btn-sm btn-warning" data-subdetail="' + escapeHtml(entry.inspection_sub_detail) + '" title="Edit"><i class="fa-solid fa-edit"></i></button>'
-            html += '<div class="mb-2"><b style="font-size:11px">' + (entry.type == 1 ? 'BELL END' : 'TS END') + ' — ' +
-                escapeHtml(entry.product_relation ? entry.product_relation.marking : '') + ' — ' +
-                escapeHtml(machineLabel(entry.machine_relation)) + ' (' + escapeHtml(entry.inspection_sub_detail) + ') ' + editBtn + '</b>' +
-                '<table class="table-bordered" style="width:100%;font-size:10px"><tbody>'
+            var typeName = entry.type == 1 ? 'Bell End' : 'TS End'
+            var typeColor = entry.type == 1 ? '#179BAE' : '#6366f1'
+            var editBtn = shiftLocked ? '' : '<button class="edit_bets btn btn-sm btn-warning" style="float:right" data-subdetail="' + escapeHtml(entry.inspection_sub_detail) + '"><i class="fa-solid fa-pen mr-1"></i>Ubah</button>'
+            var produk = entry.product_relation ? entry.product_relation.marking : '-'
+            var panjang = (entry.length_of_pipe === null || entry.length_of_pipe === undefined || entry.length_of_pipe === '') ? '-' : entry.length_of_pipe + ' m'
+
+            html += '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:14px;background:#fff">'
+            html += editBtn
+            html += '<div style="margin-bottom:10px">'
+                + '<span style="display:inline-block;background:' + typeColor + ';color:#fff;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:600">' + typeName + '</span> '
+                + '<span style="font-weight:600;font-size:13px;color:#0f172a">' + escapeHtml(produk) + '</span>'
+                + '<div style="color:#64748b;font-size:11px;margin-top:5px;line-height:1.6">'
+                + 'Mesin: ' + escapeHtml(machineLabel(entry.machine_relation) || '-')
+                + ' &nbsp;·&nbsp; Inspektur: ' + escapeHtml(entry.inspector_relation ? entry.inspector_relation.name : '-')
+                + ' &nbsp;·&nbsp; Panjang pipa: ' + escapeHtml(panjang)
+                + ' &nbsp;·&nbsp; Kode: ' + escapeHtml(entry.inspection_sub_detail)
+                + '</div></div>'
+
+            html += '<table style="width:100%;border-collapse:collapse;font-size:11px">'
+                + '<thead><tr style="background:#f1f5f9;color:#475569">'
+                + '<th style="' + th + 'text-align:left">Parameter</th>'
+                + '<th style="' + th + 'text-align:left">Spesifikasi</th>'
+                + '<th style="' + th + '">Pengukuran</th>'
+                + '<th style="' + th + '">Titik 1</th>'
+                + '<th style="' + th + '">Titik 2</th>'
+                + '<th style="' + th + '">Titik 3</th>'
+                + '<th style="' + th + '">Status</th>'
+                + '</tr></thead><tbody>'
+
             ;['p1', 'p2', 'p3'].forEach(function (param) {
-                var spec = (entry[param + '_min'] || '-') + ' - ' + (entry[param + '_max'] || '-')
+                var hasSpec = entry[param + '_min'] !== null && entry[param + '_min'] !== undefined && entry[param + '_min'] !== ''
+                var spec = hasSpec ? (entry[param + '_min'] + ' – ' + entry[param + '_max'] + ' mm') : '–'
+                var min = parseFloat(entry[param + '_min']), max = parseFloat(entry[param + '_max'])
+                var cell = function (f) {
+                    var v = entry[f]
+                    var out = !isNaN(min) && !isNaN(max) && v !== null && v !== undefined && v !== '' && (parseFloat(v) < min || parseFloat(v) > max)
+                    return betsPointCell(v, out)
+                }
                 if (param === 'p3') {
-                    html += '<tr><td>' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></td>' +
-                        betsValueCell(entry, 'p3_1', param) + betsValueCell(entry, 'p3_2', param) + betsValueCell(entry, 'p3_3', param) + '<td colspan="3"></td></tr>'
+                    var st3 = betsParamStatus(entry, param, ['p3_1', 'p3_2', 'p3_3'])
+                    html += '<tr>'
+                        + '<td style="' + td + 'font-weight:600">' + labels[param] + '</td>'
+                        + '<td style="' + td + 'color:#64748b">' + escapeHtml(spec) + '</td>'
+                        + '<td style="' + td + 'text-align:center;color:#94a3b8">—</td>'
+                        + cell('p3_1') + cell('p3_2') + cell('p3_3')
+                        + '<td style="' + td + 'text-align:center;' + st3.style + '">' + st3.label + '</td></tr>'
                 } else {
-                    html += '<tr><td rowspan="2">' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></td>'
-                    ;[1, 2, 3].forEach(function (i) { html += betsValueCell(entry, param + '_r1_' + i, param) })
-                    html += '</tr><tr>'
-                    ;[1, 2, 3].forEach(function (i) { html += betsValueCell(entry, param + '_r2_' + i, param) })
-                    html += '</tr>'
+                    var st = betsParamStatus(entry, param, [param + '_r1_1', param + '_r1_2', param + '_r1_3', param + '_r2_1', param + '_r2_2', param + '_r2_3'])
+                    html += '<tr>'
+                        + '<td rowspan="2" style="' + td + 'font-weight:600">' + labels[param] + '</td>'
+                        + '<td rowspan="2" style="' + td + 'color:#64748b">' + escapeHtml(spec) + '</td>'
+                        + '<td style="' + td + 'text-align:center">ke-1</td>'
+                        + cell(param + '_r1_1') + cell(param + '_r1_2') + cell(param + '_r1_3')
+                        + '<td rowspan="2" style="' + td + 'text-align:center;' + st.style + '">' + st.label + '</td></tr>'
+                    html += '<tr>'
+                        + '<td style="' + td + 'text-align:center">ke-2</td>'
+                        + cell(param + '_r2_1') + cell(param + '_r2_2') + cell(param + '_r2_3') + '</tr>'
                 }
             })
-            html += '</tbody></table>' +
-                '<small>Length: ' + escapeHtml(entry.length_of_pipe ?? '-') + ' m · Inspector: ' +
-                escapeHtml(entry.inspector_relation ? entry.inspector_relation.name : '-') + ' · Remark: ' + escapeHtml(entry.remark ?? '-') + '</small></div>'
+            html += '</tbody></table>'
+            if (entry.remark) {
+                html += '<div style="color:#64748b;font-size:11px;margin-top:9px">Catatan: ' + escapeHtml(entry.remark) + '</div>'
+            }
+            html += '</div>'
         })
         $('#bets_list_container').html(html)
     }

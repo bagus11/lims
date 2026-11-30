@@ -6,8 +6,7 @@
             <div class="modal-header qc-goods-modal__header">
                 <div class="w-100">
                     <div>
-                        <b style="font-size: 12px">Detail Inspection Goods</b>
-                        <p class="qc-goods-modal__subtitle">Ringkasan general inspection, material inspection, dimensi, dan approval.</p>
+                        <b style="font-size: 12px">Detail Inspeksi</b>
                     </div>
                     <div class="nav-wrapper p-0 mt-3">
                     <ul class="nav nav-pills nav-fill flex-column flex-md-row" id="tab_progress" role="tablist">
