@@ -146,7 +146,8 @@ class GoodsController extends Controller
         $data = InspectionGoodsDetail::with([
                 'subdetailRelation',
                 'headerRelation.LocationRelation'
-            ])->where('inspection_code', $request->inspection_code)->get();
+            ])->withCount('betsRelation')
+            ->where('inspection_code', $request->inspection_code)->get();
 
         return response()->json([
             'data'=>$data
@@ -458,6 +459,16 @@ class GoodsController extends Controller
         ])->where('inspection_detail', $request->inspection_detail)->where('inspection_sub_detail', $request->inspection_sub_detail)->first();
        }
        if (!$detail) {
+            // Shift bets-only tanpa progress pipa: bukan error, cukup tak ada
+            // detail pipa untuk ditampilkan. 404 hanya dipertahankan saat
+            // caller memang minta sub-detail spesifik yang tidak ditemukan.
+            if ($request->inspection_sub_detail == null) {
+                return response()->json([
+                    'detail' => null,
+                    'data' => [],
+                    'wt' => [],
+                ]);
+            }
             return ResponseFormatter::error(null, 'No inspection progress found for this shift', 404);
        }
        $wt     = WallThickness::where('sub_detail_inspection_code',$detail->inspection_sub_detail)->get();

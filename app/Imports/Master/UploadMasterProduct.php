@@ -46,11 +46,6 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
         $avg_wt = strtoupper($row['avg_wt'] ?? '');
         $max_wt = strtoupper($row['max_wt'] ?? '');
 
-        $extra = [];
-        foreach ($this->betsColumns as $col) {
-            $extra[$col] = ($row[$col] ?? '') === '' ? null : $row[$col];
-        }
-
         // Check if a record with the same seri, join, ukuran, marking exists
         $existingProduct = MasterProduct::where([
             'seri' => $seri,
@@ -58,6 +53,19 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'ukuran' => $ukuran,
             'marking' => $marking,
         ])->first();
+
+        // File format lama tak punya 18 heading kolom bets sama sekali —
+        // tanpa ini re-upload format lama menghapus spec BE/TS hasil seeder
+        // karena $row[$col] dianggap kosong lalu ditimpa null. Heading yang
+        // memang ADA tapi selnya dikosongkan user tetap jadi null (eksplisit).
+        $extra = [];
+        foreach ($this->betsColumns as $col) {
+            if (!array_key_exists($col, $row)) {
+                $extra[$col] = $existingProduct?->{$col};
+                continue;
+            }
+            $extra[$col] = ($row[$col] ?? '') === '' ? null : $row[$col];
+        }
 
         if ($existingProduct) {
             $existingProduct->delete();

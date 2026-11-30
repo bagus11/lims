@@ -476,26 +476,47 @@ $(document).on('change input', '.bets_value', function () {
             $('#tab_progress').html(progress_tab);
             $('#tab_progress').prop('hidden', false)
 
-            $('#label_inspector').html(response.detail.inspector ? ': ' + escapeHtml(response.detail.inspector_relation.name) : ': ')
+            if (response.detail) {
+                $('#label_inspector').html(response.detail.inspector ? ': ' + escapeHtml(response.detail.inspector_relation.name) : ': ')
 
-            $('#label_user_id').html(': ' + escapeHtml(response.detail.user_relation.name))
-            $('#label_time').val(response.detail.time)
-            $('#label_machine').html(': ' + escapeHtml(machineLabel(response.detail.machine_relation)))
-            $('#label_product').html(': ' + escapeHtml(response.detail.product_relation.marking))
-            $('#label_manufacturing_code').html(': ' + escapeHtml(response.detail.manufacturing_code))
-            $('#label_length_of_pipe').html(': ' + escapeHtml(response.detail.length_of_pipe))
-            $('#label_material').html(': ' + escapeHtml(response.detail.material_relation.name))
-            $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
-            $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
-            $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
+                $('#label_user_id').html(': ' + escapeHtml(response.detail.user_relation.name))
+                $('#label_time').val(response.detail.time)
+                $('#label_machine').html(': ' + escapeHtml(machineLabel(response.detail.machine_relation)))
+                $('#label_product').html(': ' + escapeHtml(response.detail.product_relation.marking))
+                $('#label_manufacturing_code').html(': ' + escapeHtml(response.detail.manufacturing_code))
+                $('#label_length_of_pipe').html(': ' + escapeHtml(response.detail.length_of_pipe))
+                $('#label_material').html(': ' + escapeHtml(response.detail.material_relation.name))
+                $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
+                $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
+                $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
 
-            $('#label_appearance_of_pipe').html(': ' + escapeHtml(response.detail.appearance_of_pipe))
-            $('#label_marking').html(': ' + escapeHtml(response.detail.marking))
-            $('#label_condition_pipe_of_cut').html(': ' + escapeHtml(response.detail.condition_pipe_of_cut))
-            $('#label_angle_pipe_of_spigot').html(': ' + escapeHtml(response.detail.angle_pipe_of_spigot))
-            $('#label_color_of_pipes').html(': ' + escapeHtml(response.detail.color_of_pipes))
-            mappingWT(response.wt,'label_wt')
-            $('#label_evaluation_spec').html(': ' + escapeHtml(response.detail.evaluation_spec))
+                $('#label_appearance_of_pipe').html(': ' + escapeHtml(response.detail.appearance_of_pipe))
+                $('#label_marking').html(': ' + escapeHtml(response.detail.marking))
+                $('#label_condition_pipe_of_cut').html(': ' + escapeHtml(response.detail.condition_pipe_of_cut))
+                $('#label_angle_pipe_of_spigot').html(': ' + escapeHtml(response.detail.angle_pipe_of_spigot))
+                $('#label_color_of_pipes').html(': ' + escapeHtml(response.detail.color_of_pipes))
+                mappingWT(response.wt,'label_wt')
+                $('#label_evaluation_spec').html(': ' + escapeHtml(response.detail.evaluation_spec))
+            } else {
+                // Shift bets-only: tak ada progress pipa untuk shift ini,
+                // kosongkan label-label pipa alih-alih mengakses relasi null.
+                $('#label_inspector').html(': ')
+                $('#label_user_id').html(': ')
+                $('#label_time').val('')
+                $('#label_machine').html(': ')
+                $('#label_product').html(': ')
+                $('#label_manufacturing_code').html(': ')
+                $('#label_length_of_pipe').html(': ')
+                $('#label_material').html(': ')
+                $('#label_tape_diameter').html(': ')
+                $('#label_appearance_of_pipe').html(': ')
+                $('#label_marking').html(': ')
+                $('#label_condition_pipe_of_cut').html(': ')
+                $('#label_angle_pipe_of_spigot').html(': ')
+                $('#label_color_of_pipes').html(': ')
+                mappingWT([],'label_wt')
+                $('#label_evaluation_spec').html(': ')
+            }
 
         })
     });
@@ -760,7 +781,7 @@ $(document).on('change input', '.bets_value', function () {
                 ` : ''
 
 
-                if(response[i].subdetail_relation.length > 0 && response[i].lock == 0 ){
+                if((response[i].subdetail_relation.length > 0 || response[i].bets_relation_count > 0) && response[i].lock == 0 ){
                     lock_button = `<button title="Lock Progress" class="lock btn btn-sm btn-danger" data-detail="${escapeHtml(response[i].detail_inspection_code)}">
                     <i class="fas fa-lock"></i>
                     </button>
