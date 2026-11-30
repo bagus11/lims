@@ -859,6 +859,38 @@ class GoodsController extends Controller
         $mpdf->Output('LIMS_Inspection_BETS_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.pdf', 'I');
     }
 
+    /**
+     * Rekap bulanan Bell End / TS End, meniru sheet RESUME QC. Scoping
+     * mengikuti transactionScope() seperti getInspectionGoods: location/own
+     * tidak bisa dibypass lewat query param office.
+     */
+    function exportInspectionGoodBetsResume(Request $request) {
+        $request->validate(['month' => 'required|date_format:Y-m']);
+        $start = $request->month . '-01 00:00:00';
+        $end = date('Y-m-t 23:59:59', strtotime($start));
+
+        $query = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'headerRelation'])
+            ->whereBetween('created_at', [$start, $end]);
+
+        $user = auth()->user();
+        $scope = $user->transactionScope();
+        if ($scope === 'location') {
+            $query->whereHas('headerRelation', function ($q) use ($user) { $q->where('location_id', $user->kode_kantor); });
+        } elseif ($scope === 'own') {
+            $query->where('user_id', $user->id);
+        } elseif ($request->office) {
+            $query->whereHas('headerRelation', function ($q) use ($request) { $q->where('location_id', $request->office); });
+        }
+
+        $entries = $query->orderBy('created_at')->get();
+        $filename = 'LIMS_Resume_BETS_' . $request->month . '_' . date('Ymd_Hi') . '.xlsx';
+
+        return \Maatwebsite\Excel\Facades\Excel::download(
+            new \App\Exports\Transaction\Inspection\InspectionGoodsBetsResumeExport($entries, $request->month),
+            $filename
+        );
+    }
+
     function exportInspectionGoodProgressExcel($x) {
         $detail_code = str_replace("_", "/", $x);
         $detail = InspectionGoodsDetail::where('detail_inspection_code', $detail_code)->first();

@@ -1204,4 +1204,18 @@ $(document).on('change input', '.bets_value', function () {
         })
     })
 
+    getCallbackNoSwal('getLocation', null, function (response) {
+        var options = '<option value="">* - All Office</option>'
+        $.each(response.data, function (i, location) {
+            options += '<option value="' + location.id + '">' + escapeHtml(location.name) + '</option>'
+        })
+        $('#bets_resume_office').html(options)
+    })
+    $('#btn_export_bets_resume').on('click', function () {
+        var month = $('#bets_resume_month').val()
+        if (!month) { toastr['warning']('Pilih bulan dulu'); return }
+        window.open('exportInspectionGoodBetsResume?month=' + month + '&office=' + ($('#bets_resume_office').val() || ''), '_blank')
+        $('#betsResumeModal').modal('hide')
+    })
+
 // Function

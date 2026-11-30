@@ -192,4 +192,11 @@ class InspectionGoodsBetsTest extends TestCase
         $this->get('exportInspectionGoodBets/' . str_replace('/', '_', $detail->detail_inspection_code))
             ->assertOk();
     }
+
+    public function test_bets_resume_excel_downloads()
+    {
+        [$approvalHeader, , $creator] = $this->fixtures();
+        $this->actingAs($creator);
+        $this->get('exportInspectionGoodBetsResume?month=' . date('Y-m'))->assertOk();
+    }
 }
