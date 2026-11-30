@@ -77,7 +77,95 @@ $('#btn_save_header').on('click', function(){
         onChange('select_evaluation_spec', 'evaluation_spec')
         onChange('select_inspector', 'inspector')
 
+// ===== Bell End / TS End =====
+var betsProductMap = {}
+var BETS_FIELDS = ['p1_r1_1','p1_r1_2','p1_r1_3','p1_r2_1','p1_r2_2','p1_r2_3','p2_r1_1','p2_r1_2','p2_r1_3','p2_r2_1','p2_r2_2','p2_r2_3','p3_1','p3_2','p3_3']
+var BETS_LABELS = {
+    '1': { p1: 'Diameter (D)', p2: 'Exspansi (EXP)', p3: 'Panjang (E)' },
+    '2': { p1: 'Diameter Depan (d.1)', p2: 'Diameter Belakang (d.2)', p3: 'Panjang (L)' },
+}
+// kolom master per type; [param][0] = min_, [param][1] = max_
+var BETS_COLUMNS = {
+    '1': { p1: 'be_d', p2: 'be_exp', p3: 'be_e' },
+    '2': { p1: 'ts_d1', p2: 'ts_d2', p3: 'ts_l' },
+}
+
+function betsSpecOf(product, type, param) {
+    if (!product || !type) return null
+    var col = BETS_COLUMNS[type][param]
+    var min = parseFloat(String(product['min_' + col] || '').replace(',', '.'))
+    var max = parseFloat(String(product['max_' + col] || '').replace(',', '.'))
+    if (isNaN(min) || isNaN(max)) return null
+    return { min: Math.min(min, max), max: Math.max(min, max) }
+}
+
+function refreshBetsSpecLabels() {
+    var type = $('#bets_type').val()
+    var product = betsProductMap[$('#product').val()]
+    ;['p1', 'p2', 'p3'].forEach(function (param) {
+        $('.bets_param_label[data-param="' + param + '"]').text(type ? BETS_LABELS[type][param] : '')
+        var spec = betsSpecOf(product, type, param)
+        $('#bets_spec_' + param).text(spec ? spec.min + ' - ' + spec.max : '-')
+    })
+    $('.bets_value').trigger('change') // re-evaluasi highlight
+}
+
+$('#bets_type').on('change', function () {
+    var isBets = $(this).val() !== ''
+    $('#bets_fields').prop('hidden', !isBets)
+    // elemen khusus pipa disembunyikan saat mode BE/TS; validasi server tetap
+    // memisahkan dua jalur, ini murni tampilan
+    $('#tabs-icons-text-2-tab').closest('li').toggle(!isBets)      // tab Dimension
+    $('#select_appearance_of_pipe').closest('fieldset').toggle(!isBets) // fieldset Detail Inspection
+    $('#manufacturing_code').closest('.col-4').toggle(!isBets)
+    $('#manufacturing_code').closest('.col-4').prev('.col-2').toggle(!isBets)
+    $('#time').closest('.col-4').toggle(!isBets)
+    $('#time').closest('.col-4').prev('.col-2').toggle(!isBets)
+    refreshBetsSpecLabels()
+})
+// PENTING: bind ke #select_product (select2), BUKAN hidden #product — helper
+// onChange hanya .val() tanpa .trigger('change') sehingga event di hidden
+// input tidak pernah terpancar. Handler onChange terdaftar lebih dulu, jadi
+// saat handler ini jalan, #product sudah terisi.
+$(document).on('change', '#select_product', refreshBetsSpecLabels)
+$(document).on('change input', '.bets_value', function () {
+    var param = $(this).data('param')
+    var spec = betsSpecOf(betsProductMap[$('#product').val()], $('#bets_type').val(), param)
+    var v = parseFloat($(this).val())
+    var out = spec && !isNaN(v) && (v < spec.min || v > spec.max)
+    $(this).css({ 'border-color': out ? '#dc3545' : '', 'color': out ? '#dc3545' : '' })
+})
+// ===== Bell End / TS End =====
+
         $('#btn_save_sub_detail').on('click', function(){
+            if ($('#bets_type').val() !== '') {
+                var betsData = {
+                    'detail_inspection_code_id': $('#detail_inspection_code_id').val(),
+                    'bets_type': $('#bets_type').val(),
+                    'product': $('#product').val(),
+                    'machine_id': $('#machine_id').val(),
+                    'inspector': $('#inspector').val(),
+                    'length_of_pipe': $('#length_of_pipe').val(),
+                    'bets_remark': $('#bets_remark').val(),
+                }
+                BETS_FIELDS.forEach(function (f) { betsData[f] = $('#bets_' + f).val() })
+                Swal.fire({
+                    title: 'Are you sure?', text: "You won't be able to revert this!", icon: 'warning',
+                    showCancelButton: true, confirmButtonColor: '#3085d6', cancelButtonColor: '#d33', confirmButtonText: 'Ok',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        postCallback('addInspectionGoodsBets', betsData, function (response) {
+                            swal.close()
+                            toastr['success'](response.meta.message)
+                            $('#addSubDetailInspection').modal('hide')
+                            getCallbackNoSwal('getInspectionGoods', goodsFilterData(), function (response) {
+                                mappingTable(response.data)
+                            })
+                        })
+                    }
+                })
+                return
+            }
             var data ={
 
             // Inspection Item
@@ -408,12 +496,16 @@ $('#btn_save_header').on('click', function(){
             $('#select_product').append('<option value="">Choose Product</option>')
             for(i = 0; i < response.length; i++){
                 data +=`<option value="${response[i].id}"> ${response[i].marking}</option>`
+                betsProductMap[response[i].id] = response[i]
             }
             $('#select_product').append(data)
         })
         getActiveItems('getActiveMaterial',null,'select_material','Material')
         getActiveItems('getActiveMachine',null,'select_machine','Machine')
         getActiveItems('getUser',null,'select_inspector','Inspector')
+        $('#bets_type').val('').trigger('change')
+        BETS_FIELDS.forEach(function (f) { $('#bets_' + f).val('').css({ 'border-color': '', 'color': '' }) })
+        $('#bets_remark').val('')
     })
     getActiveItems('getUser',null,'select_inspector_edit','Inspector')
     $(document).on('click','.approval', function(e){

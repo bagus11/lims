@@ -21,7 +21,20 @@
             <div class="modal-body p-0 mx-2">
                 <input type="hidden" id="detail_inspection_code_id">
                 <div class="tab-content" id="myTabContent">
-                    <div class="tab-pane fade show active" id="tabs-icons-text-1" role="tabpanel" aria-labelledby="tabs-icons-text-1-tab"> 
+                    <div class="tab-pane fade show active" id="tabs-icons-text-1" role="tabpanel" aria-labelledby="tabs-icons-text-1-tab">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">Tipe Inspeksi</legend>
+                            <div class="row">
+                                <div class="col-2 mt-2"><p>Tipe</p></div>
+                                <div class="col-4">
+                                    <select id="bets_type" class="form-control">
+                                        <option value="">Pipa</option>
+                                        <option value="1">Bell End</option>
+                                        <option value="2">TS End</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">General Inspection</legend>
                             <div class="row">
@@ -73,6 +86,36 @@
                                     <span class="message_error length_of_pipe_error text-red block "></span>
                                 </div>
                             
+                            </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border" id="bets_fields" hidden>
+                            <legend class="scheduler-border">Hasil Ukur Bell End / TS End</legend>
+                            @foreach (['p1' => 2, 'p2' => 2, 'p3' => 1] as $param => $rowCount)
+                                <div class="row">
+                                    <div class="col-3 mt-2">
+                                        <p><span class="bets_param_label" data-param="{{ $param }}"></span></p>
+                                        <p class="text-muted" style="font-size:10px">Spec: <span id="bets_spec_{{ $param }}">-</span></p>
+                                    </div>
+                                    <div class="col-9">
+                                        @for ($r = 1; $r <= $rowCount; $r++)
+                                            <div class="row mb-1">
+                                                <div class="col-2 mt-2"><p>{{ $param === 'p3' ? '(mm)' : $r . ' (mm)' }}</p></div>
+                                                @for ($i = 1; $i <= 3; $i++)
+                                                    <div class="col-3">
+                                                        <input type="number" step="any" class="form-control bets_value" data-param="{{ $param }}"
+                                                            id="bets_{{ $param }}{{ $param === 'p3' ? '' : '_r' . $r }}_{{ $i }}">
+                                                    </div>
+                                                @endfor
+                                            </div>
+                                        @endfor
+                                    </div>
+                                </div>
+                            @endforeach
+                            <div class="row">
+                                <div class="col-2 mt-2"><p>Remark</p></div>
+                                <div class="col-10">
+                                    <textarea class="form-control" id="bets_remark" rows="2"></textarea>
+                                </div>
                             </div>
                         </fieldset>
                         <fieldset class="scheduler-border p-0 mx-2">
