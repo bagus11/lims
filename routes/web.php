@@ -159,6 +159,7 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('exportInspectionGoodProgress/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodProgress');
 	Route::get('exportInspectionGoodProgressExcel/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodProgressExcel');
 	Route::get('exportInspectionGoodBets/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBets');
+	Route::get('exportInspectionGoodBetsExcel/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBetsExcel');
 	Route::get('exportInspectionGoodBetsResume','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBetsResume');
 	Route::get('exportInspectionMaterials/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterials');
 	Route::get('exportInspectionMaterialsExcel/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterialsExcel');

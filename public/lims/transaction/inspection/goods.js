@@ -705,20 +705,22 @@ $(document).on('change input', '.bets_value', function () {
     $(document).on('click','.export_progress', function(e){
         var detail = $(this).data('detail')
         $('#export_code').val(detail)
+        // Simpan jenis isi shift supaya PDF/Excel otomatis memilih report yang
+        // benar (pipa atau Bell End / TS End) tanpa opsi terpisah.
+        $('#export_code').data('haspipe', $(this).data('haspipe') == 1)
+        $('#export_code').data('hasbets', $(this).data('hasbets') == 1)
     })
     $('#btn_export_progress').on('click', function(){
         var type        =  $('#select_report').val()
         var detail_code        =  $('#export_code').val().replaceAll("/","_");
-        var data = {
-            'detail_code' : $('#export_code').val(),
-            'type'        : $('#select_report').val()
-        }
+        var hasPipe = $('#export_code').data('haspipe')
+        var hasBets = $('#export_code').data('hasbets')
+        // Shift BE/TS murni -> report Bell End / TS End; selain itu report pipa.
+        var betsMode = hasBets && !hasPipe
         if(type == 1 ){
-            window.open(`exportInspectionGoodProgress/${detail_code}`, '_blank');
+            window.open((betsMode ? `exportInspectionGoodBets/${detail_code}` : `exportInspectionGoodProgress/${detail_code}`), '_blank');
         } else if (type == 2) {
-            window.open(`exportInspectionGoodProgressExcel/${detail_code}`, '_blank');
-        } else if (type == 3) {
-            window.open(`exportInspectionGoodBets/${detail_code}`, '_blank');
+            window.open((betsMode ? `exportInspectionGoodBetsExcel/${detail_code}` : `exportInspectionGoodProgressExcel/${detail_code}`), '_blank');
         } else {
             toastr['warning']('Pilih tipe file dulu')
         }
@@ -801,7 +803,7 @@ $(document).on('change input', '.bets_value', function () {
                     </button>
                 `
                 var btn_report = response[i].lock == 0 ? '': `
-                <button class="export_progress btn btn-sm btn-success" data-detail="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" title="Export Progress" data-target="#reportProgressModal">
+                <button class="export_progress btn btn-sm btn-success" data-detail="${escapeHtml(response[i].detail_inspection_code)}" data-haspipe="${response[i].subdetail_relation.length > 0 ? 1 : 0}" data-hasbets="${response[i].bets_relation_count > 0 ? 1 : 0}" data-toggle="modal" title="Export Progress" data-target="#reportProgressModal">
                   <i class="fa-solid fa-print"></i>
                     </button>
                 `

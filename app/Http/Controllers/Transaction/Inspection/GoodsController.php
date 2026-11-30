@@ -876,6 +876,35 @@ class GoodsController extends Controller
     }
 
     /**
+     * Excel Bell End / TS End untuk SATU shift (opsi "Excel" di report modal
+     * saat shift berisi entry BE/TS). Memakai format yang sama dengan rekap
+     * bulanan, disaring ke satu detail_code.
+     */
+    function exportInspectionGoodBetsExcel($x) {
+        $detail_code = str_replace("_", "/", $x);
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detail_code)->first();
+        if (!$detail) {
+            abort(404, 'Inspection shift transaction not found');
+        }
+        if (!$this->canViewShift($detail_code)) {
+            abort(403, 'You are not allowed to access this transaction');
+        }
+        $entries = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'headerRelation'])
+            ->where('inspection_detail', $detail_code)->orderBy('id')->get();
+        if ($entries->isEmpty()) {
+            abort(404, 'Tidak ada entry Bell End / TS End pada shift ini');
+        }
+
+        $filename = 'LIMS_Inspection_BETS_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.xlsx';
+
+        // Label dipakai sebagai judul worksheet; "/" dilarang di nama sheet Excel.
+        return \Maatwebsite\Excel\Facades\Excel::download(
+            new \App\Exports\Transaction\Inspection\InspectionGoodsBetsResumeExport($entries, str_replace('/', '-', $detail_code)),
+            $filename
+        );
+    }
+
+    /**
      * Rekap bulanan Bell End / TS End, meniru sheet RESUME QC. Scoping
      * mengikuti transactionScope() seperti getInspectionGoods: location/own
      * tidak bisa dibypass lewat query param office.
