@@ -889,17 +889,38 @@ class GoodsController extends Controller
         if (!$this->canViewShift($detail_code)) {
             abort(403, 'You are not allowed to access this transaction');
         }
-        $entries = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'headerRelation'])
+        $headers = InspectionGood::with(['locationRelation'])->where('inspection_code', $detail->inspection_code)->first();
+        $entries = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'userRelation'])
             ->where('inspection_detail', $detail_code)->orderBy('id')->get();
         if ($entries->isEmpty()) {
             abort(404, 'Tidak ada entry Bell End / TS End pada shift ini');
         }
 
+        // Tanda tangan diambil dari chain approval, sama seperti report PDF.
+        $check_approval = ApprovalHistory::where('transaction_code', $detail_code)->first();
+        $set_approval = ApprovalHistory::where('transaction_code', $detail_code)->get();
+        $approval = collect();
+        if ($check_approval !== null) {
+            $approvalHeader = ApprovalHeader::where([
+                'inspection_type' => 3, 'type' => 1,
+                'shift' => $detail->shift, 'location' => $headers->location_id,
+            ])->first();
+            if ($approvalHeader) {
+                $approval = ApprovalDetail::with(['userRelation'])->where('approval_code', $approvalHeader->approval_code)->get();
+            }
+        }
+
         $filename = 'LIMS_Inspection_BETS_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.xlsx';
 
-        // Label dipakai sebagai judul worksheet; "/" dilarang di nama sheet Excel.
         return \Maatwebsite\Excel\Facades\Excel::download(
-            new \App\Exports\Transaction\Inspection\InspectionGoodsBetsResumeExport($entries, str_replace('/', '-', $detail_code)),
+            new \App\Exports\Transaction\Inspection\InspectionGoodsBetsSheetExport(
+                $entries->where('type', BetsSpec::TYPE_BE)->values(),
+                $entries->where('type', BetsSpec::TYPE_TS)->values(),
+                $detail,
+                $headers,
+                $approval,
+                $set_approval
+            ),
             $filename
         );
     }
