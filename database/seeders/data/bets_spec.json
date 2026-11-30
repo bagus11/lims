@@ -1,0 +1,6871 @@
+[
+ {
+  "jenis": "S-6,3",
+  "diameter": 20.0,
+  "label": "S-6,3 Ø 20 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 20.0,
+   "toleransi": 0.3,
+   "max": 20.3
+  },
+  "ts_d2": {
+   "min": 19.7,
+   "toleransi": 0.15,
+   "max": 19.85
+  },
+  "ts_l": {
+   "min": 37.0,
+   "toleransi": 7.0,
+   "max": 44.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 25.0,
+  "label": "S-6,3 Ø 25 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 25.0,
+   "toleransi": 0.3,
+   "max": 25.3
+  },
+  "ts_d2": {
+   "min": 24.7,
+   "toleransi": 0.15,
+   "max": 24.85
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 32.0,
+  "label": "S-6,3 Ø 32 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.7,
+   "toleransi": 0.15,
+   "max": 31.85
+  },
+  "ts_l": {
+   "min": 44.0,
+   "toleransi": 8.0,
+   "max": 52.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 40.0,
+  "label": "S-6,3 Ø 40 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 50.0,
+  "label": "S-6,3 Ø 50 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.3,
+   "max": 50.3
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 63.0,
+  "label": "S-6,3 Ø 63 mm",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 75.0,
+  "label": "S-6,3 Ø 75 mm",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 90.0,
+  "label": "S-6,3 Ø 90 mm",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 110.0,
+  "label": "S-6,3 Ø 110 mm",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 125.0,
+  "label": "S-6,3 Ø 125 mm",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.2,
+   "max": 124.32
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 140.0,
+  "label": "S-6,3 Ø 140 mm",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "ts_d2": {
+   "min": 139.02,
+   "toleransi": 0.3,
+   "max": 139.32
+  },
+  "ts_l": {
+   "min": 109.0,
+   "toleransi": 10.0,
+   "max": 119.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 160.0,
+  "label": "S-6,3 Ø 160 mm",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 180.0,
+  "label": "S-6,3 Ø 180 mm",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 200.0,
+  "label": "S-6,3 Ø 200 mm",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 225.0,
+  "label": "S-6,3 Ø 225 mm",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": {
+   "min": 225.0,
+   "toleransi": 0.9,
+   "max": 225.9
+  },
+  "ts_d2": {
+   "min": 223.42,
+   "toleransi": 0.4,
+   "max": 223.82
+  },
+  "ts_l": {
+   "min": 160.0,
+   "toleransi": 15.0,
+   "max": 175.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 250.0,
+  "label": "S-6,3 Ø 250 mm",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 280.0,
+  "label": "S-6,3 Ø 280 mm",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": {
+   "min": 280.0,
+   "toleransi": 1.1,
+   "max": 281.1
+  },
+  "ts_d2": {
+   "min": 278.04,
+   "toleransi": 0.4,
+   "max": 278.44
+  },
+  "ts_l": {
+   "min": 196.0,
+   "toleransi": 15.0,
+   "max": 211.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 315.0,
+  "label": "S-6,3 Ø 315 mm",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 20.0,
+   "max": 234.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 355.0,
+  "label": "S-6,3 Ø 355 mm",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": {
+   "min": 355.0,
+   "toleransi": 1.4,
+   "max": 356.4
+  },
+  "ts_d2": {
+   "min": 352.31,
+   "toleransi": 0.4,
+   "max": 352.71
+  },
+  "ts_l": {
+   "min": 238.0,
+   "toleransi": 20.0,
+   "max": 258.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 400.0,
+  "label": "S-6,3 Ø 400 mm",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 450.0,
+  "label": "S-6,3 Ø 450 mm",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 500.0,
+  "label": "S-6,3 Ø 500 mm",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 560.0,
+  "label": "S-6,3 Ø 560 mm",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-6,3",
+  "diameter": 630.0,
+  "label": "S-6,3 Ø 630 mm",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 20.0,
+  "label": "S-8 Ø 20 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 20.0,
+   "toleransi": 0.3,
+   "max": 20.3
+  },
+  "ts_d2": {
+   "min": 19.7,
+   "toleransi": 0.15,
+   "max": 19.85
+  },
+  "ts_l": {
+   "min": 37.0,
+   "toleransi": 7.0,
+   "max": 44.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 25.0,
+  "label": "S-8 Ø 25 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 25.0,
+   "toleransi": 0.3,
+   "max": 25.3
+  },
+  "ts_d2": {
+   "min": 24.7,
+   "toleransi": 0.15,
+   "max": 24.85
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 32.0,
+  "label": "S-8 Ø 32 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.7,
+   "toleransi": 0.15,
+   "max": 31.85
+  },
+  "ts_l": {
+   "min": 44.0,
+   "toleransi": 8.0,
+   "max": 52.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 40.0,
+  "label": "S-8 Ø 40 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 50.0,
+  "label": "S-8 Ø 50 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.3,
+   "max": 50.3
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 63.0,
+  "label": "S-8 Ø 63 mm",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 75.0,
+  "label": "S-8 Ø 75 mm",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 90.0,
+  "label": "S-8 Ø 90 mm",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 110.0,
+  "label": "S-8 Ø 110 mm",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 125.0,
+  "label": "S-8 Ø 125 mm",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.2,
+   "max": 124.32
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 140.0,
+  "label": "S-8 Ø 140 mm",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "ts_d2": {
+   "min": 139.02,
+   "toleransi": 0.3,
+   "max": 139.32
+  },
+  "ts_l": {
+   "min": 109.0,
+   "toleransi": 10.0,
+   "max": 119.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 160.0,
+  "label": "S-8 Ø 160 mm",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 180.0,
+  "label": "S-8 Ø 180 mm",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 200.0,
+  "label": "S-8 Ø 200 mm",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 225.0,
+  "label": "S-8 Ø 225 mm",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": {
+   "min": 225.0,
+   "toleransi": 0.9,
+   "max": 225.9
+  },
+  "ts_d2": {
+   "min": 223.42,
+   "toleransi": 0.4,
+   "max": 223.82
+  },
+  "ts_l": {
+   "min": 160.0,
+   "toleransi": 15.0,
+   "max": 175.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 250.0,
+  "label": "S-8 Ø 250 mm",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 280.0,
+  "label": "S-8 Ø 280 mm",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": {
+   "min": 280.0,
+   "toleransi": 1.1,
+   "max": 281.1
+  },
+  "ts_d2": {
+   "min": 278.04,
+   "toleransi": 0.4,
+   "max": 278.44
+  },
+  "ts_l": {
+   "min": 196.0,
+   "toleransi": 15.0,
+   "max": 211.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 315.0,
+  "label": "S-8 Ø 315 mm",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 20.0,
+   "max": 234.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 355.0,
+  "label": "S-8 Ø 355 mm",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": {
+   "min": 355.0,
+   "toleransi": 1.4,
+   "max": 356.4
+  },
+  "ts_d2": {
+   "min": 352.31,
+   "toleransi": 0.4,
+   "max": 352.71
+  },
+  "ts_l": {
+   "min": 238.0,
+   "toleransi": 20.0,
+   "max": 258.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 400.0,
+  "label": "S-8 Ø 400 mm",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 450.0,
+  "label": "S-8 Ø 450 mm",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 500.0,
+  "label": "S-8 Ø 500 mm",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 560.0,
+  "label": "S-8 Ø 560 mm",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-8",
+  "diameter": 630.0,
+  "label": "S-8 Ø 630 mm",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 20.0,
+  "label": "S-10 Ø 20 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 20.0,
+   "toleransi": 0.3,
+   "max": 20.3
+  },
+  "ts_d2": {
+   "min": 19.7,
+   "toleransi": 0.15,
+   "max": 19.85
+  },
+  "ts_l": {
+   "min": 37.0,
+   "toleransi": 7.0,
+   "max": 44.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 25.0,
+  "label": "S-10 Ø 25 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 25.0,
+   "toleransi": 0.3,
+   "max": 25.3
+  },
+  "ts_d2": {
+   "min": 24.7,
+   "toleransi": 0.15,
+   "max": 24.85
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 32.0,
+  "label": "S-10 Ø 32 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.7,
+   "toleransi": 0.15,
+   "max": 31.85
+  },
+  "ts_l": {
+   "min": 44.0,
+   "toleransi": 8.0,
+   "max": 52.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 40.0,
+  "label": "S-10 Ø 40 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 50.0,
+  "label": "S-10 Ø 50 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.3,
+   "max": 50.3
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 63.0,
+  "label": "S-10 Ø 63 mm",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 75.0,
+  "label": "S-10 Ø 75 mm",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 90.0,
+  "label": "S-10 Ø 90 mm",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 110.0,
+  "label": "S-10 Ø 110 mm",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 125.0,
+  "label": "S-10 Ø 125 mm",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.2,
+   "max": 124.32
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 140.0,
+  "label": "S-10 Ø 140 mm",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "ts_d2": {
+   "min": 139.02,
+   "toleransi": 0.3,
+   "max": 139.32
+  },
+  "ts_l": {
+   "min": 109.0,
+   "toleransi": 10.0,
+   "max": 119.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 160.0,
+  "label": "S-10 Ø 160 mm",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 180.0,
+  "label": "S-10 Ø 180 mm",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 200.0,
+  "label": "S-10 Ø 200 mm",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 225.0,
+  "label": "S-10 Ø 225 mm",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": {
+   "min": 225.0,
+   "toleransi": 0.9,
+   "max": 225.9
+  },
+  "ts_d2": {
+   "min": 223.42,
+   "toleransi": 0.4,
+   "max": 223.82
+  },
+  "ts_l": {
+   "min": 160.0,
+   "toleransi": 15.0,
+   "max": 175.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 250.0,
+  "label": "S-10 Ø 250 mm",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 280.0,
+  "label": "S-10 Ø 280 mm",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": {
+   "min": 280.0,
+   "toleransi": 1.1,
+   "max": 281.1
+  },
+  "ts_d2": {
+   "min": 278.04,
+   "toleransi": 0.4,
+   "max": 278.44
+  },
+  "ts_l": {
+   "min": 196.0,
+   "toleransi": 15.0,
+   "max": 211.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 315.0,
+  "label": "S-10 Ø 315 mm",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 20.0,
+   "max": 234.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 355.0,
+  "label": "S-10 Ø 355 mm",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": {
+   "min": 355.0,
+   "toleransi": 1.4,
+   "max": 356.4
+  },
+  "ts_d2": {
+   "min": 352.31,
+   "toleransi": 0.4,
+   "max": 352.71
+  },
+  "ts_l": {
+   "min": 238.0,
+   "toleransi": 20.0,
+   "max": 258.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 400.0,
+  "label": "S-10 Ø 400 mm",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 450.0,
+  "label": "S-10 Ø 450 mm",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 500.0,
+  "label": "S-10 Ø 500 mm",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 560.0,
+  "label": "S-10 Ø 560 mm",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-10",
+  "diameter": 630.0,
+  "label": "S-10 Ø 630 mm",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 20.0,
+  "label": "S-12,5 Ø 20 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 20.0,
+   "toleransi": 0.3,
+   "max": 20.3
+  },
+  "ts_d2": {
+   "min": 19.7,
+   "toleransi": 0.15,
+   "max": 19.85
+  },
+  "ts_l": {
+   "min": 37.0,
+   "toleransi": 7.0,
+   "max": 44.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 25.0,
+  "label": "S-12,5 Ø 25 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 25.0,
+   "toleransi": 0.3,
+   "max": 25.3
+  },
+  "ts_d2": {
+   "min": 24.7,
+   "toleransi": 0.15,
+   "max": 24.85
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 32.0,
+  "label": "S-12,5 Ø 32 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.7,
+   "toleransi": 0.15,
+   "max": 31.85
+  },
+  "ts_l": {
+   "min": 44.0,
+   "toleransi": 8.0,
+   "max": 52.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 40.0,
+  "label": "S-12,5 Ø 40 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 50.0,
+  "label": "S-12,5 Ø 50 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.3,
+   "max": 50.3
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 63.0,
+  "label": "S-12,5 Ø 63 mm",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 75.0,
+  "label": "S-12,5 Ø 75 mm",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 90.0,
+  "label": "S-12,5 Ø 90 mm",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 110.0,
+  "label": "S-12,5 Ø 110 mm",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 125.0,
+  "label": "S-12,5 Ø 125 mm",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.2,
+   "max": 124.32
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 140.0,
+  "label": "S-12,5 Ø 140 mm",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "ts_d2": {
+   "min": 139.02,
+   "toleransi": 0.3,
+   "max": 139.32
+  },
+  "ts_l": {
+   "min": 109.0,
+   "toleransi": 10.0,
+   "max": 119.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 160.0,
+  "label": "S-12,5 Ø 160 mm",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 180.0,
+  "label": "S-12,5 Ø 180 mm",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 200.0,
+  "label": "S-12,5 Ø 200 mm",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 225.0,
+  "label": "S-12,5 Ø 225 mm",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": {
+   "min": 225.0,
+   "toleransi": 0.9,
+   "max": 225.9
+  },
+  "ts_d2": {
+   "min": 223.42,
+   "toleransi": 0.4,
+   "max": 223.82
+  },
+  "ts_l": {
+   "min": 160.0,
+   "toleransi": 15.0,
+   "max": 175.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 250.0,
+  "label": "S-12,5 Ø 250 mm",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 280.0,
+  "label": "S-12,5 Ø 280 mm",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": {
+   "min": 280.0,
+   "toleransi": 1.1,
+   "max": 281.1
+  },
+  "ts_d2": {
+   "min": 278.04,
+   "toleransi": 0.4,
+   "max": 278.44
+  },
+  "ts_l": {
+   "min": 196.0,
+   "toleransi": 15.0,
+   "max": 211.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 315.0,
+  "label": "S-12,5 Ø 315 mm",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 20.0,
+   "max": 234.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 355.0,
+  "label": "S-12,5 Ø 355 mm",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": {
+   "min": 355.0,
+   "toleransi": 1.4,
+   "max": 356.4
+  },
+  "ts_d2": {
+   "min": 352.31,
+   "toleransi": 0.4,
+   "max": 352.71
+  },
+  "ts_l": {
+   "min": 238.0,
+   "toleransi": 20.0,
+   "max": 258.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 400.0,
+  "label": "S-12,5 Ø 400 mm",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 450.0,
+  "label": "S-12,5 Ø 450 mm",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 500.0,
+  "label": "S-12,5 Ø 500 mm",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 560.0,
+  "label": "S-12,5 Ø 560 mm",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-12,5",
+  "diameter": 630.0,
+  "label": "S-12,5 Ø 630 mm",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 20.0,
+  "label": "S-16 Ø 20 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 20.0,
+   "toleransi": 0.3,
+   "max": 20.3
+  },
+  "ts_d2": {
+   "min": 19.7,
+   "toleransi": 0.15,
+   "max": 19.85
+  },
+  "ts_l": {
+   "min": 37.0,
+   "toleransi": 7.0,
+   "max": 44.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 25.0,
+  "label": "S-16 Ø 25 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 25.0,
+   "toleransi": 0.3,
+   "max": 25.3
+  },
+  "ts_d2": {
+   "min": 24.7,
+   "toleransi": 0.15,
+   "max": 24.85
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 32.0,
+  "label": "S-16 Ø 32 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.7,
+   "toleransi": 0.15,
+   "max": 31.85
+  },
+  "ts_l": {
+   "min": 44.0,
+   "toleransi": 8.0,
+   "max": 52.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 40.0,
+  "label": "S-16 Ø 40 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 50.0,
+  "label": "S-16 Ø 50 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.3,
+   "max": 50.3
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 63.0,
+  "label": "S-16 Ø 63 mm",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 75.0,
+  "label": "S-16 Ø 75 mm",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 90.0,
+  "label": "S-16 Ø 90 mm",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 110.0,
+  "label": "S-16 Ø 110 mm",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 125.0,
+  "label": "S-16 Ø 125 mm",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.2,
+   "max": 124.32
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 140.0,
+  "label": "S-16 Ø 140 mm",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "ts_d2": {
+   "min": 139.02,
+   "toleransi": 0.3,
+   "max": 139.32
+  },
+  "ts_l": {
+   "min": 109.0,
+   "toleransi": 10.0,
+   "max": 119.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 160.0,
+  "label": "S-16 Ø 160 mm",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 180.0,
+  "label": "S-16 Ø 180 mm",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 200.0,
+  "label": "S-16 Ø 200 mm",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 225.0,
+  "label": "S-16 Ø 225 mm",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": {
+   "min": 225.0,
+   "toleransi": 0.9,
+   "max": 225.9
+  },
+  "ts_d2": {
+   "min": 223.42,
+   "toleransi": 0.4,
+   "max": 223.82
+  },
+  "ts_l": {
+   "min": 160.0,
+   "toleransi": 15.0,
+   "max": 175.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 250.0,
+  "label": "S-16 Ø 250 mm",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 280.0,
+  "label": "S-16 Ø 280 mm",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": {
+   "min": 280.0,
+   "toleransi": 1.1,
+   "max": 281.1
+  },
+  "ts_d2": {
+   "min": 278.04,
+   "toleransi": 0.4,
+   "max": 278.44
+  },
+  "ts_l": {
+   "min": 196.0,
+   "toleransi": 15.0,
+   "max": 211.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 315.0,
+  "label": "S-16 Ø 315 mm",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 20.0,
+   "max": 234.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 355.0,
+  "label": "S-16 Ø 355 mm",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": {
+   "min": 355.0,
+   "toleransi": 1.4,
+   "max": 356.4
+  },
+  "ts_d2": {
+   "min": 352.31,
+   "toleransi": 0.4,
+   "max": 352.71
+  },
+  "ts_l": {
+   "min": 238.0,
+   "toleransi": 20.0,
+   "max": 258.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 400.0,
+  "label": "S-16 Ø 400 mm",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 450.0,
+  "label": "S-16 Ø 450 mm",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 500.0,
+  "label": "S-16 Ø 500 mm",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 560.0,
+  "label": "S-16 Ø 560 mm",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-16",
+  "diameter": 630.0,
+  "label": "S-16 Ø 630 mm",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 20.0,
+  "label": "S-20 Ø 20 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 20.0,
+   "toleransi": 0.3,
+   "max": 20.3
+  },
+  "ts_d2": {
+   "min": 19.7,
+   "toleransi": 0.15,
+   "max": 19.85
+  },
+  "ts_l": {
+   "min": 37.0,
+   "toleransi": 7.0,
+   "max": 44.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 25.0,
+  "label": "S-20 Ø 25 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 25.0,
+   "toleransi": 0.3,
+   "max": 25.3
+  },
+  "ts_d2": {
+   "min": 24.7,
+   "toleransi": 0.15,
+   "max": 24.85
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 32.0,
+  "label": "S-20 Ø 32 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.7,
+   "toleransi": 0.15,
+   "max": 31.85
+  },
+  "ts_l": {
+   "min": 44.0,
+   "toleransi": 8.0,
+   "max": 52.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 40.0,
+  "label": "S-20 Ø 40 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 50.0,
+  "label": "S-20 Ø 50 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.3,
+   "max": 50.3
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 63.0,
+  "label": "S-20 Ø 63 mm",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 75.0,
+  "label": "S-20 Ø 75 mm",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 90.0,
+  "label": "S-20 Ø 90 mm",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 110.0,
+  "label": "S-20 Ø 110 mm",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 125.0,
+  "label": "S-20 Ø 125 mm",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.2,
+   "max": 124.32
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 140.0,
+  "label": "S-20 Ø 140 mm",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "ts_d2": {
+   "min": 139.02,
+   "toleransi": 0.3,
+   "max": 139.32
+  },
+  "ts_l": {
+   "min": 109.0,
+   "toleransi": 10.0,
+   "max": 119.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 160.0,
+  "label": "S-20 Ø 160 mm",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 180.0,
+  "label": "S-20 Ø 180 mm",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 200.0,
+  "label": "S-20 Ø 200 mm",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 225.0,
+  "label": "S-20 Ø 225 mm",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": {
+   "min": 225.0,
+   "toleransi": 0.9,
+   "max": 225.9
+  },
+  "ts_d2": {
+   "min": 223.42,
+   "toleransi": 0.4,
+   "max": 223.82
+  },
+  "ts_l": {
+   "min": 160.0,
+   "toleransi": 15.0,
+   "max": 175.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 250.0,
+  "label": "S-20 Ø 250 mm",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 280.0,
+  "label": "S-20 Ø 280 mm",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": {
+   "min": 280.0,
+   "toleransi": 1.1,
+   "max": 281.1
+  },
+  "ts_d2": {
+   "min": 278.04,
+   "toleransi": 0.4,
+   "max": 278.44
+  },
+  "ts_l": {
+   "min": 196.0,
+   "toleransi": 15.0,
+   "max": 211.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 315.0,
+  "label": "S-20 Ø 315 mm",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 20.0,
+   "max": 234.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 355.0,
+  "label": "S-20 Ø 355 mm",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": {
+   "min": 355.0,
+   "toleransi": 1.4,
+   "max": 356.4
+  },
+  "ts_d2": {
+   "min": 352.31,
+   "toleransi": 0.4,
+   "max": 352.71
+  },
+  "ts_l": {
+   "min": 238.0,
+   "toleransi": 20.0,
+   "max": 258.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 400.0,
+  "label": "S-20 Ø 400 mm",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 450.0,
+  "label": "S-20 Ø 450 mm",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 500.0,
+  "label": "S-20 Ø 500 mm",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 560.0,
+  "label": "S-20 Ø 560 mm",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "S-20",
+  "diameter": 630.0,
+  "label": "S-20 Ø 630 mm",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 40.0,
+  "label": "KELAS-A Ø 40 mm C",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 50.0,
+  "label": "KELAS-A Ø 50 mm C",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.4,
+   "max": 50.4
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 63.0,
+  "label": "KELAS-A Ø 63 mm C",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 75.0,
+  "label": "KELAS-A Ø 75 mm C",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 90.0,
+  "label": "KELAS-A Ø 90 mm C",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 110.0,
+  "label": "KELAS-A Ø 110 mm C",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.5,
+   "max": 110.5
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 125.0,
+  "label": "KELAS-A Ø 125 mm C",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.12,
+   "max": 124.24
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 140.0,
+  "label": "KELAS-A Ø 140 mm C",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 160.0,
+  "label": "KELAS-A Ø 160 mm C",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 180.0,
+  "label": "KELAS-A Ø 180 mm C",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 200.0,
+  "label": "KELAS-A Ø 200 mm C",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 225.0,
+  "label": "KELAS-A Ø 225 mm C",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 250.0,
+  "label": "KELAS-A Ø 250 mm C",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 280.0,
+  "label": "KELAS-A Ø 280 mm C",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 315.0,
+  "label": "KELAS-A Ø 315 mm C",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 15.0,
+   "max": 229.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 355.0,
+  "label": "KELAS-A Ø 355 mm C",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 400.0,
+  "label": "KELAS-A Ø 400 mm C",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 450.0,
+  "label": "KELAS-A Ø 450 mm C",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 500.0,
+  "label": "KELAS-A Ø 500 mm C",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 560.0,
+  "label": "KELAS-A Ø 560 mm C",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-A",
+  "diameter": 630.0,
+  "label": "KELAS-A Ø 630 mm C",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 40.0,
+  "label": "KELAS-B Ø 40 mm C",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 40.0,
+   "toleransi": 0.3,
+   "max": 40.3
+  },
+  "ts_d2": {
+   "min": 39.7,
+   "toleransi": 0.15,
+   "max": 39.85
+  },
+  "ts_l": {
+   "min": 49.0,
+   "toleransi": 8.0,
+   "max": 57.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 50.0,
+  "label": "KELAS-B Ø 50 mm C",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 50.0,
+   "toleransi": 0.4,
+   "max": 50.4
+  },
+  "ts_d2": {
+   "min": 49.65,
+   "toleransi": 0.2,
+   "max": 49.85
+  },
+  "ts_l": {
+   "min": 55.0,
+   "toleransi": 8.0,
+   "max": 63.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 63.0,
+  "label": "KELAS-B Ø 63 mm C",
+  "be_d": {
+   "min": 63.0,
+   "toleransi": 0.3,
+   "max": 63.3
+  },
+  "be_exp": {
+   "min": 77.0,
+   "toleransi": 0.3,
+   "max": 77.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 63.0,
+   "toleransi": 0.4,
+   "max": 63.4
+  },
+  "ts_d2": {
+   "min": 62.56,
+   "toleransi": 0.2,
+   "max": 62.76
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 75.0,
+  "label": "KELAS-B Ø 75 mm C",
+  "be_d": {
+   "min": 75.0,
+   "toleransi": 0.3,
+   "max": 75.3
+  },
+  "be_exp": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_e": {
+   "min": 115.0,
+   "toleransi": 5.0,
+   "max": 120.0
+  },
+  "ts_d1": {
+   "min": 75.0,
+   "toleransi": 0.4,
+   "max": 75.4
+  },
+  "ts_d2": {
+   "min": 74.47,
+   "toleransi": 0.2,
+   "max": 74.67
+  },
+  "ts_l": {
+   "min": 70.0,
+   "toleransi": 10.0,
+   "max": 80.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 90.0,
+  "label": "KELAS-B Ø 90 mm C",
+  "be_d": {
+   "min": 90.0,
+   "toleransi": 0.3,
+   "max": 90.3
+  },
+  "be_exp": {
+   "min": 108.0,
+   "toleransi": 0.3,
+   "max": 108.3
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 8.0,
+   "max": 133.0
+  },
+  "ts_d1": {
+   "min": 90.0,
+   "toleransi": 0.4,
+   "max": 90.4
+  },
+  "ts_d2": {
+   "min": 89.37,
+   "toleransi": 0.2,
+   "max": 89.57
+  },
+  "ts_l": {
+   "min": 79.0,
+   "toleransi": 10.0,
+   "max": 89.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 110.0,
+  "label": "KELAS-B Ø 110 mm C",
+  "be_d": {
+   "min": 110.0,
+   "toleransi": 0.4,
+   "max": 110.4
+  },
+  "be_exp": {
+   "min": 130.0,
+   "toleransi": 0.3,
+   "max": 130.3
+  },
+  "be_e": {
+   "min": 130.0,
+   "toleransi": 8.0,
+   "max": 138.0
+  },
+  "ts_d1": {
+   "min": 110.0,
+   "toleransi": 0.5,
+   "max": 110.5
+  },
+  "ts_d2": {
+   "min": 109.23,
+   "toleransi": 0.2,
+   "max": 109.43
+  },
+  "ts_l": {
+   "min": 91.0,
+   "toleransi": 10.0,
+   "max": 101.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 125.0,
+  "label": "KELAS-B Ø 125 mm C",
+  "be_d": {
+   "min": 125.0,
+   "toleransi": 0.4,
+   "max": 125.4
+  },
+  "be_exp": {
+   "min": 147.0,
+   "toleransi": 0.3,
+   "max": 147.3
+  },
+  "be_e": {
+   "min": 140.0,
+   "toleransi": 8.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 125.0,
+   "toleransi": 0.5,
+   "max": 125.5
+  },
+  "ts_d2": {
+   "min": 124.12,
+   "toleransi": 0.12,
+   "max": 124.24
+  },
+  "ts_l": {
+   "min": 100.0,
+   "toleransi": 10.0,
+   "max": 110.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 140.0,
+  "label": "KELAS-B Ø 140 mm C",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.5,
+   "max": 140.5
+  },
+  "be_exp": {
+   "min": 161.0,
+   "toleransi": 0.3,
+   "max": 161.3
+  },
+  "be_e": {
+   "min": 145.0,
+   "toleransi": 8.0,
+   "max": 153.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 160.0,
+  "label": "KELAS-B Ø 160 mm C",
+  "be_d": {
+   "min": 160.0,
+   "toleransi": 0.5,
+   "max": 160.5
+  },
+  "be_exp": {
+   "min": 184.0,
+   "toleransi": 0.4,
+   "max": 184.4
+  },
+  "be_e": {
+   "min": 160.0,
+   "toleransi": 8.0,
+   "max": 168.0
+  },
+  "ts_d1": {
+   "min": 160.0,
+   "toleransi": 0.6,
+   "max": 160.6
+  },
+  "ts_d2": {
+   "min": 158.55,
+   "toleransi": 0.3,
+   "max": 158.85
+  },
+  "ts_l": {
+   "min": 121.0,
+   "toleransi": 10.0,
+   "max": 131.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 180.0,
+  "label": "KELAS-B Ø 180 mm C",
+  "be_d": {
+   "min": 180.0,
+   "toleransi": 0.6,
+   "max": 180.6
+  },
+  "be_exp": {
+   "min": 212.0,
+   "toleransi": 0.4,
+   "max": 212.4
+  },
+  "be_e": {
+   "min": 167.0,
+   "toleransi": 10.0,
+   "max": 177.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 200.0,
+  "label": "KELAS-B Ø 200 mm C",
+  "be_d": {
+   "min": 200.0,
+   "toleransi": 0.6,
+   "max": 200.6
+  },
+  "be_exp": {
+   "min": 228.0,
+   "toleransi": 0.5,
+   "max": 228.5
+  },
+  "be_e": {
+   "min": 175.0,
+   "toleransi": 10.0,
+   "max": 185.0
+  },
+  "ts_d1": {
+   "min": 200.0,
+   "toleransi": 0.8,
+   "max": 200.8
+  },
+  "ts_d2": {
+   "min": 198.6,
+   "toleransi": 0.3,
+   "max": 198.9
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 225.0,
+  "label": "KELAS-B Ø 225 mm C",
+  "be_d": {
+   "min": 225.0,
+   "toleransi": 0.7,
+   "max": 225.7
+  },
+  "be_exp": {
+   "min": 255.0,
+   "toleransi": 0.5,
+   "max": 255.5
+  },
+  "be_e": {
+   "min": 180.0,
+   "toleransi": 10.0,
+   "max": 190.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 250.0,
+  "label": "KELAS-B Ø 250 mm C",
+  "be_d": {
+   "min": 250.0,
+   "toleransi": 0.8,
+   "max": 250.8
+  },
+  "be_exp": {
+   "min": 280.0,
+   "toleransi": 0.6,
+   "max": 280.6
+  },
+  "be_e": {
+   "min": 195.0,
+   "toleransi": 10.0,
+   "max": 205.0
+  },
+  "ts_d1": {
+   "min": 250.0,
+   "toleransi": 1.0,
+   "max": 251.0
+  },
+  "ts_d2": {
+   "min": 248.25,
+   "toleransi": 0.4,
+   "max": 248.65
+  },
+  "ts_l": {
+   "min": 175.0,
+   "toleransi": 15.0,
+   "max": 190.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 280.0,
+  "label": "KELAS-B Ø 280 mm C",
+  "be_d": {
+   "min": 280.0,
+   "toleransi": 0.9,
+   "max": 280.9
+  },
+  "be_exp": {
+   "min": 313.0,
+   "toleransi": 0.6,
+   "max": 313.6
+  },
+  "be_e": {
+   "min": 200.0,
+   "toleransi": 10.0,
+   "max": 210.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 315.0,
+  "label": "KELAS-B Ø 315 mm C",
+  "be_d": {
+   "min": 315.0,
+   "toleransi": 1.0,
+   "max": 316.0
+  },
+  "be_exp": {
+   "min": 352.0,
+   "toleransi": 0.7,
+   "max": 352.7
+  },
+  "be_e": {
+   "min": 215.0,
+   "toleransi": 10.0,
+   "max": 225.0
+  },
+  "ts_d1": {
+   "min": 315.0,
+   "toleransi": 1.3,
+   "max": 316.3
+  },
+  "ts_d2": {
+   "min": 312.79,
+   "toleransi": 0.4,
+   "max": 313.19
+  },
+  "ts_l": {
+   "min": 214.0,
+   "toleransi": 15.0,
+   "max": 229.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 355.0,
+  "label": "KELAS-B Ø 355 mm C",
+  "be_d": {
+   "min": 355.0,
+   "toleransi": 1.1,
+   "max": 356.1
+  },
+  "be_exp": {
+   "min": 396.0,
+   "toleransi": 0.8,
+   "max": 396.8
+  },
+  "be_e": {
+   "min": 260.0,
+   "toleransi": 10.0,
+   "max": 270.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 400.0,
+  "label": "KELAS-B Ø 400 mm C",
+  "be_d": {
+   "min": 400.0,
+   "toleransi": 1.2,
+   "max": 401.2
+  },
+  "be_exp": {
+   "min": 447.0,
+   "toleransi": 0.9,
+   "max": 447.9
+  },
+  "be_e": {
+   "min": 290.0,
+   "toleransi": 10.0,
+   "max": 300.0
+  },
+  "ts_d1": {
+   "min": 400.0,
+   "toleransi": 1.7,
+   "max": 401.7
+  },
+  "ts_d2": {
+   "min": 397.2,
+   "toleransi": 0.4,
+   "max": 397.6
+  },
+  "ts_l": {
+   "min": 265.0,
+   "toleransi": 20.0,
+   "max": 285.0
+  }
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 450.0,
+  "label": "KELAS-B Ø 450 mm C",
+  "be_d": {
+   "min": 450.0,
+   "toleransi": 1.4,
+   "max": 451.4
+  },
+  "be_exp": {
+   "min": 502.0,
+   "toleransi": 1.0,
+   "max": 503.0
+  },
+  "be_e": {
+   "min": 320.0,
+   "toleransi": 10.0,
+   "max": 330.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 500.0,
+  "label": "KELAS-B Ø 500 mm C",
+  "be_d": {
+   "min": 500.0,
+   "toleransi": 1.5,
+   "max": 501.5
+  },
+  "be_exp": {
+   "min": 557.0,
+   "toleransi": 1.1,
+   "max": 558.1
+  },
+  "be_e": {
+   "min": 340.0,
+   "toleransi": 10.0,
+   "max": 350.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 560.0,
+  "label": "KELAS-B Ø 560 mm C",
+  "be_d": {
+   "min": 560.0,
+   "toleransi": 1.7,
+   "max": 561.7
+  },
+  "be_exp": {
+   "min": 625.0,
+   "toleransi": 1.3,
+   "max": 626.3
+  },
+  "be_e": {
+   "min": 380.0,
+   "toleransi": 10.0,
+   "max": 390.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "KELAS-B",
+  "diameter": 630.0,
+  "label": "KELAS-B Ø 630 mm C",
+  "be_d": {
+   "min": 630.0,
+   "toleransi": 1.9,
+   "max": 631.9
+  },
+  "be_exp": {
+   "min": 703.0,
+   "toleransi": 1.4,
+   "max": 704.4
+  },
+  "be_e": {
+   "min": 415.0,
+   "toleransi": 10.0,
+   "max": 425.0
+  },
+  "ts_d1": null,
+  "ts_d2": null,
+  "ts_l": null
+ },
+ {
+  "jenis": "TYPE-I",
+  "diameter": 36.0,
+  "label": "TYPE-I Ø 36 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 36.2,
+   "toleransi": 0.2,
+   "max": 36.4
+  },
+  "ts_d2": {
+   "min": 35.5,
+   "toleransi": 0.1,
+   "max": 35.6
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-I",
+  "diameter": 68.0,
+  "label": "TYPE-I Ø 68 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 68.25,
+   "toleransi": 0.25,
+   "max": 68.5
+  },
+  "ts_d2": {
+   "min": 67.5,
+   "toleransi": 0.1,
+   "max": 67.6
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-I",
+  "diameter": 111.0,
+  "label": "TYPE-I Ø 111 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 111.5,
+   "toleransi": 0.25,
+   "max": 111.75
+  },
+  "ts_d2": {
+   "min": 110.4,
+   "toleransi": 0.1,
+   "max": 110.5
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-II",
+  "diameter": 34.0,
+  "label": "TYPE-II Ø 34 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 34.2,
+   "toleransi": 0.2,
+   "max": 34.4
+  },
+  "ts_d2": {
+   "min": 33.5,
+   "toleransi": 0.1,
+   "max": 33.6
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-II",
+  "diameter": 64.0,
+  "label": "TYPE-II Ø 64 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 64.25,
+   "toleransi": 0.25,
+   "max": 64.5
+  },
+  "ts_d2": {
+   "min": 63.5,
+   "toleransi": 0.1,
+   "max": 63.6
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-II",
+  "diameter": 106.0,
+  "label": "TYPE-II Ø 106 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 106.5,
+   "toleransi": 0.25,
+   "max": 106.75
+  },
+  "ts_d2": {
+   "min": 105.4,
+   "toleransi": 0.1,
+   "max": 105.5
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-III",
+  "diameter": 33.0,
+  "label": "TYPE-III Ø 33 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 33.2,
+   "toleransi": 0.2,
+   "max": 33.4
+  },
+  "ts_d2": {
+   "min": 32.6,
+   "toleransi": 0.1,
+   "max": 32.7
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-III",
+  "diameter": 63.0,
+  "label": "TYPE-III Ø 63 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 63.25,
+   "toleransi": 0.25,
+   "max": 63.5
+  },
+  "ts_d2": {
+   "min": 62.5,
+   "toleransi": 0.1,
+   "max": 62.6
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "TYPE-III",
+  "diameter": 104.0,
+  "label": "TYPE-III Ø 104 mm",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 104.5,
+   "toleransi": 0.25,
+   "max": 104.75
+  },
+  "ts_d2": {
+   "min": 103.4,
+   "toleransi": 0.1,
+   "max": 103.5
+  },
+  "ts_l": {
+   "min": 75.0,
+   "toleransi": 4.0,
+   "max": 79.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 1.0,
+  "label": "VP - 1 \"",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.55,
+   "max": 32.55
+  },
+  "ts_d2": {
+   "min": 31.06,
+   "toleransi": 0.15,
+   "max": 31.21
+  },
+  "ts_l": {
+   "min": 40.0,
+   "toleransi": 8.0,
+   "max": 48.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 2.0,
+  "label": "VP - 2 \"",
+  "be_d": {
+   "min": 60.0,
+   "toleransi": 0.4,
+   "max": 60.4
+  },
+  "be_exp": {
+   "min": 74.2,
+   "toleransi": 0.2,
+   "max": 74.4
+  },
+  "be_e": {
+   "min": 106.0,
+   "toleransi": 5.0,
+   "max": 111.0
+  },
+  "ts_d1": {
+   "min": 60.0,
+   "toleransi": 0.8,
+   "max": 60.8
+  },
+  "ts_d2": {
+   "min": 59.2,
+   "toleransi": 0.2,
+   "max": 59.4
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 3.0,
+  "label": "VP - 3 \"",
+  "be_d": {
+   "min": 89.0,
+   "toleransi": 0.5,
+   "max": 89.5
+  },
+  "be_exp": {
+   "min": 107.0,
+   "toleransi": 0.5,
+   "max": 107.5
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 5.0,
+   "max": 130.0
+  },
+  "ts_d1": {
+   "min": 89.0,
+   "toleransi": 0.9,
+   "max": 89.9
+  },
+  "ts_d2": {
+   "min": 87.17,
+   "toleransi": 0.2,
+   "max": 87.37
+  },
+  "ts_l": {
+   "min": 72.0,
+   "toleransi": 10.0,
+   "max": 82.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 4.0,
+  "label": "VP - 4 \"",
+  "be_d": {
+   "min": 114.0,
+   "toleransi": 0.6,
+   "max": 114.6
+  },
+  "be_exp": {
+   "min": 133.4,
+   "toleransi": 0.5,
+   "max": 133.9
+  },
+  "be_e": {
+   "min": 143.0,
+   "toleransi": 5.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 114.0,
+   "toleransi": 0.9,
+   "max": 114.9
+  },
+  "ts_d2": {
+   "min": 111.97,
+   "toleransi": 0.2,
+   "max": 112.17
+  },
+  "ts_l": {
+   "min": 92.0,
+   "toleransi": 10.0,
+   "max": 102.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 5.0,
+  "label": "VP - 5 \"",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.8,
+   "max": 140.8
+  },
+  "be_exp": {
+   "min": 162.2,
+   "toleransi": 0.6,
+   "max": 162.8
+  },
+  "be_e": {
+   "min": 151.0,
+   "toleransi": 5.0,
+   "max": 156.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.9,
+   "max": 140.9
+  },
+  "ts_d2": {
+   "min": 137.7,
+   "toleransi": 0.3,
+   "max": 138.0
+  },
+  "ts_l": {
+   "min": 123.0,
+   "toleransi": 10.0,
+   "max": 133.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 6.0,
+  "label": "VP - 6 \"",
+  "be_d": {
+   "min": 165.0,
+   "toleransi": 1.0,
+   "max": 166.0
+  },
+  "be_exp": {
+   "min": 189.0,
+   "toleransi": 0.8,
+   "max": 189.8
+  },
+  "be_e": {
+   "min": 162.0,
+   "toleransi": 10.0,
+   "max": 172.0
+  },
+  "ts_d1": {
+   "min": 165.0,
+   "toleransi": 1.0,
+   "max": 166.0
+  },
+  "ts_d2": {
+   "min": 162.4,
+   "toleransi": 0.3,
+   "max": 162.7
+  },
+  "ts_l": {
+   "min": 140.0,
+   "toleransi": 10.0,
+   "max": 150.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 8.0,
+  "label": "VP - 8 \"",
+  "be_d": {
+   "min": 216.0,
+   "toleransi": 1.3,
+   "max": 217.3
+  },
+  "be_exp": {
+   "min": 242.5,
+   "toleransi": 1.0,
+   "max": 243.5
+  },
+  "be_e": {
+   "min": 187.0,
+   "toleransi": 10.0,
+   "max": 197.0
+  },
+  "ts_d1": {
+   "min": 216.0,
+   "toleransi": 1.4,
+   "max": 217.4
+  },
+  "ts_d2": {
+   "min": 212.57,
+   "toleransi": 0.3,
+   "max": 212.87
+  },
+  "ts_l": {
+   "min": 200.0,
+   "toleransi": 15.0,
+   "max": 215.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 10.0,
+  "label": "VP - 10 \"",
+  "be_d": {
+   "min": 267.0,
+   "toleransi": 1.6,
+   "max": 268.6
+  },
+  "be_exp": {
+   "min": 298.2,
+   "toleransi": 1.2,
+   "max": 299.4
+  },
+  "be_e": {
+   "min": 201.0,
+   "toleransi": 10.0,
+   "max": 211.0
+  },
+  "ts_d1": {
+   "min": 267.0,
+   "toleransi": 1.7,
+   "max": 268.7
+  },
+  "ts_d2": {
+   "min": 263.44,
+   "toleransi": 0.3,
+   "max": 263.74
+  },
+  "ts_l": {
+   "min": 250.0,
+   "toleransi": 15.0,
+   "max": 265.0
+  }
+ },
+ {
+  "jenis": "VP",
+  "diameter": 12.0,
+  "label": "VP - 12 \"",
+  "be_d": {
+   "min": 318.0,
+   "toleransi": 1.9,
+   "max": 319.9
+  },
+  "be_exp": {
+   "min": 352.2,
+   "toleransi": 1.4,
+   "max": 353.6
+  },
+  "be_e": {
+   "min": 226.0,
+   "toleransi": 10.0,
+   "max": 236.0
+  },
+  "ts_d1": {
+   "min": 318.0,
+   "toleransi": 2.0,
+   "max": 320.0
+  },
+  "ts_d2": {
+   "min": 313.76,
+   "toleransi": 0.4,
+   "max": 314.16
+  },
+  "ts_l": {
+   "min": 300.0,
+   "toleransi": 200.0,
+   "max": 500.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 2.0,
+  "label": "VU - 2 \"",
+  "be_d": {
+   "min": 60.0,
+   "toleransi": 0.4,
+   "max": 60.4
+  },
+  "be_exp": {
+   "min": 74.2,
+   "toleransi": 0.2,
+   "max": 74.4
+  },
+  "be_e": {
+   "min": 106.0,
+   "toleransi": 5.0,
+   "max": 111.0
+  },
+  "ts_d1": {
+   "min": 60.0,
+   "toleransi": 0.8,
+   "max": 60.8
+  },
+  "ts_d2": {
+   "min": 59.2,
+   "toleransi": 0.2,
+   "max": 59.4
+  },
+  "ts_l": {
+   "min": 63.0,
+   "toleransi": 10.0,
+   "max": 73.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 3.0,
+  "label": "VU - 3 \"",
+  "be_d": {
+   "min": 89.0,
+   "toleransi": 0.5,
+   "max": 89.5
+  },
+  "be_exp": {
+   "min": 107.0,
+   "toleransi": 0.5,
+   "max": 107.5
+  },
+  "be_e": {
+   "min": 125.0,
+   "toleransi": 5.0,
+   "max": 130.0
+  },
+  "ts_d1": {
+   "min": 89.0,
+   "toleransi": 0.9,
+   "max": 89.9
+  },
+  "ts_d2": {
+   "min": 87.17,
+   "toleransi": 0.2,
+   "max": 87.37
+  },
+  "ts_l": {
+   "min": 72.0,
+   "toleransi": 10.0,
+   "max": 82.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 4.0,
+  "label": "VU - 4 \"",
+  "be_d": {
+   "min": 114.0,
+   "toleransi": 0.6,
+   "max": 114.6
+  },
+  "be_exp": {
+   "min": 133.4,
+   "toleransi": 0.5,
+   "max": 133.9
+  },
+  "be_e": {
+   "min": 143.0,
+   "toleransi": 5.0,
+   "max": 148.0
+  },
+  "ts_d1": {
+   "min": 114.0,
+   "toleransi": 0.9,
+   "max": 114.9
+  },
+  "ts_d2": {
+   "min": 111.97,
+   "toleransi": 0.2,
+   "max": 112.17
+  },
+  "ts_l": {
+   "min": 92.0,
+   "toleransi": 10.0,
+   "max": 102.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 5.0,
+  "label": "VU - 5 \"",
+  "be_d": {
+   "min": 140.0,
+   "toleransi": 0.8,
+   "max": 140.8
+  },
+  "be_exp": {
+   "min": 162.2,
+   "toleransi": 0.6,
+   "max": 162.8
+  },
+  "be_e": {
+   "min": 151.0,
+   "toleransi": 5.0,
+   "max": 156.0
+  },
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.9,
+   "max": 140.9
+  },
+  "ts_d2": {
+   "min": 137.7,
+   "toleransi": 0.3,
+   "max": 138.0
+  },
+  "ts_l": {
+   "min": 123.0,
+   "toleransi": 10.0,
+   "max": 133.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 6.0,
+  "label": "VU - 6 \"",
+  "be_d": {
+   "min": 165.0,
+   "toleransi": 1.0,
+   "max": 166.0
+  },
+  "be_exp": {
+   "min": 189.0,
+   "toleransi": 0.8,
+   "max": 189.8
+  },
+  "be_e": {
+   "min": 162.0,
+   "toleransi": 10.0,
+   "max": 172.0
+  },
+  "ts_d1": {
+   "min": 165.0,
+   "toleransi": 1.0,
+   "max": 166.0
+  },
+  "ts_d2": {
+   "min": 162.4,
+   "toleransi": 0.3,
+   "max": 162.7
+  },
+  "ts_l": {
+   "min": 140.0,
+   "toleransi": 10.0,
+   "max": 150.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 8.0,
+  "label": "VU - 8 \"",
+  "be_d": {
+   "min": 216.0,
+   "toleransi": 1.3,
+   "max": 217.3
+  },
+  "be_exp": {
+   "min": 242.5,
+   "toleransi": 1.0,
+   "max": 243.5
+  },
+  "be_e": {
+   "min": 187.0,
+   "toleransi": 10.0,
+   "max": 197.0
+  },
+  "ts_d1": {
+   "min": 216.0,
+   "toleransi": 1.4,
+   "max": 217.4
+  },
+  "ts_d2": {
+   "min": 212.57,
+   "toleransi": 0.3,
+   "max": 212.87
+  },
+  "ts_l": {
+   "min": 200.0,
+   "toleransi": 15.0,
+   "max": 215.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 10.0,
+  "label": "VU - 10 \"",
+  "be_d": {
+   "min": 267.0,
+   "toleransi": 1.6,
+   "max": 268.6
+  },
+  "be_exp": {
+   "min": 298.2,
+   "toleransi": 1.2,
+   "max": 299.4
+  },
+  "be_e": {
+   "min": 201.0,
+   "toleransi": 10.0,
+   "max": 211.0
+  },
+  "ts_d1": {
+   "min": 267.0,
+   "toleransi": 1.7,
+   "max": 268.7
+  },
+  "ts_d2": {
+   "min": 263.44,
+   "toleransi": 0.3,
+   "max": 263.74
+  },
+  "ts_l": {
+   "min": 250.0,
+   "toleransi": 15.0,
+   "max": 265.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 12.0,
+  "label": "VU - 12 \"",
+  "be_d": {
+   "min": 318.0,
+   "toleransi": 1.9,
+   "max": 319.9
+  },
+  "be_exp": {
+   "min": 352.2,
+   "toleransi": 1.4,
+   "max": 353.6
+  },
+  "be_e": {
+   "min": 226.0,
+   "toleransi": 10.0,
+   "max": 236.0
+  },
+  "ts_d1": {
+   "min": 318.0,
+   "toleransi": 2.0,
+   "max": 320.0
+  },
+  "ts_d2": {
+   "min": 313.76,
+   "toleransi": 0.4,
+   "max": 314.16
+  },
+  "ts_l": {
+   "min": 300.0,
+   "toleransi": 200.0,
+   "max": 500.0
+  }
+ },
+ {
+  "jenis": "VU",
+  "diameter": 14.0,
+  "label": "VU - 14 \"",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 370.0,
+   "toleransi": 2.2,
+   "max": 372.2
+  },
+  "ts_d2": {
+   "min": 365.1,
+   "toleransi": 0.4,
+   "max": 365.5
+  },
+  "ts_l": {
+   "min": 350.0,
+   "toleransi": 200.0,
+   "max": 550.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 1.0,
+  "label": "AW - 1 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.5,
+   "toleransi": 0.15,
+   "max": 31.65
+  },
+  "ts_l": {
+   "min": 30.0,
+   "toleransi": 8.0,
+   "max": 38.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 2.0,
+  "label": "AW - 2 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 60.0,
+   "toleransi": 0.5,
+   "max": 60.5
+  },
+  "ts_d2": {
+   "min": 59.2,
+   "toleransi": 0.2,
+   "max": 59.4
+  },
+  "ts_l": {
+   "min": 50.0,
+   "toleransi": 10.0,
+   "max": 60.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 3.0,
+  "label": "AW - 3 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 89.0,
+   "toleransi": 0.6,
+   "max": 89.6
+  },
+  "ts_d2": {
+   "min": 88.1,
+   "toleransi": 0.2,
+   "max": 88.3
+  },
+  "ts_l": {
+   "min": 73.0,
+   "toleransi": 10.0,
+   "max": 83.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 4.0,
+  "label": "AW - 4 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 114.0,
+   "toleransi": 0.7,
+   "max": 114.7
+  },
+  "ts_d2": {
+   "min": 113.0,
+   "toleransi": 0.2,
+   "max": 113.2
+  },
+  "ts_l": {
+   "min": 120.0,
+   "toleransi": 10.0,
+   "max": 130.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 5.0,
+  "label": "AW - 5 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.9,
+   "max": 140.9
+  },
+  "ts_d2": {
+   "min": 138.8,
+   "toleransi": 0.2,
+   "max": 139.0
+  },
+  "ts_l": {
+   "min": 123.0,
+   "toleransi": 10.0,
+   "max": 133.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 6.0,
+  "label": "AW - 6 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 165.0,
+   "toleransi": 1.2,
+   "max": 166.2
+  },
+  "ts_d2": {
+   "min": 163.7,
+   "toleransi": 0.3,
+   "max": 164.0
+  },
+  "ts_l": {
+   "min": 130.0,
+   "toleransi": 10.0,
+   "max": 140.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 8.0,
+  "label": "AW - 8 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 216.0,
+   "toleransi": 1.4,
+   "max": 217.4
+  },
+  "ts_d2": {
+   "min": 214.5,
+   "toleransi": 0.3,
+   "max": 214.8
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 10.0,
+  "label": "AW - 10 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 267.0,
+   "toleransi": 1.8,
+   "max": 268.8
+  },
+  "ts_d2": {
+   "min": 265.15,
+   "toleransi": 0.3,
+   "max": 265.45
+  },
+  "ts_l": {
+   "min": 180.0,
+   "toleransi": 15.0,
+   "max": 195.0
+  }
+ },
+ {
+  "jenis": "AW",
+  "diameter": 12.0,
+  "label": "AW - 12 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 318.0,
+   "toleransi": 2.0,
+   "max": 320.0
+  },
+  "ts_d2": {
+   "min": 315.0,
+   "toleransi": 0.5,
+   "max": 315.5
+  },
+  "ts_l": {
+   "min": 220.0,
+   "toleransi": 20.0,
+   "max": 240.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 2.0,
+  "label": "D - 2 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 60.0,
+   "toleransi": 0.5,
+   "max": 60.5
+  },
+  "ts_d2": {
+   "min": 59.2,
+   "toleransi": 0.2,
+   "max": 59.4
+  },
+  "ts_l": {
+   "min": 50.0,
+   "toleransi": 10.0,
+   "max": 60.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 3.0,
+  "label": "D - 3 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 89.0,
+   "toleransi": 0.6,
+   "max": 89.6
+  },
+  "ts_d2": {
+   "min": 88.1,
+   "toleransi": 0.2,
+   "max": 88.3
+  },
+  "ts_l": {
+   "min": 73.0,
+   "toleransi": 10.0,
+   "max": 83.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 4.0,
+  "label": "D - 4 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 114.0,
+   "toleransi": 0.7,
+   "max": 114.7
+  },
+  "ts_d2": {
+   "min": 113.0,
+   "toleransi": 0.2,
+   "max": 113.2
+  },
+  "ts_l": {
+   "min": 120.0,
+   "toleransi": 10.0,
+   "max": 130.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 5.0,
+  "label": "D - 5 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 140.0,
+   "toleransi": 0.9,
+   "max": 140.9
+  },
+  "ts_d2": {
+   "min": 138.8,
+   "toleransi": 0.2,
+   "max": 139.0
+  },
+  "ts_l": {
+   "min": 123.0,
+   "toleransi": 10.0,
+   "max": 133.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 6.0,
+  "label": "D - 6 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 165.0,
+   "toleransi": 1.2,
+   "max": 166.2
+  },
+  "ts_d2": {
+   "min": 163.7,
+   "toleransi": 0.3,
+   "max": 164.0
+  },
+  "ts_l": {
+   "min": 130.0,
+   "toleransi": 10.0,
+   "max": 140.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 8.0,
+  "label": "D - 8 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 216.0,
+   "toleransi": 1.4,
+   "max": 217.4
+  },
+  "ts_d2": {
+   "min": 214.5,
+   "toleransi": 0.3,
+   "max": 214.8
+  },
+  "ts_l": {
+   "min": 145.0,
+   "toleransi": 15.0,
+   "max": 160.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 10.0,
+  "label": "D - 10 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 267.0,
+   "toleransi": 1.8,
+   "max": 268.8
+  },
+  "ts_d2": {
+   "min": 265.15,
+   "toleransi": 0.3,
+   "max": 265.45
+  },
+  "ts_l": {
+   "min": 180.0,
+   "toleransi": 15.0,
+   "max": 195.0
+  }
+ },
+ {
+  "jenis": "D",
+  "diameter": 12.0,
+  "label": "D - 12 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 318.0,
+   "toleransi": 2.0,
+   "max": 320.0
+  },
+  "ts_d2": {
+   "min": 315.0,
+   "toleransi": 0.5,
+   "max": 315.5
+  },
+  "ts_l": {
+   "min": 220.0,
+   "toleransi": 20.0,
+   "max": 240.0
+  }
+ },
+ {
+  "jenis": "C",
+  "diameter": 1.0,
+  "label": "C - 1 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 32.0,
+   "toleransi": 0.3,
+   "max": 32.3
+  },
+  "ts_d2": {
+   "min": 31.5,
+   "toleransi": 0.15,
+   "max": 31.65
+  },
+  "ts_l": {
+   "min": 30.0,
+   "toleransi": 8.0,
+   "max": 38.0
+  }
+ },
+ {
+  "jenis": "C",
+  "diameter": 3.0,
+  "label": "C - 3 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 89.0,
+   "toleransi": 0.6,
+   "max": 89.6
+  },
+  "ts_d2": {
+   "min": 88.1,
+   "toleransi": 0.2,
+   "max": 88.3
+  },
+  "ts_l": {
+   "min": 73.0,
+   "toleransi": 10.0,
+   "max": 83.0
+  }
+ },
+ {
+  "jenis": "C",
+  "diameter": 4.0,
+  "label": "C - 4 \" P",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 114.0,
+   "toleransi": 0.7,
+   "max": 114.7
+  },
+  "ts_d2": {
+   "min": 113.0,
+   "toleransi": 0.2,
+   "max": 113.2
+  },
+  "ts_l": {
+   "min": 120.0,
+   "toleransi": 10.0,
+   "max": 130.0
+  }
+ },
+ {
+  "jenis": "AWLON",
+  "diameter": 4.0,
+  "label": "AWLON - 4 \"",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 114.0,
+   "toleransi": 0.7,
+   "max": 114.7
+  },
+  "ts_d2": {
+   "min": 113.0,
+   "toleransi": 0.2,
+   "max": 113.2
+  },
+  "ts_l": {
+   "min": 120.0,
+   "toleransi": 10.0,
+   "max": 130.0
+  }
+ },
+ {
+  "jenis": "AW LON",
+  "diameter": 3.0,
+  "label": "AW LON - 3 \"",
+  "be_d": null,
+  "be_exp": null,
+  "be_e": null,
+  "ts_d1": {
+   "min": 89.0,
+   "toleransi": 0.6,
+   "max": 89.6
+  },
+  "ts_d2": {
+   "min": 88.1,
+   "toleransi": 0.2,
+   "max": 88.3
+  },
+  "ts_l": {
+   "min": 73.0,
+   "toleransi": 10.0,
+   "max": 83.0
+  }
+ }
+]
