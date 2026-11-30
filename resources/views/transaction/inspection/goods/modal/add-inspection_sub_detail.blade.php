@@ -318,4 +318,26 @@
         color: #179BAE !important;
     }
 
+    /* Native select #bets_type sebelumnya terpotong tingginya; samakan dengan
+       kontrol lain (select2/input) dan rapikan vertical alignment grid. */
+    #addSubDetailInspection #bets_type {
+        height: calc(2.75rem + 2px);
+        line-height: 1.5;
+        padding: .5rem .75rem;
+        vertical-align: middle;
+    }
+    #addSubDetailInspection fieldset .row {
+        align-items: center;
+    }
+    #addSubDetailInspection fieldset .row > [class^="col-"] > p,
+    #addSubDetailInspection fieldset .row > [class*=" col-"] > p {
+        margin-bottom: 0;
+    }
+    #addSubDetailInspection .form-control {
+        height: calc(2.75rem + 2px);
+    }
+    #addSubDetailInspection textarea.form-control {
+        height: auto;
+    }
+
   </style>

@@ -735,6 +735,11 @@ class GoodsController extends Controller
             'headerRelation.locationRelation',
             'detailRelation',
         ])->where('inspection_detail', $detail_code)->get();
+        // Shift yang hanya berisi entry Bell End / TS End tidak punya progress
+        // pipa; report pipa akan 500 saat mengakses $data[0]. Beri pesan ramah.
+        if ($data_report->isEmpty()) {
+            abort(404, 'Shift ini tidak punya progress pipa. Gunakan report PDF Bell End / TS End.');
+        }
         $check_approval = ApprovalHistory::where('transaction_code', $detail_code)->first();
         $count_approval = ApprovalHistory::where('transaction_code', $detail_code)->count();
         $set_approval = ApprovalHistory::where('transaction_code', $detail_code)->get();
@@ -910,6 +915,9 @@ class GoodsController extends Controller
         }
         if (!$this->canViewShift($detail_code)) {
             abort(403, 'You are not allowed to access this transaction');
+        }
+        if (InspectionGoodsSubDetail::where('inspection_detail', $detail_code)->count() === 0) {
+            abort(404, 'Shift ini tidak punya progress pipa. Gunakan report PDF Bell End / TS End.');
         }
 
         $filename = 'LIMS_Inspection_Goods_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.xlsx';

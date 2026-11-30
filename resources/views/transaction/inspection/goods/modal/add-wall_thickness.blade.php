@@ -22,7 +22,7 @@
             <div class="modal-body qc-goods-modal__body">
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="tabs-wall-1" role="tabpanel" aria-labelledby="tabs-wall-1-tab"> 
-                        <fieldset class="scheduler-border qc-goods-modal__section">
+                        <fieldset class="scheduler-border qc-goods-modal__section js-pipe-section">
                             <legend class="scheduler-border">General Inspection</legend>
                             <div class="row qc-goods-modal__grid">
                                 <div class="col-2 mt-2">
@@ -72,7 +72,7 @@
                             
                             </div>
                         </fieldset>
-                        <fieldset class="scheduler-border p-0 mx-2 qc-goods-modal__section">
+                        <fieldset class="scheduler-border p-0 mx-2 qc-goods-modal__section js-pipe-section">
                             <legend class="scheduler-border">Detail Inspection</legend>
                            
                             <div class="row qc-goods-modal__grid">
@@ -109,7 +109,7 @@
                                 </div>
                             </div>
                         </fieldset>
-                        <fieldset class="scheduler-border qc-goods-modal__section">
+                        <fieldset class="scheduler-border qc-goods-modal__section js-pipe-section">
                             <legend class="scheduler-border">Material Inspection</legend>
                             <div class="row qc-goods-modal__grid">
                                 <div class="col-2 mt-2">
@@ -128,7 +128,7 @@
                             </div>
 
                         </fieldset>
-                        <fieldset class="scheduler-border qc-goods-modal__section">
+                        <fieldset class="scheduler-border qc-goods-modal__section js-pipe-section">
                             <legend class="scheduler-border">Wall Thickness Dimension</legend>
                             <div class="qc-goods-modal__table-wrap">
                             <table class="datatable-stepper" id="label_wt">
@@ -155,7 +155,7 @@
                             <legend class="scheduler-border">Bell End / TS End</legend>
                             <div id="bets_list_container"><p class="text-muted" style="font-size:11px">Tidak ada entry.</p></div>
                         </fieldset>
-                        <fieldset class="scheduler-border qc-goods-modal__section">
+                        <fieldset class="scheduler-border qc-goods-modal__section js-pipe-section">
                             <legend class="scheduler-border">Evaluation Spec</legend>
                             <div class="row qc-goods-modal__grid">
                                 <div class="col-2 mt-2">
@@ -164,8 +164,11 @@
                                 <div class="col-4 mt-2">
                                      <p id="label_evaluation_spec"></p>
                                 </div>
-                                
+
                             </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border qc-goods-modal__section">
+                            <legend class="scheduler-border">Approval</legend>
                             <div class="row qc-goods-modal__grid" id="ig_approval_container" hidden>
                                 <div class="col-2 mt-2">
                                     <p>Approval</p>

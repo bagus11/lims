@@ -476,6 +476,11 @@ $(document).on('change input', '.bets_value', function () {
             $('#tab_progress').html(progress_tab);
             $('#tab_progress').prop('hidden', false)
 
+            // Shift yang hanya berisi entry Bell End / TS End tidak punya data
+            // pipa; sembunyikan section pipa (General/Detail/Material/WT/Eval)
+            // agar tidak menampilkan baris kosong.
+            $('.js-pipe-section').toggle(response.detail != null)
+
             if (response.detail) {
                 $('#label_inspector').html(response.detail.inspector ? ': ' + escapeHtml(response.detail.inspector_relation.name) : ': ')
 
@@ -1025,6 +1030,9 @@ $(document).on('change input', '.bets_value', function () {
     }
 
     function renderBetsList(entries, shiftLocked) {
+        // Sembunyikan seluruh fieldset Bell End / TS End bila shift ini tidak
+        // punya entry BE/TS (mis. shift pipa biasa).
+        $('#bets_list_container').closest('fieldset').toggle(entries.length > 0)
         if (!entries.length) {
             $('#bets_list_container').html('<p class="text-muted" style="font-size:11px">Tidak ada entry.</p>')
             return
