@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreBetsRequest;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreHeaderRequest;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreSubDetailInspectionRequest;
+use App\Http\Requests\Transaction\Inspection\Goods\UpdateBetsRequest;
 use App\Http\Requests\Transaction\UpdateInspectionGoodSubDetailRequest;
 use App\Models\Master\MasterProduct;
 use App\Models\Master\Material;
@@ -381,6 +382,53 @@ class GoodsController extends Controller
         });
 
         return ResponseFormatter::success($post, 'Bell End / TS End entry successfully saved');
+    }
+    function getInspectionGoodsBets(Request $request) {
+        if (!$this->canViewShift($request->inspection_detail)) {
+            return $this->forbiddenResponse();
+        }
+        $data = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'userRelation'])
+            ->where('inspection_detail', $request->inspection_detail)->orderBy('id')->get();
+        $logs = InspectionGoodsBetsLog::with('creatorRelation')
+            ->whereIn('inspection_sub_detail', $data->pluck('inspection_sub_detail'))
+            ->orderBy('id', 'desc')->get()->groupBy('inspection_sub_detail');
+
+        return response()->json(['data' => $data, 'logs' => $logs]);
+    }
+
+    function updateInspectionGoodsBets(Request $request, UpdateBetsRequest $updateBetsRequest) {
+        $updateBetsRequest->validated();
+        $bets = InspectionGoodsBets::where('inspection_sub_detail', $request->inspection_sub_detail)->first();
+        if (!$bets) {
+            return ResponseFormatter::error(null, 'Bell End / TS End entry not found', 404);
+        }
+        if ($guard = $this->rejectIfShiftLocked($bets->inspection_detail)) {
+            return $guard;
+        }
+
+        $post = [
+            'machine_id' => $request->machine_id,
+            'inspector' => $request->inspector,
+            'length_of_pipe' => $request->length_of_pipe,
+            'remark' => $request->bets_remark,
+        ];
+        foreach (BetsSpec::MEASUREMENT_FIELDS as $field) {
+            $post[$field] = $request->input($field);
+        }
+
+        DB::transaction(function () use ($bets, $post, $request) {
+            $bets->update($post);
+            InspectionGoodsBetsLog::create(array_merge(
+                $bets->fresh()->only(array_merge([
+                    'inspection_header', 'inspection_detail', 'inspection_sub_detail', 'shift', 'type',
+                    'product_id', 'machine_id', 'inspector', 'user_id', 'length_of_pipe', 'status',
+                    'p1_min', 'p1_max', 'p2_min', 'p2_max', 'p3_min', 'p3_max',
+                ], BetsSpec::MEASUREMENT_FIELDS)),
+                ['creator' => auth()->user()->id, 'remark' => $request->reason]
+            ));
+        });
+
+        return ResponseFormatter::success($post, 'Bell End / TS End entry successfully updated');
     }
     function mappingInspectionProgress(Request $request) {
         if (!$this->canViewShift($request->inspection_detail)) {

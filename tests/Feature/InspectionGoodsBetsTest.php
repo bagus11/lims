@@ -124,4 +124,50 @@ class InspectionGoodsBetsTest extends TestCase
         $bets->refresh();
         $this->assertSame(0, (int) $bets->status);
     }
+
+    public function test_bets_entry_update_requires_reason_and_writes_log()
+    {
+        [$approvalHeader, $machine, $creator] = $this->fixtures();
+        $this->actingAs($creator);
+
+        $product = MasterProduct::create(array_merge($this->legacyMasterProductDefaults(), [
+            'seri' => 'S-6,3', 'join' => 'TEST', 'ukuran' => '63 MM', 'marking' => 'TEST-BETS-UPD',
+            'user_id' => $creator->id, 'min_ts_d1' => '63', 'max_ts_d1' => '63.4',
+            'min_ts_d2' => '62.56', 'max_ts_d2' => '62.76', 'min_ts_l' => '63', 'max_ts_l' => '73',
+        ]));
+        $code = $this->postJson(route('addInspectionGoodsHeader'), ['location_id' => $approvalHeader->location])
+            ->assertOk()->json('data.inspection_code');
+        $detail = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 1)->firstOrFail();
+        $this->postJson(route('addInspectionGoodsBets'), [
+            'detail_inspection_code_id' => $detail->detail_inspection_code,
+            'bets_type' => BetsSpec::TYPE_TS, 'product' => $product->id,
+            'machine_id' => $machine->id, 'inspector' => $creator->id,
+            'p1_r1_1' => 63.1,
+        ])->assertOk();
+        $bets = InspectionGoodsBets::where('inspection_detail', $detail->detail_inspection_code)->firstOrFail();
+
+        // tanpa reason ditolak
+        $this->postJson(route('updateInspectionGoodsBets'), [
+            'inspection_sub_detail' => $bets->inspection_sub_detail,
+            'machine_id' => $machine->id, 'inspector' => $creator->id, 'p1_r1_1' => 63.2,
+        ])->assertStatus(422);
+
+        $this->postJson(route('updateInspectionGoodsBets'), [
+            'inspection_sub_detail' => $bets->inspection_sub_detail,
+            'machine_id' => $machine->id, 'inspector' => $creator->id,
+            'p1_r1_1' => 63.2, 'reason' => 'salah baca jangka sorong',
+        ])->assertOk();
+
+        $bets->refresh();
+        $this->assertSame(63.2, (float) $bets->p1_r1_1);
+        $this->assertDatabaseHas('inspection_goods_bets_logs', [
+            'inspection_sub_detail' => $bets->inspection_sub_detail, 'remark' => 'salah baca jangka sorong',
+        ]);
+
+        // list endpoint
+        $list = $this->getJson(route('getInspectionGoodsBets') . '?inspection_detail=' . urlencode($detail->detail_inspection_code))
+            ->assertOk()->json();
+        $this->assertCount(1, $list['data']);
+        $this->assertCount(2, $list['logs'][$bets->inspection_sub_detail]); // created + updated
+    }
 }
