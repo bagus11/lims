@@ -265,7 +265,6 @@
 
                                             <fieldset class="scheduler-border">
                                                 <legend class="scheduler-border">Spesifikasi Bell End / TS End</legend>
-                                                <p style="font-size:11px;color:#64748b;margin:0 0 12px">Nilai Min &amp; Max menjadi acuan otomatis saat inspeksi Bell End / TS End. Kosongkan bila produk ini tidak diinspeksi untuk salah satu jenis.</p>
                                                 @foreach ([
                                                     'Bell End' => ['be_d' => 'Diameter (D)', 'be_exp' => 'Exspansi (EXP)', 'be_e' => 'Panjang (E)'],
                                                     'TS End' => ['ts_d1' => 'Diameter Depan (d.1)', 'ts_d2' => 'Diameter Belakang (d.2)', 'ts_l' => 'Panjang (L)'],
