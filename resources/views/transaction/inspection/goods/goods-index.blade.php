@@ -97,6 +97,7 @@
     @include('transaction.inspection.goods.modal.add-inspection_sub_detail')
     @include('transaction.inspection.goods.modal.edit-inspection_sub_detail')
     @include('transaction.inspection.goods.modal.add-inspection_header')
+    @include('transaction.inspection.goods.modal.edit-bets')
 @endsection
 @push('js')
     <script src="{{ asset('lims') }}/transaction/inspection/goods.js?v={{ filemtime(public_path('lims/transaction/inspection/goods.js')) }}"></script>

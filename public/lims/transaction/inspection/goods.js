@@ -79,6 +79,10 @@ $('#btn_save_header').on('click', function(){
 
 // ===== Bell End / TS End =====
 var betsProductMap = {}
+// Shift & lock state dari modal Detail yang terakhir dibuka, dipakai untuk
+// me-refresh #bets_list_container setelah update sukses tanpa tutup-buka modal.
+var betsCurrentShift = null
+var betsCurrentLocked = false
 var BETS_FIELDS = ['p1_r1_1','p1_r1_2','p1_r1_3','p1_r2_1','p1_r2_2','p1_r2_3','p2_r1_1','p2_r1_2','p2_r1_3','p2_r2_1','p2_r2_2','p2_r2_3','p3_1','p3_2','p3_3']
 var BETS_LABELS = {
     '1': { p1: 'Diameter (D)', p2: 'Exspansi (EXP)', p3: 'Panjang (E)' },
@@ -435,6 +439,16 @@ $(document).on('change input', '.bets_value', function () {
         var data ={
             'inspection_detail':  $(this).data('inspection')
         }
+        var betsShift = $(this).data('inspection')
+        var betsLocked = $(this).data('lock') == 1
+        betsCurrentShift = betsShift
+        betsCurrentLocked = betsLocked
+        getCallbackNoSwal('getInspectionGoodsBets', { 'inspection_detail': betsShift }, function (r) {
+            window.betsLogCache = r.logs
+            renderBetsList(r.data, betsLocked)
+            window.betsEntryCache = {}
+            r.data.forEach(function (entry) { window.betsEntryCache[entry.inspection_sub_detail] = entry })
+        })
         getCallback('mappingInspectionProgress',data, function(response){
             swal.close()
             var progress_tab = ''; // Initialize the progress_tab variable
@@ -735,7 +749,7 @@ $(document).on('change input', '.bets_value', function () {
                 var edit_button = response[i].length == 1 && response[i].lock == 0 ? ` <button title="Edit Progress" class="edit btn btn-sm btn-warning mr-2" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" data-target="#editSubDetailInspection">
                                         <i class="fa-solid fa-edit"></i>
                                     </button>`:''
-                var detail_button = response[i].length == 1? `  <button class="mapping btn btn-sm btn-info mr-2" title="Detail" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" data-target="#detailSubDetailInspection">
+                var detail_button = response[i].length == 1? `  <button class="mapping btn btn-sm btn-info mr-2" title="Detail" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-lock="${response[i].lock}" data-toggle="modal" data-target="#detailSubDetailInspection">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>`:''
                 var  button_log   = response[i].length == 1 ?`<button class="history btn btn-sm btn-secondary" title="History Progress" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" data-target="#historyProgressModal">
@@ -979,6 +993,47 @@ $(document).on('change input', '.bets_value', function () {
             }
         }).columns.adjust();
     }
+    function betsValueCell(entry, field, param) {
+        var v = entry[field]
+        if (v === null || v === undefined || v === '') return '<td style="text-align:center">-</td>'
+        var min = parseFloat(entry[param + '_min']), max = parseFloat(entry[param + '_max'])
+        var out = !isNaN(min) && !isNaN(max) && (parseFloat(v) < min || parseFloat(v) > max)
+        return '<td style="text-align:center;' + (out ? 'color:#dc3545;font-weight:bold' : '') + '">' + escapeHtml(v) + '</td>'
+    }
+
+    function renderBetsList(entries, shiftLocked) {
+        if (!entries.length) {
+            $('#bets_list_container').html('<p class="text-muted" style="font-size:11px">Tidak ada entry.</p>')
+            return
+        }
+        var html = ''
+        entries.forEach(function (entry) {
+            var labels = BETS_LABELS[String(entry.type)]
+            var editBtn = shiftLocked ? '' : '<button class="edit_bets btn btn-sm btn-warning" data-subdetail="' + escapeHtml(entry.inspection_sub_detail) + '" title="Edit"><i class="fa-solid fa-edit"></i></button>'
+            html += '<div class="mb-2"><b style="font-size:11px">' + (entry.type == 1 ? 'BELL END' : 'TS END') + ' — ' +
+                escapeHtml(entry.product_relation ? entry.product_relation.marking : '') + ' — ' +
+                escapeHtml(machineLabel(entry.machine_relation)) + ' (' + escapeHtml(entry.inspection_sub_detail) + ') ' + editBtn + '</b>' +
+                '<table class="table-bordered" style="width:100%;font-size:10px"><tbody>'
+            ;['p1', 'p2', 'p3'].forEach(function (param) {
+                var spec = (entry[param + '_min'] || '-') + ' - ' + (entry[param + '_max'] || '-')
+                if (param === 'p3') {
+                    html += '<tr><td>' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></td>' +
+                        betsValueCell(entry, 'p3_1', param) + betsValueCell(entry, 'p3_2', param) + betsValueCell(entry, 'p3_3', param) + '<td colspan="3"></td></tr>'
+                } else {
+                    html += '<tr><td rowspan="2">' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></td>'
+                    ;[1, 2, 3].forEach(function (i) { html += betsValueCell(entry, param + '_r1_' + i, param) })
+                    html += '</tr><tr>'
+                    ;[1, 2, 3].forEach(function (i) { html += betsValueCell(entry, param + '_r2_' + i, param) })
+                    html += '</tr>'
+                }
+            })
+            html += '</tbody></table>' +
+                '<small>Length: ' + escapeHtml(entry.length_of_pipe ?? '-') + ' m · Inspector: ' +
+                escapeHtml(entry.inspector_relation ? entry.inspector_relation.name : '-') + ' · Remark: ' + escapeHtml(entry.remark ?? '-') + '</small></div>'
+        })
+        $('#bets_list_container').html(html)
+    }
+
     function mappingWT(response,id){
         var data =''
 
@@ -1084,5 +1139,67 @@ $(document).on('change input', '.bets_value', function () {
         })
 
      })
+
+// ===== Bell End / TS End: edit entry dari modal Detail =====
+    $(document).on('click', '.edit_bets', function () {
+        var entry = window.betsEntryCache[$(this).data('subdetail')]
+        if (!entry) return
+        var labels = BETS_LABELS[String(entry.type)]
+        $('#edit_bets_sub_detail').val(entry.inspection_sub_detail)
+        $('#edit_bets_machine_id').val(entry.machine_id)
+        $('#edit_bets_inspector').val(entry.inspector)
+        $('#edit_bets_title').text((entry.type == 1 ? 'BELL END' : 'TS END') + ' — ' + (entry.product_relation ? entry.product_relation.marking : '') + ' — ' + entry.inspection_sub_detail)
+        $('#edit_bets_length_of_pipe').val(entry.length_of_pipe)
+        $('#edit_bets_remark').val(entry.remark)
+        $('#edit_bets_reason').val('')
+        var html = ''
+        ;['p1', 'p2', 'p3'].forEach(function (param) {
+            var spec = (entry[param + '_min'] || '-') + ' - ' + (entry[param + '_max'] || '-')
+            html += '<div class="row"><div class="col-3 mt-2"><p>' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></p></div><div class="col-9">'
+            var fields = param === 'p3' ? ['p3_1', 'p3_2', 'p3_3'] : [param + '_r1_1', param + '_r1_2', param + '_r1_3', param + '_r2_1', param + '_r2_2', param + '_r2_3']
+            fields.forEach(function (f, idx) {
+                if (idx % 3 === 0) html += '<div class="row mb-1">'
+                html += '<div class="col-4"><input type="number" step="any" class="form-control" id="edit_bets_' + f + '" value="' + (entry[f] ?? '') + '"></div>'
+                if (idx % 3 === 2) html += '</div>'
+            })
+            html += '</div></div>'
+        })
+        $('#edit_bets_values').html(html)
+        var logs = (window.betsLogCache || {})[entry.inspection_sub_detail] || []
+        var logHtml = ''
+        logs.forEach(function (log) {
+            logHtml += '<tr><td>' + limsFormatDateTime(log.created_at) + '</td><td>' + escapeHtml(log.creator_relation ? log.creator_relation.name : '') + '</td><td>' + escapeHtml(log.remark) + '</td></tr>'
+        })
+        $('#bets_log_table tbody').html(logHtml)
+        $('#editBetsModal').modal('show')
+    })
+
+    $('#btn_update_bets').on('click', function () {
+        var data = {
+            'inspection_sub_detail': $('#edit_bets_sub_detail').val(),
+            'machine_id': $('#edit_bets_machine_id').val(),
+            'inspector': $('#edit_bets_inspector').val(),
+            'length_of_pipe': $('#edit_bets_length_of_pipe').val(),
+            'bets_remark': $('#edit_bets_remark').val(),
+            'reason': $('#edit_bets_reason').val(),
+        }
+        BETS_FIELDS.forEach(function (f) { data[f] = $('#edit_bets_' + f).val() })
+        $('.message_error').html('')
+        postCallback('updateInspectionGoodsBets', data, function (response) {
+            swal.close()
+            toastr['success'](response.meta.message)
+            $('#editBetsModal').modal('hide')
+            // Refresh daftar di modal Detail juga, pakai shift & lock state
+            // terakhir yang dibuka, supaya nilai baru terlihat tanpa tutup-buka modal.
+            if (betsCurrentShift) {
+                getCallbackNoSwal('getInspectionGoodsBets', { 'inspection_detail': betsCurrentShift }, function (r) {
+                    window.betsLogCache = r.logs
+                    renderBetsList(r.data, betsCurrentLocked)
+                    window.betsEntryCache = {}
+                    r.data.forEach(function (entry) { window.betsEntryCache[entry.inspection_sub_detail] = entry })
+                })
+            }
+        })
+    })
 
 // Function
