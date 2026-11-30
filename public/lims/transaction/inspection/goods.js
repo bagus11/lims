@@ -77,7 +77,99 @@ $('#btn_save_header').on('click', function(){
         onChange('select_evaluation_spec', 'evaluation_spec')
         onChange('select_inspector', 'inspector')
 
+// ===== Bell End / TS End =====
+var betsProductMap = {}
+// Shift & lock state dari modal Detail yang terakhir dibuka, dipakai untuk
+// me-refresh #bets_list_container setelah update sukses tanpa tutup-buka modal.
+var betsCurrentShift = null
+var betsCurrentLocked = false
+var BETS_FIELDS = ['p1_r1_1','p1_r1_2','p1_r1_3','p1_r2_1','p1_r2_2','p1_r2_3','p2_r1_1','p2_r1_2','p2_r1_3','p2_r2_1','p2_r2_2','p2_r2_3','p3_1','p3_2','p3_3']
+var BETS_LABELS = {
+    '1': { p1: 'Diameter (D)', p2: 'Exspansi (EXP)', p3: 'Panjang (E)' },
+    '2': { p1: 'Diameter Depan (d.1)', p2: 'Diameter Belakang (d.2)', p3: 'Panjang (L)' },
+}
+// kolom master per type; [param][0] = min_, [param][1] = max_
+var BETS_COLUMNS = {
+    '1': { p1: 'be_d', p2: 'be_exp', p3: 'be_e' },
+    '2': { p1: 'ts_d1', p2: 'ts_d2', p3: 'ts_l' },
+}
+
+function betsSpecOf(product, type, param) {
+    if (!product || !type) return null
+    var col = BETS_COLUMNS[type][param]
+    var min = parseFloat(String(product['min_' + col] || '').replace(',', '.'))
+    var max = parseFloat(String(product['max_' + col] || '').replace(',', '.'))
+    if (isNaN(min) || isNaN(max)) return null
+    return { min: Math.min(min, max), max: Math.max(min, max) }
+}
+
+function refreshBetsSpecLabels() {
+    var type = $('#bets_type').val()
+    var product = betsProductMap[$('#product').val()]
+    ;['p1', 'p2', 'p3'].forEach(function (param) {
+        $('.bets_param_label[data-param="' + param + '"]').text(type ? BETS_LABELS[type][param] : '')
+        var spec = betsSpecOf(product, type, param)
+        $('#bets_spec_' + param).text(spec ? spec.min + ' - ' + spec.max : '-')
+    })
+    $('.bets_value').trigger('change') // re-evaluasi highlight
+}
+
+$('#bets_type').on('change', function () {
+    var isBets = $(this).val() !== ''
+    $('#bets_fields').prop('hidden', !isBets)
+    // elemen khusus pipa disembunyikan saat mode BE/TS; validasi server tetap
+    // memisahkan dua jalur, ini murni tampilan
+    $('#tabs-icons-text-2-tab').closest('li').toggle(!isBets)      // tab Dimension
+    $('#select_appearance_of_pipe').closest('fieldset').toggle(!isBets) // fieldset Detail Inspection
+    $('#manufacturing_code').closest('.col-4').toggle(!isBets)
+    $('#manufacturing_code').closest('.col-4').prev('.col-2').toggle(!isBets)
+    $('#time').closest('.col-4').toggle(!isBets)
+    $('#time').closest('.col-4').prev('.col-2').toggle(!isBets)
+    refreshBetsSpecLabels()
+})
+// PENTING: bind ke #select_product (select2), BUKAN hidden #product — helper
+// onChange hanya .val() tanpa .trigger('change') sehingga event di hidden
+// input tidak pernah terpancar. Handler onChange terdaftar lebih dulu, jadi
+// saat handler ini jalan, #product sudah terisi.
+$(document).on('change', '#select_product', refreshBetsSpecLabels)
+$(document).on('change input', '.bets_value', function () {
+    var param = $(this).data('param')
+    var spec = betsSpecOf(betsProductMap[$('#product').val()], $('#bets_type').val(), param)
+    var v = parseFloat($(this).val())
+    var out = spec && !isNaN(v) && (v < spec.min || v > spec.max)
+    $(this).css({ 'border-color': out ? '#dc3545' : '', 'color': out ? '#dc3545' : '' })
+})
+// ===== Bell End / TS End =====
+
         $('#btn_save_sub_detail').on('click', function(){
+            if ($('#bets_type').val() !== '') {
+                var betsData = {
+                    'detail_inspection_code_id': $('#detail_inspection_code_id').val(),
+                    'bets_type': $('#bets_type').val(),
+                    'product': $('#product').val(),
+                    'machine_id': $('#machine_id').val(),
+                    'inspector': $('#inspector').val(),
+                    'length_of_pipe': $('#length_of_pipe').val(),
+                    'bets_remark': $('#bets_remark').val(),
+                }
+                BETS_FIELDS.forEach(function (f) { betsData[f] = $('#bets_' + f).val() })
+                Swal.fire({
+                    title: 'Are you sure?', text: "You won't be able to revert this!", icon: 'warning',
+                    showCancelButton: true, confirmButtonColor: '#3085d6', cancelButtonColor: '#d33', confirmButtonText: 'Ok',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        postCallback('addInspectionGoodsBets', betsData, function (response) {
+                            swal.close()
+                            toastr['success'](response.meta.message)
+                            $('#addSubDetailInspection').modal('hide')
+                            getCallbackNoSwal('getInspectionGoods', goodsFilterData(), function (response) {
+                                mappingTable(response.data)
+                            })
+                        })
+                    }
+                })
+                return
+            }
             var data ={
 
             // Inspection Item
@@ -347,6 +439,16 @@ $('#btn_save_header').on('click', function(){
         var data ={
             'inspection_detail':  $(this).data('inspection')
         }
+        var betsShift = $(this).data('inspection')
+        var betsLocked = $(this).data('lock') == 1
+        betsCurrentShift = betsShift
+        betsCurrentLocked = betsLocked
+        getCallbackNoSwal('getInspectionGoodsBets', { 'inspection_detail': betsShift }, function (r) {
+            window.betsLogCache = r.logs
+            renderBetsList(r.data, betsLocked)
+            window.betsEntryCache = {}
+            r.data.forEach(function (entry) { window.betsEntryCache[entry.inspection_sub_detail] = entry })
+        })
         getCallback('mappingInspectionProgress',data, function(response){
             swal.close()
             var progress_tab = ''; // Initialize the progress_tab variable
@@ -374,26 +476,47 @@ $('#btn_save_header').on('click', function(){
             $('#tab_progress').html(progress_tab);
             $('#tab_progress').prop('hidden', false)
 
-            $('#label_inspector').html(response.detail.inspector ? ': ' + escapeHtml(response.detail.inspector_relation.name) : ': ')
+            if (response.detail) {
+                $('#label_inspector').html(response.detail.inspector ? ': ' + escapeHtml(response.detail.inspector_relation.name) : ': ')
 
-            $('#label_user_id').html(': ' + escapeHtml(response.detail.user_relation.name))
-            $('#label_time').val(response.detail.time)
-            $('#label_machine').html(': ' + escapeHtml(machineLabel(response.detail.machine_relation)))
-            $('#label_product').html(': ' + escapeHtml(response.detail.product_relation.marking))
-            $('#label_manufacturing_code').html(': ' + escapeHtml(response.detail.manufacturing_code))
-            $('#label_length_of_pipe').html(': ' + escapeHtml(response.detail.length_of_pipe))
-            $('#label_material').html(': ' + escapeHtml(response.detail.material_relation.name))
-            $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
-            $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
-            $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
+                $('#label_user_id').html(': ' + escapeHtml(response.detail.user_relation.name))
+                $('#label_time').val(response.detail.time)
+                $('#label_machine').html(': ' + escapeHtml(machineLabel(response.detail.machine_relation)))
+                $('#label_product').html(': ' + escapeHtml(response.detail.product_relation.marking))
+                $('#label_manufacturing_code').html(': ' + escapeHtml(response.detail.manufacturing_code))
+                $('#label_length_of_pipe').html(': ' + escapeHtml(response.detail.length_of_pipe))
+                $('#label_material').html(': ' + escapeHtml(response.detail.material_relation.name))
+                $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
+                $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
+                $('#label_tape_diameter').html(': ' + escapeHtml(response.detail.tape_diameter))
 
-            $('#label_appearance_of_pipe').html(': ' + escapeHtml(response.detail.appearance_of_pipe))
-            $('#label_marking').html(': ' + escapeHtml(response.detail.marking))
-            $('#label_condition_pipe_of_cut').html(': ' + escapeHtml(response.detail.condition_pipe_of_cut))
-            $('#label_angle_pipe_of_spigot').html(': ' + escapeHtml(response.detail.angle_pipe_of_spigot))
-            $('#label_color_of_pipes').html(': ' + escapeHtml(response.detail.color_of_pipes))
-            mappingWT(response.wt,'label_wt')
-            $('#label_evaluation_spec').html(': ' + escapeHtml(response.detail.evaluation_spec))
+                $('#label_appearance_of_pipe').html(': ' + escapeHtml(response.detail.appearance_of_pipe))
+                $('#label_marking').html(': ' + escapeHtml(response.detail.marking))
+                $('#label_condition_pipe_of_cut').html(': ' + escapeHtml(response.detail.condition_pipe_of_cut))
+                $('#label_angle_pipe_of_spigot').html(': ' + escapeHtml(response.detail.angle_pipe_of_spigot))
+                $('#label_color_of_pipes').html(': ' + escapeHtml(response.detail.color_of_pipes))
+                mappingWT(response.wt,'label_wt')
+                $('#label_evaluation_spec').html(': ' + escapeHtml(response.detail.evaluation_spec))
+            } else {
+                // Shift bets-only: tak ada progress pipa untuk shift ini,
+                // kosongkan label-label pipa alih-alih mengakses relasi null.
+                $('#label_inspector').html(': ')
+                $('#label_user_id').html(': ')
+                $('#label_time').val('')
+                $('#label_machine').html(': ')
+                $('#label_product').html(': ')
+                $('#label_manufacturing_code').html(': ')
+                $('#label_length_of_pipe').html(': ')
+                $('#label_material').html(': ')
+                $('#label_tape_diameter').html(': ')
+                $('#label_appearance_of_pipe').html(': ')
+                $('#label_marking').html(': ')
+                $('#label_condition_pipe_of_cut').html(': ')
+                $('#label_angle_pipe_of_spigot').html(': ')
+                $('#label_color_of_pipes').html(': ')
+                mappingWT([],'label_wt')
+                $('#label_evaluation_spec').html(': ')
+            }
 
         })
     });
@@ -408,12 +531,16 @@ $('#btn_save_header').on('click', function(){
             $('#select_product').append('<option value="">Choose Product</option>')
             for(i = 0; i < response.length; i++){
                 data +=`<option value="${response[i].id}"> ${response[i].marking}</option>`
+                betsProductMap[response[i].id] = response[i]
             }
             $('#select_product').append(data)
         })
         getActiveItems('getActiveMaterial',null,'select_material','Material')
         getActiveItems('getActiveMachine',null,'select_machine','Machine')
         getActiveItems('getUser',null,'select_inspector','Inspector')
+        $('#bets_type').val('').trigger('change')
+        BETS_FIELDS.forEach(function (f) { $('#bets_' + f).val('').css({ 'border-color': '', 'color': '' }) })
+        $('#bets_remark').val('')
     })
     getActiveItems('getUser',null,'select_inspector_edit','Inspector')
     $(document).on('click','.approval', function(e){
@@ -582,6 +709,8 @@ $('#btn_save_header').on('click', function(){
             window.open(`exportInspectionGoodProgress/${detail_code}`, '_blank');
         } else if (type == 2) {
             window.open(`exportInspectionGoodProgressExcel/${detail_code}`, '_blank');
+        } else if (type == 3) {
+            window.open(`exportInspectionGoodBets/${detail_code}`, '_blank');
         } else {
             toastr['warning']('Pilih tipe file dulu')
         }
@@ -643,7 +772,7 @@ $('#btn_save_header').on('click', function(){
                 var edit_button = response[i].length == 1 && response[i].lock == 0 ? ` <button title="Edit Progress" class="edit btn btn-sm btn-warning mr-2" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" data-target="#editSubDetailInspection">
                                         <i class="fa-solid fa-edit"></i>
                                     </button>`:''
-                var detail_button = response[i].length == 1? `  <button class="mapping btn btn-sm btn-info mr-2" title="Detail" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" data-target="#detailSubDetailInspection">
+                var detail_button = response[i].length == 1? `  <button class="mapping btn btn-sm btn-info mr-2" title="Detail" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-lock="${response[i].lock}" data-toggle="modal" data-target="#detailSubDetailInspection">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>`:''
                 var  button_log   = response[i].length == 1 ?`<button class="history btn btn-sm btn-secondary" title="History Progress" data-inspection ="${escapeHtml(response[i].detail_inspection_code)}" data-toggle="modal" data-target="#historyProgressModal">
@@ -652,7 +781,7 @@ $('#btn_save_header').on('click', function(){
                 ` : ''
 
 
-                if(response[i].subdetail_relation.length > 0 && response[i].lock == 0 ){
+                if((response[i].subdetail_relation.length > 0 || response[i].bets_relation_count > 0) && response[i].lock == 0 ){
                     lock_button = `<button title="Lock Progress" class="lock btn btn-sm btn-danger" data-detail="${escapeHtml(response[i].detail_inspection_code)}">
                     <i class="fas fa-lock"></i>
                     </button>
@@ -887,6 +1016,47 @@ $('#btn_save_header').on('click', function(){
             }
         }).columns.adjust();
     }
+    function betsValueCell(entry, field, param) {
+        var v = entry[field]
+        if (v === null || v === undefined || v === '') return '<td style="text-align:center">-</td>'
+        var min = parseFloat(entry[param + '_min']), max = parseFloat(entry[param + '_max'])
+        var out = !isNaN(min) && !isNaN(max) && (parseFloat(v) < min || parseFloat(v) > max)
+        return '<td style="text-align:center;' + (out ? 'color:#dc3545;font-weight:bold' : '') + '">' + escapeHtml(v) + '</td>'
+    }
+
+    function renderBetsList(entries, shiftLocked) {
+        if (!entries.length) {
+            $('#bets_list_container').html('<p class="text-muted" style="font-size:11px">Tidak ada entry.</p>')
+            return
+        }
+        var html = ''
+        entries.forEach(function (entry) {
+            var labels = BETS_LABELS[String(entry.type)]
+            var editBtn = shiftLocked ? '' : '<button class="edit_bets btn btn-sm btn-warning" data-subdetail="' + escapeHtml(entry.inspection_sub_detail) + '" title="Edit"><i class="fa-solid fa-edit"></i></button>'
+            html += '<div class="mb-2"><b style="font-size:11px">' + (entry.type == 1 ? 'BELL END' : 'TS END') + ' — ' +
+                escapeHtml(entry.product_relation ? entry.product_relation.marking : '') + ' — ' +
+                escapeHtml(machineLabel(entry.machine_relation)) + ' (' + escapeHtml(entry.inspection_sub_detail) + ') ' + editBtn + '</b>' +
+                '<table class="table-bordered" style="width:100%;font-size:10px"><tbody>'
+            ;['p1', 'p2', 'p3'].forEach(function (param) {
+                var spec = (entry[param + '_min'] || '-') + ' - ' + (entry[param + '_max'] || '-')
+                if (param === 'p3') {
+                    html += '<tr><td>' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></td>' +
+                        betsValueCell(entry, 'p3_1', param) + betsValueCell(entry, 'p3_2', param) + betsValueCell(entry, 'p3_3', param) + '<td colspan="3"></td></tr>'
+                } else {
+                    html += '<tr><td rowspan="2">' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></td>'
+                    ;[1, 2, 3].forEach(function (i) { html += betsValueCell(entry, param + '_r1_' + i, param) })
+                    html += '</tr><tr>'
+                    ;[1, 2, 3].forEach(function (i) { html += betsValueCell(entry, param + '_r2_' + i, param) })
+                    html += '</tr>'
+                }
+            })
+            html += '</tbody></table>' +
+                '<small>Length: ' + escapeHtml(entry.length_of_pipe ?? '-') + ' m · Inspector: ' +
+                escapeHtml(entry.inspector_relation ? entry.inspector_relation.name : '-') + ' · Remark: ' + escapeHtml(entry.remark ?? '-') + '</small></div>'
+        })
+        $('#bets_list_container').html(html)
+    }
+
     function mappingWT(response,id){
         var data =''
 
@@ -992,5 +1162,81 @@ $('#btn_save_header').on('click', function(){
         })
 
      })
+
+// ===== Bell End / TS End: edit entry dari modal Detail =====
+    $(document).on('click', '.edit_bets', function () {
+        var entry = window.betsEntryCache[$(this).data('subdetail')]
+        if (!entry) return
+        var labels = BETS_LABELS[String(entry.type)]
+        $('#edit_bets_sub_detail').val(entry.inspection_sub_detail)
+        $('#edit_bets_machine_id').val(entry.machine_id)
+        $('#edit_bets_inspector').val(entry.inspector)
+        $('#edit_bets_title').text((entry.type == 1 ? 'BELL END' : 'TS END') + ' — ' + (entry.product_relation ? entry.product_relation.marking : '') + ' — ' + entry.inspection_sub_detail)
+        $('#edit_bets_length_of_pipe').val(entry.length_of_pipe)
+        $('#edit_bets_remark').val(entry.remark)
+        $('#edit_bets_reason').val('')
+        var html = ''
+        ;['p1', 'p2', 'p3'].forEach(function (param) {
+            var spec = (entry[param + '_min'] || '-') + ' - ' + (entry[param + '_max'] || '-')
+            html += '<div class="row"><div class="col-3 mt-2"><p>' + labels[param] + '<br><small>Spec: ' + escapeHtml(spec) + '</small></p></div><div class="col-9">'
+            var fields = param === 'p3' ? ['p3_1', 'p3_2', 'p3_3'] : [param + '_r1_1', param + '_r1_2', param + '_r1_3', param + '_r2_1', param + '_r2_2', param + '_r2_3']
+            fields.forEach(function (f, idx) {
+                if (idx % 3 === 0) html += '<div class="row mb-1">'
+                html += '<div class="col-4"><input type="number" step="any" class="form-control" id="edit_bets_' + f + '" value="' + (entry[f] ?? '') + '"></div>'
+                if (idx % 3 === 2) html += '</div>'
+            })
+            html += '</div></div>'
+        })
+        $('#edit_bets_values').html(html)
+        var logs = (window.betsLogCache || {})[entry.inspection_sub_detail] || []
+        var logHtml = ''
+        logs.forEach(function (log) {
+            logHtml += '<tr><td>' + limsFormatDateTime(log.created_at) + '</td><td>' + escapeHtml(log.creator_relation ? log.creator_relation.name : '') + '</td><td>' + escapeHtml(log.remark) + '</td></tr>'
+        })
+        $('#bets_log_table tbody').html(logHtml)
+        $('#editBetsModal').modal('show')
+    })
+
+    $('#btn_update_bets').on('click', function () {
+        var data = {
+            'inspection_sub_detail': $('#edit_bets_sub_detail').val(),
+            'machine_id': $('#edit_bets_machine_id').val(),
+            'inspector': $('#edit_bets_inspector').val(),
+            'length_of_pipe': $('#edit_bets_length_of_pipe').val(),
+            'bets_remark': $('#edit_bets_remark').val(),
+            'reason': $('#edit_bets_reason').val(),
+        }
+        BETS_FIELDS.forEach(function (f) { data[f] = $('#edit_bets_' + f).val() })
+        $('.message_error').html('')
+        postCallback('updateInspectionGoodsBets', data, function (response) {
+            swal.close()
+            toastr['success'](response.meta.message)
+            $('#editBetsModal').modal('hide')
+            // Refresh daftar di modal Detail juga, pakai shift & lock state
+            // terakhir yang dibuka, supaya nilai baru terlihat tanpa tutup-buka modal.
+            if (betsCurrentShift) {
+                getCallbackNoSwal('getInspectionGoodsBets', { 'inspection_detail': betsCurrentShift }, function (r) {
+                    window.betsLogCache = r.logs
+                    renderBetsList(r.data, betsCurrentLocked)
+                    window.betsEntryCache = {}
+                    r.data.forEach(function (entry) { window.betsEntryCache[entry.inspection_sub_detail] = entry })
+                })
+            }
+        })
+    })
+
+    getCallbackNoSwal('getLocation', null, function (response) {
+        var options = '<option value="">* - All Office</option>'
+        $.each(response.data, function (i, location) {
+            options += '<option value="' + location.id + '">' + escapeHtml(location.name) + '</option>'
+        })
+        $('#bets_resume_office').html(options)
+    })
+    $('#btn_export_bets_resume').on('click', function () {
+        var month = $('#bets_resume_month').val()
+        if (!month) { toastr['warning']('Pilih bulan dulu'); return }
+        window.open('exportInspectionGoodBetsResume?month=' + month + '&office=' + ($('#bets_resume_office').val() || ''), '_blank')
+        $('#betsResumeModal').modal('hide')
+    })
 
 // Function

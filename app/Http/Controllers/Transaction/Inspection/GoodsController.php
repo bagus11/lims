@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Transaction\Inspection;
 
+use App\Helper\BetsSpec;
 use App\Helper\ResponseFormatter;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Transaction\Inspection\Goods\StoreBetsRequest;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreHeaderRequest;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreSubDetailInspectionRequest;
+use App\Http\Requests\Transaction\Inspection\Goods\UpdateBetsRequest;
 use App\Http\Requests\Transaction\UpdateInspectionGoodSubDetailRequest;
 use App\Models\Master\MasterProduct;
 use App\Models\Master\Material;
@@ -15,6 +18,8 @@ use App\Models\Transaction\Goods\WallThickness;
 use App\Models\Transaction\Inspection\ApprovalHistory;
 use App\Models\Transaction\Inspection\Goods\Inspection\InspectionSubDetailLog;
 use App\Models\Transaction\Inspection\Goods\WallThicknessLog;
+use App\Models\Transaction\Inspection\InspectionGoodsBets;
+use App\Models\Transaction\Inspection\InspectionGoodsBetsLog;
 use App\Models\Transaction\Inspection\InspectionGoodsDetail;
 use App\Models\Transaction\Inspection\InspectionGoodsSubDetail;
 use App\Models\Transaction\Insspection\InspectionGood;
@@ -141,7 +146,8 @@ class GoodsController extends Controller
         $data = InspectionGoodsDetail::with([
                 'subdetailRelation',
                 'headerRelation.LocationRelation'
-            ])->where('inspection_code', $request->inspection_code)->get();
+            ])->withCount('betsRelation')
+            ->where('inspection_code', $request->inspection_code)->get();
 
         return response()->json([
             'data'=>$data
@@ -326,6 +332,105 @@ class GoodsController extends Controller
         //     );
         // }
     }
+    function addInspectionGoodsBets(Request $request, StoreBetsRequest $storeBetsRequest) {
+        $storeBetsRequest->validated();
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $request->detail_inspection_code_id)->first();
+        if (!$detail) {
+            return ResponseFormatter::error(null, 'Inspection shift transaction not found', 404);
+        }
+        if ($guard = $this->rejectIfShiftLocked($detail->detail_inspection_code)) {
+            return $guard;
+        }
+
+        $type = (int) $request->bets_type;
+        $product = MasterProduct::find($request->product);
+        $spec = BetsSpec::specFor($product, $type);
+        if ($spec === null) {
+            return ResponseFormatter::error(null, 'Produk ini tidak punya spesifikasi ' . BetsSpec::typeLabel($type) . ' di master product', 400);
+        }
+
+        $post = [
+            'inspection_header' => $detail->inspection_code,
+            'inspection_detail' => $detail->detail_inspection_code,
+            'inspection_sub_detail' => null, // diisi di dalam transaksi
+            'shift' => $detail->shift,
+            'type' => $type,
+            'product_id' => $product->id,
+            'machine_id' => $request->machine_id,
+            'inspector' => $request->inspector,
+            'user_id' => auth()->user()->id,
+            'length_of_pipe' => $request->length_of_pipe,
+            'remark' => $request->bets_remark,
+            'status' => 0,
+            // snapshot spec — kebal perubahan master setelahnya
+            'p1_min' => $spec['p1']['min'], 'p1_max' => $spec['p1']['max'],
+            'p2_min' => $spec['p2']['min'], 'p2_max' => $spec['p2']['max'],
+            'p3_min' => $spec['p3']['min'], 'p3_max' => $spec['p3']['max'],
+        ];
+        foreach (BetsSpec::MEASUREMENT_FIELDS as $field) {
+            $post[$field] = $request->input($field);
+        }
+
+        DB::transaction(function () use (&$post, $detail) {
+            $last = InspectionGoodsBets::orderBy('id', 'desc')->lockForUpdate()->first();
+            $post['inspection_sub_detail'] = $this->nextSequentialCode($last ? $last->inspection_sub_detail : null, 'BETS');
+
+            InspectionGoodsBets::create($post);
+            InspectionGoodsBetsLog::create(array_merge($post, ['creator' => auth()->user()->id, 'remark' => 'created by system']));
+            InspectionGood::where('inspection_code', $detail->inspection_code)
+                ->where('status', '<', 1)->update(['status' => 1]);
+            InspectionGoodsDetail::where('detail_inspection_code', $detail->detail_inspection_code)->update(['length' => 1]);
+        });
+
+        return ResponseFormatter::success($post, 'Bell End / TS End entry successfully saved');
+    }
+    function getInspectionGoodsBets(Request $request) {
+        if (!$this->canViewShift($request->inspection_detail)) {
+            return $this->forbiddenResponse();
+        }
+        $data = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'userRelation'])
+            ->where('inspection_detail', $request->inspection_detail)->orderBy('id')->get();
+        $logs = InspectionGoodsBetsLog::with('creatorRelation')
+            ->whereIn('inspection_sub_detail', $data->pluck('inspection_sub_detail'))
+            ->orderBy('id', 'desc')->get()->groupBy('inspection_sub_detail');
+
+        return response()->json(['data' => $data, 'logs' => $logs]);
+    }
+
+    function updateInspectionGoodsBets(Request $request, UpdateBetsRequest $updateBetsRequest) {
+        $updateBetsRequest->validated();
+        $bets = InspectionGoodsBets::where('inspection_sub_detail', $request->inspection_sub_detail)->first();
+        if (!$bets) {
+            return ResponseFormatter::error(null, 'Bell End / TS End entry not found', 404);
+        }
+        if ($guard = $this->rejectIfShiftLocked($bets->inspection_detail)) {
+            return $guard;
+        }
+
+        $post = [
+            'machine_id' => $request->machine_id,
+            'inspector' => $request->inspector,
+            'length_of_pipe' => $request->length_of_pipe,
+            'remark' => $request->bets_remark,
+        ];
+        foreach (BetsSpec::MEASUREMENT_FIELDS as $field) {
+            $post[$field] = $request->input($field);
+        }
+
+        DB::transaction(function () use ($bets, $post, $request) {
+            $bets->update($post);
+            InspectionGoodsBetsLog::create(array_merge(
+                $bets->fresh()->only(array_merge([
+                    'inspection_header', 'inspection_detail', 'inspection_sub_detail', 'shift', 'type',
+                    'product_id', 'machine_id', 'inspector', 'user_id', 'length_of_pipe', 'status',
+                    'p1_min', 'p1_max', 'p2_min', 'p2_max', 'p3_min', 'p3_max',
+                ], BetsSpec::MEASUREMENT_FIELDS)),
+                ['creator' => auth()->user()->id, 'remark' => $request->reason]
+            ));
+        });
+
+        return ResponseFormatter::success($post, 'Bell End / TS End entry successfully updated');
+    }
     function mappingInspectionProgress(Request $request) {
         if (!$this->canViewShift($request->inspection_detail)) {
             return $this->forbiddenResponse();
@@ -354,6 +459,16 @@ class GoodsController extends Controller
         ])->where('inspection_detail', $request->inspection_detail)->where('inspection_sub_detail', $request->inspection_sub_detail)->first();
        }
        if (!$detail) {
+            // Shift bets-only tanpa progress pipa: bukan error, cukup tak ada
+            // detail pipa untuk ditampilkan. 404 hanya dipertahankan saat
+            // caller memang minta sub-detail spesifik yang tidak ditemukan.
+            if ($request->inspection_sub_detail == null) {
+                return response()->json([
+                    'detail' => null,
+                    'data' => [],
+                    'wt' => [],
+                ]);
+            }
             return ResponseFormatter::error(null, 'No inspection progress found for this shift', 404);
        }
        $wt     = WallThickness::where('sub_detail_inspection_code',$detail->inspection_sub_detail)->get();
@@ -399,7 +514,9 @@ class GoodsController extends Controller
          if ((int) $detail->lock === 1 || (int) $detail->status !== 0) {
             return ResponseFormatter::error(null, 'This shift is already locked or completed', 400);
          }
-         if (InspectionGoodsSubDetail::where('inspection_detail', $detail->detail_inspection_code)->count() === 0) {
+         $hasProgress = InspectionGoodsSubDetail::where('inspection_detail', $detail->detail_inspection_code)->count() > 0
+             || InspectionGoodsBets::where('inspection_detail', $detail->detail_inspection_code)->count() > 0;
+         if (!$hasProgress) {
             return ResponseFormatter::error(null, 'Add at least one inspection progress before locking', 400);
          }
 
@@ -449,6 +566,7 @@ class GoodsController extends Controller
             DB::transaction(function() use($post,$postUpdate,$request,$postApproval,$detail) {
                 InspectionGoodsDetail::where('detail_inspection_code',$request->detail_inspection_code)->update($post);
                 InspectionGoodsSubDetail::where('inspection_detail',$request->detail_inspection_code)->update($postUpdate);
+                InspectionGoodsBets::where('inspection_detail', $request->detail_inspection_code)->update($postUpdate);
                 // header ikut masuk Approval Progress
                 InspectionGood::where('inspection_code', $detail->inspection_code)
                     ->where('status', '<', 2)
@@ -693,6 +811,95 @@ class GoodsController extends Controller
             // Output a PDF file directly to the browser
             while (ob_get_level()) { ob_end_clean(); } // buffer bisa kosong di php-fpm (output_buffering off), ob_clean() polos malah error
             $mpdf->Output('LIMS_Inspection_Goods_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.pdf', 'I');
+    }
+
+    function exportInspectionGoodBets($x) {
+        $detail_code = str_replace("_", "/", $x);
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detail_code)->first();
+        if (!$detail) {
+            abort(404, 'Inspection shift transaction not found');
+        }
+        if (!$this->canViewShift($detail_code)) {
+            abort(403, 'You are not allowed to access this transaction');
+        }
+        $headers = InspectionGood::with(['locationRelation'])->where('inspection_code', $detail->inspection_code)->first();
+        $entries = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'userRelation'])
+            ->where('inspection_detail', $detail_code)->orderBy('id')->get();
+        if ($entries->isEmpty()) {
+            abort(404, 'Tidak ada entry Bell End / TS End pada shift ini');
+        }
+
+        $check_approval = ApprovalHistory::where('transaction_code', $detail_code)->first();
+        $set_approval = ApprovalHistory::where('transaction_code', $detail_code)->get();
+        $approval = '';
+        if ($check_approval !== null) {
+            $approvalHeader = ApprovalHeader::where([
+                'inspection_type' => 3, 'type' => 1,
+                'shift' => $detail->shift, 'location' => $headers->location_id,
+            ])->first();
+            if ($approvalHeader) {
+                $approval = ApprovalDetail::with(['userRelation'])->where('approval_code', $approvalHeader->approval_code)->get();
+            }
+        }
+
+        $data = [
+            'headers' => $headers,
+            'detail' => $detail,
+            'be' => $entries->where('type', BetsSpec::TYPE_BE)->values(),
+            'ts' => $entries->where('type', BetsSpec::TYPE_TS)->values(),
+            'approval' => $approval,
+            'set_approval' => $set_approval,
+        ];
+        $cetak = view('report.inspection.report_inspection_goods_bets', $data);
+        $imageLogo = '<img src="' . public_path('icon.png') . '" width="70px" style="float: right;"/>';
+        $header = '<table width="100%"><tr><td style="padding-left:10px;">
+            <span style="font-size: 16px; font-weight: bold;"> PT PRALON</span><br>
+            <span style="font-size:9px;">Synergy Building #08-08 Tangerang 15143 - Indonesia +62 21 304 38808</span>
+            </td><td style="width:33%"></td><td style="width: 50px; text-align:right;">' . $imageLogo . '</td></tr></table><hr>';
+        $footer = '<hr><table width="100%" style="font-size: 8px;margin-top:-5px"><tr>
+            <td width="60%" align="left"><b>Disclaimer</b><br>this document is strictly private, confidential and personal to recipients and should not be copied, distributed or reproduced in whole or in part, not passed to any third party.</td>
+            <td width="30%" align="center">05/QC/12-2004.Rev-02</td>
+            <td width="10%" style="text-align: right;"> {PAGENO}</td></tr></table>';
+
+        $mpdf = new PDF(['tempDir' => storage_path('app/mpdf')]);
+        $mpdf->SetHTMLHeader($header);
+        $mpdf->SetHTMLFooter($footer);
+        $mpdf->AddPage('L', '', '', '', '', 2, 2, 18, 18, 2, 0); // landscape: kolom entry lebar
+        $mpdf->WriteHTML($cetak);
+        while (ob_get_level()) { ob_end_clean(); }
+        $mpdf->Output('LIMS_Inspection_BETS_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.pdf', 'I');
+    }
+
+    /**
+     * Rekap bulanan Bell End / TS End, meniru sheet RESUME QC. Scoping
+     * mengikuti transactionScope() seperti getInspectionGoods: location/own
+     * tidak bisa dibypass lewat query param office.
+     */
+    function exportInspectionGoodBetsResume(Request $request) {
+        $request->validate(['month' => 'required|date_format:Y-m']);
+        $start = $request->month . '-01 00:00:00';
+        $end = date('Y-m-t 23:59:59', strtotime($start));
+
+        $query = InspectionGoodsBets::with(['productRelation', 'machineRelation', 'inspectorRelation', 'headerRelation'])
+            ->whereBetween('created_at', [$start, $end]);
+
+        $user = auth()->user();
+        $scope = $user->transactionScope();
+        if ($scope === 'location') {
+            $query->whereHas('headerRelation', function ($q) use ($user) { $q->where('location_id', $user->kode_kantor); });
+        } elseif ($scope === 'own') {
+            $query->where('user_id', $user->id);
+        } elseif ($request->office) {
+            $query->whereHas('headerRelation', function ($q) use ($request) { $q->where('location_id', $request->office); });
+        }
+
+        $entries = $query->orderBy('created_at')->get();
+        $filename = 'LIMS_Resume_BETS_' . $request->month . '_' . date('Ymd_Hi') . '.xlsx';
+
+        return \Maatwebsite\Excel\Facades\Excel::download(
+            new \App\Exports\Transaction\Inspection\InspectionGoodsBetsResumeExport($entries, $request->month),
+            $filename
+        );
     }
 
     function exportInspectionGoodProgressExcel($x) {

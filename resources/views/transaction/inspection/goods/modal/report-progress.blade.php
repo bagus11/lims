@@ -20,6 +20,7 @@
                             <option value="">Choose File type</option>
                             <option value="1">PDF</option>
                             <option value="2">Excel</option>
+                            <option value="3">PDF Bell End / TS End</option>
                         </select>
                        
                    </div>

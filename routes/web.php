@@ -152,9 +152,14 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('/getWallThickness', 'App\Http\Controllers\Transaction\Inspection\GoodsController@getWallThickness')->name('getWallThickness');
 	Route::post('/updateWallThickness', 'App\Http\Controllers\Transaction\Inspection\GoodsController@updateWallThickness')->name('updateWallThickness');
 	Route::post('/addWallThickness', 'App\Http\Controllers\Transaction\Inspection\GoodsController@addWallThickness')->name('addWallThickness');
+	Route::post('/addInspectionGoodsBets', 'App\Http\Controllers\Transaction\Inspection\GoodsController@addInspectionGoodsBets')->name('addInspectionGoodsBets');
+	Route::get('/getInspectionGoodsBets', 'App\Http\Controllers\Transaction\Inspection\GoodsController@getInspectionGoodsBets')->name('getInspectionGoodsBets');
+	Route::post('/updateInspectionGoodsBets', 'App\Http\Controllers\Transaction\Inspection\GoodsController@updateInspectionGoodsBets')->name('updateInspectionGoodsBets');
 
 	Route::get('exportInspectionGoodProgress/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodProgress');
 	Route::get('exportInspectionGoodProgressExcel/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodProgressExcel');
+	Route::get('exportInspectionGoodBets/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBets');
+	Route::get('exportInspectionGoodBetsResume','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBetsResume');
 	Route::get('exportInspectionMaterials/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterials');
 	Route::get('exportInspectionMaterialsExcel/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterialsExcel');
 

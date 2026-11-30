@@ -11,6 +11,14 @@ use Maatwebsite\Excel\Concerns\WithCalculatedFormulas;
 
 class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedFormulas
 {
+    private $betsColumns = [
+        'min_be_d', 'toleransi_be_d', 'max_be_d',
+        'min_be_exp', 'toleransi_be_exp', 'max_be_exp',
+        'min_be_e', 'toleransi_be_e', 'max_be_e',
+        'min_ts_d1', 'toleransi_ts_d1', 'max_ts_d1',
+        'min_ts_d2', 'toleransi_ts_d2', 'max_ts_d2',
+        'min_ts_l', 'toleransi_ts_l', 'max_ts_l',
+    ];
 
     public function model(array $row)
     {
@@ -46,6 +54,19 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'marking' => $marking,
         ])->first();
 
+        // File format lama tak punya 18 heading kolom bets sama sekali —
+        // tanpa ini re-upload format lama menghapus spec BE/TS hasil seeder
+        // karena $row[$col] dianggap kosong lalu ditimpa null. Heading yang
+        // memang ADA tapi selnya dikosongkan user tetap jadi null (eksplisit).
+        $extra = [];
+        foreach ($this->betsColumns as $col) {
+            if (!array_key_exists($col, $row)) {
+                $extra[$col] = $existingProduct?->{$col};
+                continue;
+            }
+            $extra[$col] = ($row[$col] ?? '') === '' ? null : $row[$col];
+        }
+
         if ($existingProduct) {
             $existingProduct->delete();
         }
@@ -70,6 +91,7 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'marking_wt' => $marking_wt,
             'avg_wt' => $avg_wt,
             'max_wt' => $max_wt,
+        ] + $extra + [
             'user_id' => auth()->user()->id,
             'created_at'=>date('Y-m-d H:i:s')
         ]]);
@@ -95,6 +117,7 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'marking_wt' => $marking_wt,
             'avg_wt' => $avg_wt,
             'max_wt' => $max_wt,
+        ] + $extra + [
             'user_id' => auth()->user()->id,
             'created_at'=>date('Y-m-d H:i:s')
         ]);

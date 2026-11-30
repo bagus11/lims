@@ -1,3 +1,4 @@
+var betsColumns = ['min_be_d','toleransi_be_d','max_be_d','min_be_exp','toleransi_be_exp','max_be_exp','min_be_e','toleransi_be_e','max_be_e','min_ts_d1','toleransi_ts_d1','max_ts_d1','min_ts_d2','toleransi_ts_d2','max_ts_d2','min_ts_l','toleransi_ts_l','max_ts_l']
 getCallback('getMasterProduct', null, function(response){
     swal.close()
     mappingTable(response.data)
@@ -68,7 +69,8 @@ $('#master_product_table').on('click', '.edit', function(){
         $('#detail_toleransi_wt').val(response.detail.toleransi_wt)
         $('#detail_average_wt').val(response.detail.average_wt)
         $('#detail_max_wt').val(response.detail.max_wt)
-        
+
+        betsColumns.forEach(function (col) { $('#detail_' + col).val(response.detail[col]) })
     })
 })
 $('#btn_update_product').on('click', function(){
@@ -86,6 +88,7 @@ $('#btn_update_product').on('click', function(){
         'detail_average_wt' : $("#detail_average_wt").val(),
         'detail_max_wt' : $("#detail_max_wt").val(),
     }
+    betsColumns.forEach(function (col) { data['detail_' + col] = $('#detail_' + col).val() })
     postCallbackNoSwal('updateProduct', data, function(response){
         data_test = {
             'id': $('#edit_id').val()

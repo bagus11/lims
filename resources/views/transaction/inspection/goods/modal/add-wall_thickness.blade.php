@@ -151,6 +151,10 @@
                             </table>
                             </div>
                         </fieldset>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">Bell End / TS End</legend>
+                            <div id="bets_list_container"><p class="text-muted" style="font-size:11px">Tidak ada entry.</p></div>
+                        </fieldset>
                         <fieldset class="scheduler-border qc-goods-modal__section">
                             <legend class="scheduler-border">Evaluation Spec</legend>
                             <div class="row qc-goods-modal__grid">

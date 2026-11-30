@@ -307,6 +307,8 @@ class ApprovalController extends Controller
                 ]);
                 InspectionGoodsSubDetail::where('inspection_detail', $detail->detail_inspection_code)
                     ->update(['status' => 0]);
+                \App\Models\Transaction\Inspection\InspectionGoodsBets::where('inspection_detail', $detail->detail_inspection_code)
+                    ->update(['status' => 0]);
 
                 $otherLocked = InspectionGoodsDetail::where('inspection_code', $detail->inspection_code)
                     ->where('detail_inspection_code', '!=', $detail->detail_inspection_code)

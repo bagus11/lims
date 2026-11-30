@@ -17,5 +17,7 @@ class InspectionGoodsDetail extends Model
     function subdetailRelation() {
         return $this->hasMany(InspectionGoodsSubDetail::class,'inspection_detail','detail_inspection_code');
     }
-   
+    function betsRelation() {
+        return $this->hasMany(InspectionGoodsBets::class,'inspection_detail','detail_inspection_code');
+    }
 }

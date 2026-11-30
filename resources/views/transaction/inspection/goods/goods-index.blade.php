@@ -65,6 +65,9 @@
                         <button id="btn_add_header" class="btn btn-sm btn-success mr-2" style="float: right" data-toggle="modal" data-target="#addInspectionHeader">
                             <i class="fa-solid fa-plus"></i>
                         </button>
+                        <button id="btn_bets_resume" class="btn btn-sm btn-outline-primary mr-2" style="float: right" data-toggle="modal" data-target="#betsResumeModal" title="Resume BE/TS Bulanan">
+                            <i class="fa-solid fa-file-excel"></i> Resume BE/TS
+                        </button>
                         
                     </div>
                    
@@ -97,6 +100,8 @@
     @include('transaction.inspection.goods.modal.add-inspection_sub_detail')
     @include('transaction.inspection.goods.modal.edit-inspection_sub_detail')
     @include('transaction.inspection.goods.modal.add-inspection_header')
+    @include('transaction.inspection.goods.modal.edit-bets')
+    @include('transaction.inspection.goods.modal.bets-resume')
 @endsection
 @push('js')
     <script src="{{ asset('lims') }}/transaction/inspection/goods.js?v={{ filemtime(public_path('lims/transaction/inspection/goods.js')) }}"></script>

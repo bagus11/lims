@@ -262,6 +262,21 @@
                                                                 </div>
                                                             </div>
                                                         </div>
+
+                                            <fieldset class="scheduler-border">
+                                                <legend class="scheduler-border">Bell End / TS End Specification</legend>
+                                                <div class="row">
+                                                    @foreach ([
+                                                        'be_d' => 'Bell End — Diameter (D)', 'be_exp' => 'Bell End — Exspansi (EXP)', 'be_e' => 'Bell End — Panjang (E)',
+                                                        'ts_d1' => 'TS End — Diameter Depan (d.1)', 'ts_d2' => 'TS End — Diameter Belakang (d.2)', 'ts_l' => 'TS End — Panjang (L)',
+                                                    ] as $param => $label)
+                                                        <div class="col-12 mt-2"><b style="font-size:11px">{{ $label }}</b></div>
+                                                        <div class="col-4"><input type="number" step="any" class="form-control" placeholder="Min" id="detail_min_{{ $param }}"></div>
+                                                        <div class="col-4"><input type="number" step="any" class="form-control" placeholder="Toleransi" id="detail_toleransi_{{ $param }}"></div>
+                                                        <div class="col-4"><input type="number" step="any" class="form-control" placeholder="Max" id="detail_max_{{ $param }}"></div>
+                                                    @endforeach
+                                                </div>
+                                            </fieldset>
                                             </div>
                                             <div class="card-footer justify-content-end p-0 mx-4 my-2 qc-product-modal__footer">
                                                 <button id="btn_update_product" type="button" style="float: right" class="btn btn-sm btn-success mt-2">
