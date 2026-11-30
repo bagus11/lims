@@ -264,19 +264,41 @@
                                                         </div>
 
                                             <fieldset class="scheduler-border">
-                                                <legend class="scheduler-border">Bell End / TS End Specification</legend>
-                                                <div class="row">
-                                                    @foreach ([
-                                                        'be_d' => 'Bell End — Diameter (D)', 'be_exp' => 'Bell End — Exspansi (EXP)', 'be_e' => 'Bell End — Panjang (E)',
-                                                        'ts_d1' => 'TS End — Diameter Depan (d.1)', 'ts_d2' => 'TS End — Diameter Belakang (d.2)', 'ts_l' => 'TS End — Panjang (L)',
-                                                    ] as $param => $label)
-                                                        <div class="col-12 mt-2"><b style="font-size:11px">{{ $label }}</b></div>
-                                                        <div class="col-4"><input type="number" step="any" class="form-control" placeholder="Min" id="detail_min_{{ $param }}"></div>
-                                                        <div class="col-4"><input type="number" step="any" class="form-control" placeholder="Toleransi" id="detail_toleransi_{{ $param }}"></div>
-                                                        <div class="col-4"><input type="number" step="any" class="form-control" placeholder="Max" id="detail_max_{{ $param }}"></div>
-                                                    @endforeach
-                                                </div>
+                                                <legend class="scheduler-border">Spesifikasi Bell End / TS End</legend>
+                                                <p style="font-size:11px;color:#64748b;margin:0 0 12px">Nilai Min &amp; Max menjadi acuan otomatis saat inspeksi Bell End / TS End. Kosongkan bila produk ini tidak diinspeksi untuk salah satu jenis.</p>
+                                                @foreach ([
+                                                    'Bell End' => ['be_d' => 'Diameter (D)', 'be_exp' => 'Exspansi (EXP)', 'be_e' => 'Panjang (E)'],
+                                                    'TS End' => ['ts_d1' => 'Diameter Depan (d.1)', 'ts_d2' => 'Diameter Belakang (d.2)', 'ts_l' => 'Panjang (L)'],
+                                                ] as $group => $params)
+                                                    <div style="font-weight:600;font-size:12px;color:#0f172a;margin:6px 0 6px">{{ $group }}</div>
+                                                    <table class="bets-spec-table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th style="text-align:left;width:34%">Parameter</th>
+                                                                <th>Min</th>
+                                                                <th>Toleransi</th>
+                                                                <th>Max</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($params as $param => $label)
+                                                                <tr>
+                                                                    <td style="text-align:left">{{ $label }}</td>
+                                                                    <td><input type="number" step="any" class="form-control" placeholder="–" id="detail_min_{{ $param }}"></td>
+                                                                    <td><input type="number" step="any" class="form-control" placeholder="–" id="detail_toleransi_{{ $param }}"></td>
+                                                                    <td><input type="number" step="any" class="form-control" placeholder="–" id="detail_max_{{ $param }}"></td>
+                                                                </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                @endforeach
                                             </fieldset>
+                                            <style>
+                                                .bets-spec-table { width:100%; border-collapse:separate; border-spacing:0 6px; margin-bottom:10px; }
+                                                .bets-spec-table thead th { font-size:11px; color:#475569; font-weight:600; text-align:center; padding:0 6px 2px; }
+                                                .bets-spec-table tbody td { padding:0 6px; vertical-align:middle; font-size:12px; color:#0f172a; }
+                                                .bets-spec-table tbody td .form-control { text-align:center; }
+                                            </style>
                                             </div>
                                             <div class="card-footer justify-content-end p-0 mx-4 my-2 qc-product-modal__footer">
                                                 <button id="btn_update_product" type="button" style="float: right" class="btn btn-sm btn-success mt-2">
