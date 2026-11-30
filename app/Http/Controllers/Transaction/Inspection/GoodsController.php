@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Transaction\Inspection;
 
+use App\Helper\BetsSpec;
 use App\Helper\ResponseFormatter;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Transaction\Inspection\Goods\StoreBetsRequest;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreHeaderRequest;
 use App\Http\Requests\Transaction\Inspection\Goods\StoreSubDetailInspectionRequest;
 use App\Http\Requests\Transaction\UpdateInspectionGoodSubDetailRequest;
@@ -15,6 +17,8 @@ use App\Models\Transaction\Goods\WallThickness;
 use App\Models\Transaction\Inspection\ApprovalHistory;
 use App\Models\Transaction\Inspection\Goods\Inspection\InspectionSubDetailLog;
 use App\Models\Transaction\Inspection\Goods\WallThicknessLog;
+use App\Models\Transaction\Inspection\InspectionGoodsBets;
+use App\Models\Transaction\Inspection\InspectionGoodsBetsLog;
 use App\Models\Transaction\Inspection\InspectionGoodsDetail;
 use App\Models\Transaction\Inspection\InspectionGoodsSubDetail;
 use App\Models\Transaction\Insspection\InspectionGood;
@@ -326,6 +330,58 @@ class GoodsController extends Controller
         //     );
         // }
     }
+    function addInspectionGoodsBets(Request $request, StoreBetsRequest $storeBetsRequest) {
+        $storeBetsRequest->validated();
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $request->detail_inspection_code_id)->first();
+        if (!$detail) {
+            return ResponseFormatter::error(null, 'Inspection shift transaction not found', 404);
+        }
+        if ($guard = $this->rejectIfShiftLocked($detail->detail_inspection_code)) {
+            return $guard;
+        }
+
+        $type = (int) $request->bets_type;
+        $product = MasterProduct::find($request->product);
+        $spec = BetsSpec::specFor($product, $type);
+        if ($spec === null) {
+            return ResponseFormatter::error(null, 'Produk ini tidak punya spesifikasi ' . BetsSpec::typeLabel($type) . ' di master product', 400);
+        }
+
+        $post = [
+            'inspection_header' => $detail->inspection_code,
+            'inspection_detail' => $detail->detail_inspection_code,
+            'inspection_sub_detail' => null, // diisi di dalam transaksi
+            'shift' => $detail->shift,
+            'type' => $type,
+            'product_id' => $product->id,
+            'machine_id' => $request->machine_id,
+            'inspector' => $request->inspector,
+            'user_id' => auth()->user()->id,
+            'length_of_pipe' => $request->length_of_pipe,
+            'remark' => $request->bets_remark,
+            'status' => 0,
+            // snapshot spec — kebal perubahan master setelahnya
+            'p1_min' => $spec['p1']['min'], 'p1_max' => $spec['p1']['max'],
+            'p2_min' => $spec['p2']['min'], 'p2_max' => $spec['p2']['max'],
+            'p3_min' => $spec['p3']['min'], 'p3_max' => $spec['p3']['max'],
+        ];
+        foreach (BetsSpec::MEASUREMENT_FIELDS as $field) {
+            $post[$field] = $request->input($field);
+        }
+
+        DB::transaction(function () use (&$post, $detail) {
+            $last = InspectionGoodsBets::orderBy('id', 'desc')->lockForUpdate()->first();
+            $post['inspection_sub_detail'] = $this->nextSequentialCode($last ? $last->inspection_sub_detail : null, 'BETS');
+
+            InspectionGoodsBets::create($post);
+            InspectionGoodsBetsLog::create(array_merge($post, ['creator' => auth()->user()->id, 'remark' => 'created by system']));
+            InspectionGood::where('inspection_code', $detail->inspection_code)
+                ->where('status', '<', 1)->update(['status' => 1]);
+            InspectionGoodsDetail::where('detail_inspection_code', $detail->detail_inspection_code)->update(['length' => 1]);
+        });
+
+        return ResponseFormatter::success($post, 'Bell End / TS End entry successfully saved');
+    }
     function mappingInspectionProgress(Request $request) {
         if (!$this->canViewShift($request->inspection_detail)) {
             return $this->forbiddenResponse();
@@ -399,7 +455,9 @@ class GoodsController extends Controller
          if ((int) $detail->lock === 1 || (int) $detail->status !== 0) {
             return ResponseFormatter::error(null, 'This shift is already locked or completed', 400);
          }
-         if (InspectionGoodsSubDetail::where('inspection_detail', $detail->detail_inspection_code)->count() === 0) {
+         $hasProgress = InspectionGoodsSubDetail::where('inspection_detail', $detail->detail_inspection_code)->count() > 0
+             || InspectionGoodsBets::where('inspection_detail', $detail->detail_inspection_code)->count() > 0;
+         if (!$hasProgress) {
             return ResponseFormatter::error(null, 'Add at least one inspection progress before locking', 400);
          }
 
@@ -449,6 +507,7 @@ class GoodsController extends Controller
             DB::transaction(function() use($post,$postUpdate,$request,$postApproval,$detail) {
                 InspectionGoodsDetail::where('detail_inspection_code',$request->detail_inspection_code)->update($post);
                 InspectionGoodsSubDetail::where('inspection_detail',$request->detail_inspection_code)->update($postUpdate);
+                InspectionGoodsBets::where('inspection_detail', $request->detail_inspection_code)->update($postUpdate);
                 // header ikut masuk Approval Progress
                 InspectionGood::where('inspection_code', $detail->inspection_code)
                     ->where('status', '<', 2)
