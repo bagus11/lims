@@ -303,6 +303,27 @@ sejak 30 November 2026; tanpa itu feature test goods skip diam-diam.
 - Menyatukan fitting dengan kategori fitting di Resales Goods — beda konteks
   (barang dagang vendor vs produksi sendiri).
 
+## 9b. Koreksi angka & temuan saat implementasi Tahap 1 (8 Des 2026)
+
+Angka di bagian 2 berasal dari survei awal yang melewatkan sheet dengan
+ejaan header menyimpang. Hasil ekstraksi final: **98 jenis, 535 simbol,
+341 kombinasi jenis x ukuran, 1.835 baris spesifikasi** yang perlu diisi QC.
+
+Dua temuan yang mengubah rancangan:
+
+1. **Huruf besar dan kecil adalah dimensi berbeda.** `D` (diameter luar) vs
+   `d` (diameter dalam), `T` (tebal badan) vs `t` (tebal socket). Collation
+   default MySQL menyamakan keduanya pada indeks unik, dan itu menelan 61 dari
+   535 simbol tanpa pesan apa pun. Kolom `master_fitting_symbols.symbol`
+   karena itu memakai `utf8mb4_bin`, dan pencocokan simbol saat import
+   dilakukan persis huruf besar-kecilnya. Pertanyaan terbuka #2 di bawah
+   dengan demikian sudah terjawab oleh datanya sendiri — kecuali QC menyatakan
+   sebaliknya, keduanya diperlakukan sebagai dimensi terpisah.
+2. **Ada dua sheet bernama `DOUBLE NIPLE`** (beda spasi di belakang) dengan
+   simbol berbeda: `D,d,L1,Z,L,T` (tanpa data) dan `D,D1,L,L1` (2 ukuran).
+   Tidak digabung; yang kedua tercatat sebagai `DOUBLE NIPLE (2)`. QC perlu
+   memutuskan mana yang dipakai.
+
 ## 10. Pertanyaan terbuka untuk QC
 
 1. Ukuran fitting di Excel tiga gaya: `63`, `8 X 6`, `160 X 6"`, `2" X 63MM`.
