@@ -25,7 +25,27 @@ class LaboratoryRuleEngineTest extends TestCase
         $this->assertEquals(60.05, $this->invoke('calculateNumericResult', [$measurements, 'AVG']));
         $this->assertEquals(60.00, $this->invoke('calculateNumericResult', [$measurements, 'MIN']));
         $this->assertEquals(60.10, $this->invoke('calculateNumericResult', [$measurements, 'MAX']));
-        $this->assertEquals(60.10, $this->invoke('calculateNumericResult', [$measurements, 'NONE']));
+    }
+
+    /**
+     * QC meminta Tensile/Elongation dicatat 2 kali TANPA dirata-rata, dan Bulk
+     * Density 3 kali. Calculation NONE karena itu harus menerima lebih dari satu
+     * pengukuran, dan ketika begitu tidak ada satu angka ringkasan pun.
+     */
+    public function test_calculation_none_with_many_measurements_has_no_summary_value()
+    {
+        $this->assertNull($this->invoke('calculateNumericResult', [[60.10, 60.00], 'NONE']));
+        $this->assertEquals(60.10, $this->invoke('calculateNumericResult', [[60.10], 'NONE']));
+    }
+
+    public function test_every_measurement_is_judged_when_calculation_is_none()
+    {
+        $standard = ['operator' => '>=', 'min_value' => 450];
+
+        $this->assertSame('GOOD', $this->invoke('evaluateNumericMeasurements', [[450, 460], $standard]));
+        $this->assertSame('NO_GOOD', $this->invoke('evaluateNumericMeasurements', [[460, 449.99], $standard]));
+        $this->assertNull($this->invoke('evaluateNumericMeasurements', [[460, 470], []]));
+        $this->assertNull($this->invoke('evaluateNumericMeasurements', [[], $standard]));
     }
 
     public function test_product_field_standard_is_resolved_into_a_historical_snapshot()

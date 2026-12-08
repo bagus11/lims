@@ -277,12 +277,9 @@ class LaboratoryController extends Controller
             ]);
         }
 
-        $measurementCount = (int) ($configuration['measurement_count'] ?? 1);
-        if (($configuration['calculation_type'] ?? 'NONE') === 'NONE' && $measurementCount !== 1) {
-            throw ValidationException::withMessages([
-                'parameters.' . $index . '.measurement_count' => ['Calculation NONE requires exactly one measurement.'],
-            ]);
-        }
+        // Calculation NONE sengaja DIBOLEHKAN berpengukuran banyak: QC mencatat
+        // Tensile/Elongation 2 kali dan Bulk Density 3 kali tanpa dirata-rata.
+        // Tiap pengukuran dinilai sendiri-sendiri di transaksi.
 
         $sourceType = $configuration['source_type'];
         $operator = $configuration['operator'];

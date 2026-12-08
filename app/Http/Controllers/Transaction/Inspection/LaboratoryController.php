@@ -92,13 +92,17 @@ class LaboratoryController extends Controller
 
     function getLaboratoryProductMethods(Request $request)
     {
+        // Method yang belum punya parameter TIDAK disembunyikan: dulu disaring
+        // diam-diam sehingga pengguna melihat dropdown kosong tanpa tahu
+        // sebabnya. Sekarang ikut dikirim beserta jumlah parameternya, lalu
+        // ditampilkan non-aktif dengan keterangan di form.
         $data = LaboratoryProductMethod::with('methodRelation')
+            ->withCount(['parametersRelation as active_parameter_count' => function ($query) {
+                $query->where('status', 1);
+            }])
             ->where('product_id', $request->product_id)
             ->where('status', 1)
             ->whereHas('methodRelation', function ($query) {
-                $query->where('status', 1);
-            })
-            ->whereHas('parametersRelation', function ($query) {
                 $query->where('status', 1);
             })
             ->get();
@@ -353,11 +357,15 @@ class LaboratoryController extends Controller
                     ]);
                 }
 
-                $calculated = $this->calculateNumericResult($measurements, $detail->calculation_type_snapshot);
-                $post['result_value'] = $calculated;
+                $outcome = $this->resolveNumericOutcome(
+                    $measurements,
+                    $detail->calculation_type_snapshot,
+                    $detail->standard_snapshot ?: []
+                );
+                $post['result_value'] = $outcome['result_value'];
                 $post['text_result'] = null;
                 $post['boolean_result'] = null;
-                $post['evaluation'] = $this->evaluateNumeric($calculated, $detail->standard_snapshot ?: []);
+                $post['evaluation'] = $outcome['evaluation'];
             } elseif ($detail->result_type_snapshot === 'boolean') {
                 if ($detail->is_required_snapshot && $request->boolean_result === null) {
                     throw ValidationException::withMessages([
@@ -554,11 +562,11 @@ class LaboratoryController extends Controller
             return;
         }
 
-        $result = $this->calculateNumericResult($values, $detail->calculation_type_snapshot);
-        $detail->update([
-            'result_value' => $result,
-            'evaluation' => $this->evaluateNumeric($result, (array) $detail->standard_snapshot),
-        ]);
+        $detail->update($this->resolveNumericOutcome(
+            $values,
+            $detail->calculation_type_snapshot,
+            (array) $detail->standard_snapshot
+        ));
     }
 
     function lockProductLaboratory(Request $request, LockLaboratoryRequest $lockRequest)
@@ -699,20 +707,33 @@ class LaboratoryController extends Controller
         // margin atas/bawah dilonggarkan agar isi jatuh di bawah kop kertas
         $letterhead = $request->get('letterhead', '1') !== '0';
 
-        $mpdf = new \Mpdf\Mpdf([
-            // tempDir wajib ke storage: vendor/ milik root di container, mpdf 500 kalau mkdir di sana
-            'tempDir' => storage_path('app/mpdf'),
-            'format' => 'A4',
-            'margin_top' => $letterhead ? 10 : 48,
-            'margin_bottom' => $letterhead ? 16 : 42,
-            'margin_left' => 12,
-            'margin_right' => 12,
-        ]);
-        if ($letterhead) {
-            // bilah merah kontak perusahaan di kaki tiap halaman, mengikuti dokumen LHU resmi
-            $mpdf->SetHTMLFooter('<table width="100%" style="background-color:#e11d2e; color:#ffffff; font-size:8pt;"><tr><td align="center" style="padding:4px 0;"><b>email : info@pralon.com&nbsp;&nbsp;|&nbsp;&nbsp;website : www.pralon.com</b></td></tr></table>');
+        // LHU wajib satu halaman (permintaan QC). Perkiraan skala di blade tidak
+        // bisa tahu tinggi sebenarnya, jadi hasilnya diperiksa: selama masih
+        // lebih dari satu halaman, render ulang dengan skala lebih kecil.
+        $mpdf = null;
+        foreach ([null, 0.82, 0.7, 0.6, 0.5, 0.42] as $scaleOverride) {
+            $mpdf = new \Mpdf\Mpdf([
+                // tempDir wajib ke storage: vendor/ milik root di container, mpdf 500 kalau mkdir di sana
+                'tempDir' => storage_path('app/mpdf'),
+                'format' => 'A4',
+                'margin_top' => $letterhead ? 10 : 48,
+                'margin_bottom' => $letterhead ? 16 : 42,
+                'margin_left' => 12,
+                'margin_right' => 12,
+            ]);
+            if ($letterhead) {
+                // bilah merah kontak perusahaan di kaki tiap halaman, mengikuti dokumen LHU resmi
+                $mpdf->SetHTMLFooter('<table width="100%" style="background-color:#e11d2e; color:#ffffff; font-size:8pt;"><tr><td align="center" style="padding:4px 0;"><b>email : info@pralon.com&nbsp;&nbsp;|&nbsp;&nbsp;website : www.pralon.com</b></td></tr></table>');
+            }
+            $mpdf->WriteHTML(view('report.inspection.report_laboratory_lhu', $report + [
+                'letterhead' => $letterhead,
+                'scaleOverride' => $scaleOverride,
+            ])->render());
+
+            if ($mpdf->page <= 1) {
+                break;
+            }
         }
-        $mpdf->WriteHTML(view('report.inspection.report_laboratory_lhu', $report + ['letterhead' => $letterhead])->render());
         while (ob_get_level()) { ob_end_clean(); } // buffer bisa kosong di php-fpm (output_buffering off), ob_clean() polos malah error
 
         $filename = 'LIMS_Laboratory_' . str_replace('/', '_', $report['header']->laboratory_code) . '_' . date('Ymd_Hi') . '.pdf';
@@ -774,7 +795,8 @@ class LaboratoryController extends Controller
                 'species' => $detail->description_snapshot ?: ($parameter->description ?: ''),
                 'specification' => $this->formatReportStandard($detail),
                 'unit' => $detail->unit_snapshot,
-                'measurements' => $detail->measurementsRelation->pluck('value')->all(),
+                'measurements' => $detail->measurementsRelation->sortBy('sequence')->pluck('value')->all(),
+                'calculation' => $detail->calculation_type_snapshot,
                 'figure' => $this->formatReportFigure($detail),
                 'in_charge' => optional($detail->inChargeRelation)->name,
                 'checker' => optional($detail->checkerRelation)->name,
@@ -971,7 +993,49 @@ class LaboratoryController extends Controller
             return round($values->max(), 6);
         }
 
-        return round($values->first(), 6);
+        // NONE = tidak diringkas. Dengan lebih dari satu pengukuran tidak ada
+        // satu angka pun yang mewakili hasil — tiap pengukuran berdiri sendiri
+        // dan dinilai satu per satu (lihat evaluateNumericMeasurements).
+        return $values->count() === 1 ? round($values->first(), 6) : null;
+    }
+
+    /**
+     * Penilaian untuk parameter NONE berpengukuran banyak: setiap pengukuran
+     * diuji ke standar yang sama, dan hasilnya Memenuhi hanya bila semuanya
+     * lolos. Satu nilai jelek tidak boleh tertutup oleh nilai yang bagus.
+     */
+    private function evaluateNumericMeasurements(array $measurements, array $standard)
+    {
+        if (empty($measurements)) {
+            return null;
+        }
+
+        $verdicts = [];
+        foreach ($measurements as $value) {
+            $verdicts[] = $this->evaluateNumeric((float) $value, $standard);
+        }
+
+        if (in_array(null, $verdicts, true)) {
+            return null;
+        }
+
+        return in_array('NO_GOOD', $verdicts, true) ? 'NO_GOOD' : 'GOOD';
+    }
+
+    /**
+     * Satu pintu untuk menurunkan hasil + evaluasi sebuah detail numerik,
+     * dipakai saat menyimpan hasil maupun saat menghitung ulang.
+     */
+    private function resolveNumericOutcome(array $measurements, $calculationType, array $standard): array
+    {
+        $result = $this->calculateNumericResult($measurements, $calculationType);
+
+        return [
+            'result_value' => $result,
+            'evaluation' => $result === null
+                ? $this->evaluateNumericMeasurements($measurements, $standard)
+                : $this->evaluateNumeric($result, $standard),
+        ];
     }
 
     private function evaluateNumeric($value, array $standard)

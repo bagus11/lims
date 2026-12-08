@@ -102,11 +102,23 @@ $('#laboratory_add_product_id').on('change', function () {
     if (!productId) return
     getCallbackNoSwal('getActiveLaboratoryProductMethods', { product_id: productId }, function (response) {
         var html = '<option value="">Choose Test Method</option>'
+        var unconfigured = 0
         ;(response.data || []).forEach(function (mapping) {
             if (!mapping.method_relation) return
-            html += '<option value="' + mapping.id + '">' + laboratoryEscape(mapping.method_relation.code + ' · ' + mapping.method_relation.name) + '</option>'
+            var label = mapping.method_relation.code + ' · ' + mapping.method_relation.name
+            if (!mapping.active_parameter_count) {
+                unconfigured++
+                html += '<option value="" disabled>' + laboratoryEscape(label) + ' — belum ada parameter</option>'
+                return
+            }
+            html += '<option value="' + mapping.id + '">' + laboratoryEscape(label) + '</option>'
         })
         $('#laboratory_add_product_method_id').html(html).trigger('change')
+        if (!response.data || !response.data.length) {
+            toastr['warning']('Produk ini belum punya test method. Atur di Master > Laboratory.')
+        } else if (unconfigured) {
+            toastr['warning'](unconfigured + ' test method belum punya parameter. Lengkapi di Master > Laboratory > Product Configuration.')
+        }
     })
 })
 
@@ -214,10 +226,11 @@ function renderLaboratoryResults(header) {
 
     var navHtml = ''
     var paneHtml = ''
-    var evaluated = 0
+    var filled = 0
     details.forEach(function (detail) {
-        if (detail.evaluation) evaluated++
-        var dot = detail.evaluation === 'GOOD' ? ' is-good' : (detail.evaluation ? ' is-nogood' : '')
+        var isFilled = laboratoryIsFilled(detail)
+        if (isFilled) filled++
+        var dot = detail.evaluation === 'GOOD' ? ' is-good' : (detail.evaluation ? ' is-nogood' : (isFilled ? ' is-filled' : ''))
         var name = laboratoryEscape(detail.parameter_name_snapshot)
         navHtml += '<div class="laboratory-param-link" data-pane="' + detail.id + '">' +
             '<span class="laboratory-param-dot' + dot + '"></span>' +
@@ -225,7 +238,11 @@ function renderLaboratoryResults(header) {
             '<span class="laboratory-param-name" title="' + name + '">' + name + (detail.is_required_snapshot ? ' <span class="text-danger">*</span>' : '') + '</span>' +
             '</div>'
 
-        var evaluation = detail.evaluation ? laboratoryEvaluation(detail.evaluation) : '<span class="badge badge-light">Not evaluated</span>'
+        var evaluation = detail.evaluation
+            ? laboratoryEvaluation(detail.evaluation)
+            : (isFilled
+                ? '<span class="badge badge-info" title="Hasil tersimpan, tapi parameter ini belum punya standar pembanding di Master Lab">Terisi · tanpa standar</span>'
+                : '<span class="badge badge-light">Belum diisi</span>')
         paneHtml += '<div class="laboratory-param-pane" data-pane="' + detail.id + '" style="display:none">' +
             '<div class="laboratory-result-item" data-detail-id="' + detail.id + '" data-result-type="' + detail.result_type_snapshot + '">' +
             '<div class="laboratory-result-head"><div><b>' + detail.sequence + '. ' + name + '</b> ' + (detail.is_required_snapshot ? '<span class="text-danger">*</span>' : '') +
@@ -243,7 +260,10 @@ function renderLaboratoryResults(header) {
         '<span class="laboratory-param-seq"><i class="fa-solid fa-clock-rotate-left"></i></span>' +
         '<span class="laboratory-param-name">Approval History</span></div>'
 
-    $('#laboratory_param_progress').text(evaluated + ' / ' + details.length + ' evaluated')
+    // dihitung dari yang TERISI, bukan yang ter-evaluasi: parameter teks tanpa
+    // expected_value (mis. Acetone, Impact) tidak akan pernah punya evaluation,
+    // sehingga counter lama membuatnya terlihat seperti tidak tersimpan.
+    $('#laboratory_param_progress').text(filled + ' / ' + details.length + ' terisi')
     $('#laboratory_param_nav').html(navHtml)
     $('#laboratory_result_container').html(paneHtml)
     $('#laboratory_result_container').find('.laboratory-in-charge, .laboratory-checker, .laboratory-boolean-result').select2({
@@ -295,7 +315,7 @@ function renderLaboratoryResultInput(detail, editable) {
     var meta = '<div class="laboratory-result-grid mt-3">' +
         '<div><p for="">In Charge</p><select class="form-control laboratory-in-charge" ' + disabled + '>' + selectedLaboratoryOptions(userOptions, detail.in_charge_user_id) + '</select></div>' +
         '<div><p for="">Checker</p><select class="form-control laboratory-checker" ' + disabled + '>' + selectedLaboratoryOptions(userOptions, detail.checker_user_id) + '</select></div>' +
-        '<div><p for="">Calculated Result</p><input class="form-control" value="' + laboratoryEscape(detail.result_value === null ? '-' : detail.result_value + (detail.unit_snapshot ? ' ' + detail.unit_snapshot : '')) + '" disabled></div>' +
+        '<div><p for="">Calculated Result</p><input class="form-control" value="' + laboratoryEscape(laboratoryCalculatedText(detail)) + '" disabled></div>' +
         '<div><p for="">Remark</p><input type="text" class="form-control laboratory-remark" value="' + laboratoryEscape(detail.remark || '') + '" ' + disabled + '></div></div>'
     var action = editable ? '<div class="text-right mt-3"><button type="button" class="btn btn-sm btn-success save-laboratory-result"><i class="fa-solid fa-check mr-1"></i> Save Result</button></div>' : ''
     return resultInput + meta + action
@@ -405,6 +425,38 @@ function formatLaboratoryStandard(standard, unit) {
 function laboratoryStatus(status) {
     // badge seragam lintas menu; label khusus Lab utk status 2 & 4
     return limsStatusBadge(status, { 2: 'Approval', 4: 'Revision' })
+}
+
+/**
+ * Sudah ada isinya atau belum — terpisah dari sudah dinilai atau belum.
+ */
+function laboratoryIsFilled(detail) {
+    if (detail.result_type_snapshot === 'numeric') {
+        return (detail.measurements_relation || []).length > 0
+    }
+    if (detail.result_type_snapshot === 'boolean') {
+        return detail.boolean_result !== null && detail.boolean_result !== undefined
+    }
+    return !!(detail.text_result && String(detail.text_result).trim() !== '')
+}
+
+/**
+ * Calculation NONE dengan lebih dari satu pengukuran sengaja tidak punya angka
+ * ringkasan (QC minta jangan dirata-rata), jadi yang ditampilkan daftar nilainya.
+ */
+function laboratoryCalculatedText(detail) {
+    var unit = detail.unit_snapshot ? ' ' + detail.unit_snapshot : ''
+    if (detail.result_value !== null && detail.result_value !== undefined) {
+        return detail.result_value + unit
+    }
+
+    var values = (detail.measurements_relation || [])
+        .slice()
+        .sort(function (a, b) { return a.sequence - b.sequence })
+        .map(function (measurement) { return measurement.value })
+    if (!values.length) return '-'
+
+    return values.join(' · ') + unit + ' (tanpa rata-rata)'
 }
 
 function laboratoryEvaluation(evaluation) {

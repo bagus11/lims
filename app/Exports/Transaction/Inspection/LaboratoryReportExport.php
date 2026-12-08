@@ -104,7 +104,17 @@ class LaboratoryReportExport implements FromArray, WithTitle, WithEvents, WithCo
                 $values = array_map(function ($value) {
                     return rtrim(rtrim(number_format((float) $value, 4, '.', ''), '0'), '.');
                 }, $row['measurements']);
-                $figure = implode("\n", $values) . "\nAverage : " . $row['figure'] . ($row['unit'] ? ' ' . $row['unit'] : '');
+                $calculation = $row['calculation'] ?? 'AVG';
+                // NONE = sengaja tidak diringkas (QC minta nilai apa adanya).
+                // Label ringkasan juga mengikuti jenis kalkulasi, dulu selalu
+                // tertulis "Average" walau kalkulasinya Minimum/Maximum.
+                $summaryLabel = ['AVG' => 'Average', 'MIN' => 'Minimum', 'MAX' => 'Maximum'][$calculation] ?? null;
+                $figure = implode("\n", $values);
+                if ($summaryLabel !== null) {
+                    $figure .= "\n" . $summaryLabel . ' : ' . $row['figure'] . ($row['unit'] ? ' ' . $row['unit'] : '');
+                } elseif ($row['unit']) {
+                    $figure .= "\n(" . $row['unit'] . ')';
+                }
             } else {
                 $figure = $row['figure'] . ($row['unit'] && $row['figure'] !== '-' ? ' ' . $row['unit'] : '');
             }

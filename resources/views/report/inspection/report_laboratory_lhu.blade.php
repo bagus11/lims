@@ -34,10 +34,35 @@
     $fmt = function ($value) {
         return rtrim(rtrim(number_format((float) $value, 4, ',', '.'), '0'), ',');
     };
+
+    /**
+     * LHU wajib muat satu halaman berapa pun panjang isinya (permintaan QC).
+     * Tinggi isi diperkirakan dari jumlah baris tabel hasil, lalu seluruh
+     * ukuran huruf & jarak diciutkan proporsional. Parameter NONE berpengukuran
+     * banyak dicetak sebagai daftar yang membungkus (bukan satu baris per
+     * nilai), sehingga 20 pengukuran pun hanya makan beberapa baris.
+     */
+    $perRowLines = function ($row) {
+        $count = count($row['measurements']);
+        if ($count <= 1) {
+            return 1;
+        }
+        if (($row['calculation'] ?? 'NONE') === 'NONE') {
+            return 1 + (int) ceil($count / 6);
+        }
+        return 4;
+    };
+    $contentLines = $rows->sum($perRowLines) + $rows->count();
+    $scale = $contentLines <= 26 ? 1.0 : ($contentLines <= 34 ? 0.9 : ($contentLines <= 44 ? 0.8 : ($contentLines <= 60 ? 0.7 : 0.6)));
+    // controller menurunkan skala & merender ulang bila hasilnya masih > 1 halaman
+    $scale = ($scaleOverride ?? null) ? min($scale, $scaleOverride) : $scale;
+    $pt = function ($size) use ($scale) {
+        return round($size * $scale, 2);
+    };
 @endphp
 
 <style>
-    body { font-family: sans-serif; font-size: 9.5pt; color: #000; }
+    body { font-family: sans-serif; font-size: {{ $pt(9.5) }}pt; color: #000; }
     table { border-collapse: collapse; }
     .kop td { vertical-align: middle; }
     .kop-address { font-size: 7.2pt; line-height: 1.3; }
@@ -45,23 +70,23 @@
     .kop-address .kop-label { width: 52px; white-space: nowrap; }
     .kop-address .kop-colon { width: 7px; }
     .rule-red { border-bottom: 2.5px solid #e11d2e; margin: 6px 0 12px; }
-    .title { text-align: center; font-size: 11.5pt; font-weight: bold; margin: 2px 0 12px; }
-    .meta td { padding: 1px 0; font-size: 9.5pt; }
-    .section-title { font-weight: bold; font-size: 10pt; padding-top: 10px; }
+    .title { text-align: center; font-size: {{ $pt(11.5) }}pt; font-weight: bold; margin: 2px 0 12px; }
+    .meta td { padding: 1px 0; font-size: {{ $pt(9.5) }}pt; }
+    .section-title { font-weight: bold; font-size: {{ $pt(10) }}pt; padding-top: {{ $pt(10) }}px; }
     .kv td { padding: 1.5px 0; }
     .hasil { width: 100%; margin-top: 4px; }
-    .hasil th, .hasil td { border: 1px solid #000; padding: 6px 8px; font-size: 9pt; vertical-align: top; }
+    .hasil th, .hasil td { border: 1px solid #000; padding: {{ $pt(6) }}px {{ $pt(8) }}px; font-size: {{ $pt(9) }}pt; vertical-align: top; }
     .hasil th { text-align: center; font-weight: bold; }
     /* tabel dalam-sel: baris label dan baris nilai dibuat identik supaya
        Terbesar/Terkecil/Rata-rata sejajar persis dengan angkanya */
     .hasil table.lines { width: 100%; border-collapse: collapse; }
-    .hasil table.lines td { border: 0; padding: 0 0 2px; font-size: 9pt; line-height: 1.35; vertical-align: top; }
+    .hasil table.lines td { border: 0; padding: 0 0 2px; font-size: {{ $pt(9) }}pt; line-height: 1.3; vertical-align: top; }
     .hasil .sub { padding-left: 14px; }
     .center { text-align: center; }
-    .sig { width: 100%; margin-top: 26px; }
+    .sig { width: 100%; margin-top: {{ $pt(26) }}px; }
     .sig td { width: 33.33%; text-align: center; vertical-align: bottom; }
-    .sig .sig-title { font-weight: bold; font-size: 9.5pt; }
-    .sig .sig-name { padding-top: 6px; font-size: 9.5pt; }
+    .sig .sig-title { font-weight: bold; font-size: {{ $pt(9.5) }}pt; }
+    .sig .sig-name { padding-top: {{ $pt(6) }}px; font-size: {{ $pt(9.5) }}pt; }
     .nowrap { white-space: nowrap; }
 </style>
 
@@ -144,13 +169,23 @@
         @foreach ($rows as $row)
             @php
                 $multi = count($row['measurements']) > 1;
+                // QC minta Tensile/Elongation & Bulk Density ditampilkan apa
+                // adanya, tidak diringkas jadi rata-rata.
+                $listed = $multi && ($row['calculation'] ?? 'NONE') === 'NONE';
                 $values = collect($row['measurements'])->map(fn ($value) => (float) $value);
                 $unitText = $row['unit'] ? ' (' . $row['unit'] . ')' : '';
                 // specification dari formatReportStandard sudah menyertakan satuan
                 $syarat = trim(($row['species'] ? $row['species'] : '') . ($row['specification'] !== '-' && $row['specification'] !== '' ? "\n" . $row['specification'] : ''));
             @endphp
             <tr>
-                @if ($multi)
+                @if ($listed)
+                    <td>{{ $row['sequence'] }}.&nbsp; {{ $row['item'] }}{{ $unitText }}</td>
+                    <td class="center">
+                        @foreach ($values as $index => $value)
+                            {{ $fmt($value) }}@if (!$loop->last) &nbsp;·&nbsp; @endif
+                        @endforeach
+                    </td>
+                @elseif ($multi)
                     <td>
                         <table class="lines">
                             <tr><td>{{ $row['sequence'] }}.&nbsp; {{ $row['item'] }}</td></tr>

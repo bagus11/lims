@@ -137,6 +137,8 @@
         }
         .laboratory-param-dot.is-good { background: #22c55e; }
         .laboratory-param-dot.is-nogood { background: #ef4444; }
+        /* terisi tapi tanpa standar pembanding — bukan lolos, bukan gagal */
+        .laboratory-param-dot.is-filled { background: #38bdf8; }
         .laboratory-param-seq {
             flex: 0 0 auto;
             min-width: 18px;
