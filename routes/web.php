@@ -177,6 +177,18 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('exportInspectionGoodBets/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBets');
 	Route::get('exportInspectionGoodBetsExcel/{id}','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBetsExcel');
 	Route::get('exportInspectionGoodBetsResume','App\Http\Controllers\Transaction\Inspection\GoodsController@exportInspectionGoodBetsResume');
+
+	// Inspection Goods - Fitting
+	Route::get('/getFittingFormOptions', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@getFittingFormOptions')->name('getFittingFormOptions');
+	Route::post('/addInspectionGoodsFitting', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@addInspectionGoodsFitting')->name('addInspectionGoodsFitting');
+	Route::get('/getInspectionGoodsFittings', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@getInspectionGoodsFittings')->name('getInspectionGoodsFittings');
+	Route::post('/updateInspectionGoodsFitting', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@updateInspectionGoodsFitting')->name('updateInspectionGoodsFitting');
+	Route::post('/uploadFittingAttachment', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@uploadFittingAttachment')->name('uploadFittingAttachment');
+	Route::get('/getFittingAttachments', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@getFittingAttachments')->name('getFittingAttachments');
+	Route::get('/showFittingAttachment/{id}', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@showFittingAttachment')->name('showFittingAttachment');
+	Route::post('/deleteFittingAttachment', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@deleteFittingAttachment')->name('deleteFittingAttachment');
+	Route::get('exportInspectionGoodFitting/{id}','App\Http\Controllers\Transaction\Inspection\GoodsFittingController@exportInspectionGoodFitting');
+	// Inspection Goods - Fitting
 	Route::get('exportInspectionMaterials/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterials');
 	Route::get('exportInspectionMaterialsExcel/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterialsExcel');
 
