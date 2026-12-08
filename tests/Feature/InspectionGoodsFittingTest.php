@@ -208,6 +208,44 @@ class InspectionGoodsFittingTest extends TestCase
         $this->assertStringContainsString('63.1', $log->payload, 'log harus menyimpan nilai SEBELUM diubah');
     }
 
+    public function test_shift_report_renders_and_refuses_shifts_without_fitting()
+    {
+        [$approvalHeader, $creator] = $this->fixtures();
+        $this->actingAs($creator);
+        [$fitting, $symbolD, , $size] = $this->master($creator->id);
+
+        $code = $this->postJson(route('addInspectionGoodsHeader'), ['location_id' => $approvalHeader->location])
+            ->assertOk()->json('data.inspection_code');
+        $withFitting = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 1)->firstOrFail();
+        $withoutFitting = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 2)->firstOrFail();
+
+        $this->postJson(route('addInspectionGoodsFitting'), [
+            'detail_inspection_code_id' => $withFitting->detail_inspection_code,
+            'fitting_id' => $fitting->id, 'size_id' => $size->id,
+            'inspector' => $creator->id,
+            'values' => [['symbol_id' => $symbolD->id, 'sample_no' => 1, 'value' => 63.1]],
+        ])->assertOk();
+
+        $this->post(route('uploadFittingAttachment'), [
+            'owner_type' => 'entry',
+            'owner_key' => InspectionGoodsFitting::where('inspection_detail', $withFitting->detail_inspection_code)->firstOrFail()->inspection_sub_detail,
+            'kind' => 'drawing',
+            'attachment' => UploadedFile::fake()->image('gambar.png', 40, 40),
+        ])->assertOk();
+
+        $pdf = $this->get('exportInspectionGoodFitting/' . str_replace('/', '_', $withFitting->detail_inspection_code))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf')
+            ->getContent();
+
+        $this->assertStringStartsWith('%PDF', $pdf);
+        $this->assertStringContainsString('/Image', $pdf, 'lampiran gambar harus ikut tercetak di laporan');
+
+        // shift tanpa entry fitting: 404 ramah, bukan 500
+        $this->get('exportInspectionGoodFitting/' . str_replace('/', '_', $withoutFitting->detail_inspection_code))
+            ->assertStatus(404);
+    }
+
     public function test_image_attachment_can_be_uploaded_listed_and_served()
     {
         [$approvalHeader, $creator] = $this->fixtures();

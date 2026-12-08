@@ -101,6 +101,7 @@
     @include('transaction.inspection.goods.modal.edit-inspection_sub_detail')
     @include('transaction.inspection.goods.modal.add-inspection_header')
     @include('transaction.inspection.goods.modal.edit-bets')
+    @include('transaction.inspection.goods.modal.edit-fitting')
     @include('transaction.inspection.goods.modal.bets-resume')
 @endsection
 @push('js')

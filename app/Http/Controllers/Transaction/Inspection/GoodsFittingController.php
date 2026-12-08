@@ -16,10 +16,14 @@ use App\Models\Transaction\Inspection\Fitting\FittingAttachment;
 use App\Models\Transaction\Inspection\Fitting\InspectionGoodsFitting;
 use App\Models\Transaction\Inspection\Fitting\InspectionGoodsFittingLog;
 use App\Models\Transaction\Inspection\Fitting\InspectionGoodsFittingValue;
+use App\Models\Setting\Approval\ApprovalDetail;
+use App\Models\Setting\Approval\ApprovalHeader;
+use App\Models\Transaction\Inspection\ApprovalHistory;
 use App\Models\Transaction\Inspection\InspectionGoodsDetail;
 use App\Models\Transaction\Insspection\InspectionGood;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use \Mpdf\Mpdf as PDF;
 
 /**
  * Inspeksi Fitting — tipe inspeksi ke-4 di modul Inspection Goods.
@@ -308,6 +312,95 @@ class GoodsFittingController extends Controller
         $attachment->delete();
 
         return ResponseFormatter::success(null, 'Lampiran dihapus');
+    }
+
+    /**
+     * Lembar inspeksi fitting per shift (PDF), meniru form QC IR MATERIAL.
+     * Lampiran gambar ikut dicetak sebagai data URI supaya tidak perlu
+     * berkas di disk.
+     */
+    function exportInspectionGoodFitting($x)
+    {
+        $detailCode = str_replace('_', '/', $x);
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detailCode)->first();
+        if (!$detail) {
+            abort(404, 'Inspection shift transaction not found');
+        }
+        if (!$this->canViewShift($detailCode)) {
+            abort(403, 'You are not allowed to access this transaction');
+        }
+
+        $headers = InspectionGood::with(['locationRelation'])->where('inspection_code', $detail->inspection_code)->first();
+        $rows = InspectionGoodsFitting::with(['valuesRelation', 'inspectorRelation', 'userRelation'])
+            ->where('inspection_detail', $detailCode)->orderBy('id')->get();
+        if ($rows->isEmpty()) {
+            abort(404, 'Tidak ada entry fitting pada shift ini');
+        }
+
+        $images = FittingAttachment::where('owner_type', 'entry')
+            ->whereIn('owner_key', $rows->pluck('inspection_sub_detail'))
+            ->get()
+            ->groupBy('owner_key');
+
+        $entries = $rows->map(function ($row) use ($images) {
+            return $this->entryPayload($row) + [
+                'images' => $images->get($row->inspection_sub_detail, collect())->map(function ($file) {
+                    return ['src' => 'data:' . $file->mime_type . ';base64,' . $file->content];
+                })->values()->all(),
+            ];
+        })->values();
+
+        $checkApproval = ApprovalHistory::where('transaction_code', $detailCode)->first();
+        $setApproval = ApprovalHistory::where('transaction_code', $detailCode)->get();
+        $approval = '';
+        if ($checkApproval !== null) {
+            $approvalHeader = ApprovalHeader::where([
+                'inspection_type' => 3, 'type' => 1,
+                'shift' => $detail->shift, 'location' => $headers->location_id,
+            ])->first();
+            if ($approvalHeader) {
+                $approval = ApprovalDetail::with(['userRelation'])->where('approval_code', $approvalHeader->approval_code)->get();
+            }
+        }
+
+        $firstInspector = optional($rows->first())->inspectorRelation;
+
+        $cetak = view('report.inspection.report_inspection_goods_fitting', [
+            'headers' => $headers,
+            'detail' => $detail,
+            'entries' => $entries,
+            'approval' => $approval,
+            'set_approval' => $setApproval,
+            'inspectorName' => $firstInspector->name ?? '',
+            'inspectorSignature' => $firstInspector->signature ?? '',
+        ])->render();
+
+        $logo = '<img src="' . public_path('icon.png') . '" width="70px" style="float: right;"/>';
+        $pdfHeader = '<table width="100%"><tr><td style="padding-left:10px;">
+            <span style="font-size: 16px; font-weight: bold;"> PT PRALON</span><br>
+            <span style="font-size:9px;">Synergy Building #08-08 Tangerang 15143 - Indonesia +62 21 304 38808</span>
+            </td><td style="width:33%"></td><td style="width: 50px; text-align:right;">' . $logo . '</td></tr></table><hr>';
+        $pdfFooter = '<hr><table width="100%" style="font-size: 8px;margin-top:-5px"><tr>
+            <td width="60%" align="left"><b>Disclaimer</b><br>this document is strictly private, confidential and personal to recipients and should not be copied, distributed or reproduced in whole or in part, not passed to any third party.</td>
+            <td width="30%" align="center">01/QC/12.1999 Rev.00</td>
+            <td width="10%" style="text-align: right;"> {PAGENO}</td></tr></table>';
+
+        // tempDir wajib ke storage: vendor/ milik root di container
+        $mpdf = new PDF(['tempDir' => storage_path('app/mpdf')]);
+        $mpdf->SetHTMLHeader($pdfHeader);
+        $mpdf->SetHTMLFooter($pdfFooter);
+        $mpdf->AddPage('P', '', '', '', '', 8, 8, 18, 18, 2, 0);
+        $mpdf->WriteHTML($cetak);
+
+        // Endpoint lama menulis PDF langsung ke output lalu membersihkan
+        // seluruh buffer; di sini PDF dikembalikan sebagai respons biasa —
+        // lebih bersih dan bisa diuji tanpa isi bocor ke keluaran test.
+        $fileName = 'LIMS_Inspection_Fitting_' . str_replace('/', '_', $detailCode) . '_' . date('Ymd_Hi') . '.pdf';
+
+        return response($mpdf->Output($fileName, 'S'), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+        ]);
     }
 
     /* ---------- internal ---------- */

@@ -187,6 +187,7 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('/getFittingAttachments', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@getFittingAttachments')->name('getFittingAttachments');
 	Route::get('/showFittingAttachment/{id}', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@showFittingAttachment')->name('showFittingAttachment');
 	Route::post('/deleteFittingAttachment', 'App\Http\Controllers\Transaction\Inspection\GoodsFittingController@deleteFittingAttachment')->name('deleteFittingAttachment');
+	Route::get('exportInspectionGoodFitting/{id}','App\Http\Controllers\Transaction\Inspection\GoodsFittingController@exportInspectionGoodFitting');
 	// Inspection Goods - Fitting
 	Route::get('exportInspectionMaterials/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterials');
 	Route::get('exportInspectionMaterialsExcel/{id}','App\Http\Controllers\Transaction\Inspection\InspectionMaterialController@exportInspectionMaterialsExcel');

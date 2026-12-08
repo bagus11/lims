@@ -630,6 +630,12 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
             window.betsEntryCache = {}
             r.data.forEach(function (entry) { window.betsEntryCache[entry.inspection_sub_detail] = entry })
         })
+        getCallbackNoSwal('getInspectionGoodsFittings', { 'inspection_detail': betsShift }, function (r) {
+            window.fittingLogCache = r.logs
+            window.fittingEntryCache = {}
+            ;(r.data || []).forEach(function (entry) { window.fittingEntryCache[entry.inspection_sub_detail] = entry })
+            renderFittingList(r.data || [], betsLocked)
+        })
         getCallback('mappingInspectionProgress',data, function(response){
             swal.close()
             var progress_tab = ''; // Initialize the progress_tab variable
@@ -895,17 +901,29 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
         // benar (pipa atau Bell End / TS End) tanpa opsi terpisah.
         $('#export_code').data('haspipe', $(this).data('haspipe') == 1)
         $('#export_code').data('hasbets', $(this).data('hasbets') == 1)
+        $('#export_code').data('hasfitting', $(this).data('hasfitting') == 1)
     })
     $('#btn_export_progress').on('click', function(){
         var type        =  $('#select_report').val()
         var detail_code        =  $('#export_code').val().replaceAll("/","_");
         var hasPipe = $('#export_code').data('haspipe')
         var hasBets = $('#export_code').data('hasbets')
-        // Shift BE/TS murni -> report Bell End / TS End; selain itu report pipa.
-        var betsMode = hasBets && !hasPipe
-        if(type == 1 ){
-            window.open((betsMode ? `exportInspectionGoodBets/${detail_code}` : `exportInspectionGoodProgress/${detail_code}`), '_blank');
+        var hasFitting = $('#export_code').data('hasfitting')
+        // Shift berisi satu jenis entry saja memakai lembar laporannya
+        // sendiri; shift campur tetap memakai laporan pipa.
+        var fittingMode = hasFitting && !hasPipe && !hasBets
+        var betsMode = hasBets && !hasPipe && !hasFitting
+        if (type == 1) {
+            if (fittingMode) {
+                window.open(`exportInspectionGoodFitting/${detail_code}`, '_blank');
+            } else {
+                window.open((betsMode ? `exportInspectionGoodBets/${detail_code}` : `exportInspectionGoodProgress/${detail_code}`), '_blank');
+            }
         } else if (type == 2) {
+            if (fittingMode) {
+                toastr['info']('Report Excel untuk fitting belum tersedia, gunakan PDF.')
+                return
+            }
             window.open((betsMode ? `exportInspectionGoodBetsExcel/${detail_code}` : `exportInspectionGoodProgressExcel/${detail_code}`), '_blank');
         } else {
             toastr['warning']('Pilih tipe file dulu')
@@ -989,7 +1007,7 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
                     </button>
                 `
                 var btn_report = response[i].lock == 0 ? '': `
-                <button class="export_progress btn btn-sm btn-success" data-detail="${escapeHtml(response[i].detail_inspection_code)}" data-haspipe="${response[i].subdetail_relation.length > 0 ? 1 : 0}" data-hasbets="${response[i].bets_relation_count > 0 ? 1 : 0}" data-toggle="modal" title="Export Progress" data-target="#reportProgressModal">
+                <button class="export_progress btn btn-sm btn-success" data-detail="${escapeHtml(response[i].detail_inspection_code)}" data-haspipe="${response[i].subdetail_relation.length > 0 ? 1 : 0}" data-hasbets="${response[i].bets_relation_count > 0 ? 1 : 0}" data-hasfitting="${response[i].fitting_relation_count > 0 ? 1 : 0}" data-toggle="modal" title="Export Progress" data-target="#reportProgressModal">
                   <i class="fa-solid fa-print"></i>
                     </button>
                 `
@@ -1240,6 +1258,194 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
             ? { label: 'Di luar spesifikasi', style: 'color:#dc3545;font-weight:600' }
             : { label: 'Sesuai', style: 'color:#16a34a;font-weight:600' }
     }
+
+    /**
+     * Daftar entry fitting pada satu shift. Nilai di luar spesifikasi ditandai
+     * merah; simbol yang spec-nya belum diisi di master tidak pernah ditandai
+     * dan batasnya tertulis "belum diatur".
+     */
+    function renderFittingList(entries, shiftLocked) {
+        $('#fitting_list_container').closest('fieldset').toggle(entries.length > 0)
+        if (!entries.length) {
+            $('#fitting_list_container').html('<p class="text-muted" style="font-size:11px">Belum ada entry fitting pada shift ini.</p>')
+            return
+        }
+
+        var cell = 'padding:5px 8px;border:1px solid #e2e8f0;font-size:11px;'
+        var html = ''
+
+        entries.forEach(function (entry) {
+            var editBtn = shiftLocked ? '' : '<button class="edit_fitting btn btn-sm btn-warning" style="float:right" data-subdetail="' + escapeHtml(entry.inspection_sub_detail) + '"><i class="fa-solid fa-pen mr-1"></i>Ubah</button>'
+
+            html += '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:14px;background:#fff">'
+            html += editBtn
+            html += '<div style="margin-bottom:10px">'
+                + '<span style="display:inline-block;background:#0f766e;color:#fff;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:600">Fitting</span> '
+                + '<span style="font-weight:600;font-size:13px;color:#0f172a">' + escapeHtml(entry.jenis) + (entry.size ? ' · ' + escapeHtml(entry.size) : '') + '</span>'
+                + '<div style="color:#64748b;font-size:11px;margin-top:5px;line-height:1.6">'
+                + 'Jumlah: ' + escapeHtml(entry.qty || '-')
+                + ' &nbsp;·&nbsp; Standard: ' + escapeHtml(entry.standard || '-')
+                + ' &nbsp;·&nbsp; No. PP: ' + escapeHtml(entry.no_pp || '-')
+                + ' &nbsp;·&nbsp; Customer: ' + escapeHtml(entry.customer || '-')
+                + '<br>Inspektur: ' + escapeHtml(entry.inspector || '-')
+                + ' &nbsp;·&nbsp; Jam: ' + escapeHtml(entry.time || '-')
+                + ' &nbsp;·&nbsp; Kode: ' + escapeHtml(entry.inspection_sub_detail)
+                + '</div></div>'
+
+            var symbols = entry.symbols || []
+            var sampleCount = symbols.length ? symbols[0].samples.length : 0
+
+            html += '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%">'
+            html += '<tr><th style="' + cell + 'background:#f8fafc;text-align:left">Ke-</th>'
+            symbols.forEach(function (symbol) {
+                html += '<th style="' + cell + 'background:#f8fafc;text-align:center">' + escapeHtml(symbol.symbol) +
+                    (symbol.uom ? ' <span style="color:#94a3b8">(' + escapeHtml(symbol.uom) + ')</span>' : '') + '</th>'
+            })
+            html += '</tr>'
+
+            html += '<tr><td style="' + cell + 'color:#64748b">Spec</td>'
+            symbols.forEach(function (symbol) {
+                var spec = (symbol.min !== null && symbol.max !== null)
+                    ? (symbol.min + ' - ' + symbol.max)
+                    : '<span style="color:#94a3b8">belum diatur</span>'
+                html += '<td style="' + cell + 'text-align:center;color:#64748b">' + spec + '</td>'
+            })
+            html += '</tr>'
+
+            for (var i = 0; i < sampleCount; i++) {
+                html += '<tr><td style="' + cell + '">' + (i + 1) + '</td>'
+                symbols.forEach(function (symbol) {
+                    var sample = symbol.samples[i] || {}
+                    var value = (sample.value === null || sample.value === undefined) ? '-' : sample.value
+                    var style = cell + 'text-align:center;' + (sample.out_of_spec ? 'color:#dc2626;font-weight:700;background:#fef2f2;' : '')
+                    html += '<td style="' + style + '">' + escapeHtml(String(value)) + '</td>'
+                })
+                html += '</tr>'
+            }
+            html += '</table></div>'
+
+            if (entry.remark) {
+                html += '<div style="color:#64748b;font-size:11px;margin-top:8px">Keterangan: ' + escapeHtml(entry.remark) + '</div>'
+            }
+
+            var attachments = entry.attachments || []
+            if (attachments.length) {
+                html += '<div style="margin-top:10px"><div style="color:#64748b;font-size:11px;margin-bottom:5px">Lampiran gambar</div>'
+                attachments.forEach(function (file) {
+                    html += '<a href="showFittingAttachment/' + file.id + '" target="_blank" style="display:inline-block;margin-right:8px">' +
+                        '<img src="showFittingAttachment/' + file.id + '" alt="' + escapeHtml(file.file_name) + '" ' +
+                        'style="height:70px;border:1px solid #e2e8f0;border-radius:8px"></a>'
+                })
+                html += '</div>'
+            }
+
+            html += '</div>'
+        })
+
+        $('#fitting_list_container').html(html)
+    }
+
+    /* ---------- ubah entry fitting ---------- */
+
+    $(document).on('click', '.edit_fitting', function () {
+        var entry = (window.fittingEntryCache || {})[$(this).data('subdetail')]
+        if (!entry) {
+            toastr['error']('Data entry tidak ditemukan, muat ulang halaman.')
+            return
+        }
+
+        $('.message_error').html('')
+        $('#edit_fitting_sub_detail').val(entry.inspection_sub_detail)
+        $('#edit_fitting_title').text(entry.jenis + (entry.size ? ' · ' + entry.size : '') + ' — ' + entry.inspection_sub_detail)
+        $('#edit_fitting_qty').val(entry.qty || '')
+        $('#edit_fitting_standard').val(entry.standard || '')
+        $('#edit_fitting_no_pp').val(entry.no_pp || '')
+        $('#edit_fitting_customer').val(entry.customer || '')
+        $('#edit_fitting_remark').val(entry.remark || '')
+        $('#edit_fitting_time').val(entry.time || '')
+        $('#edit_fitting_reason').val('')
+
+        // daftar inspector memakai sumber yang sama dengan form tambah
+        var inspectorHtml = ''
+        $('#select_inspector option').each(function () {
+            inspectorHtml += '<option value="' + this.value + '"' + (String(this.value) === String(entry.inspector_id) ? ' selected' : '') + '>' + escapeHtml(this.text) + '</option>'
+        })
+        $('#edit_fitting_inspector').html(inspectorHtml)
+
+        var symbols = entry.symbols || []
+        var sampleCount = symbols.length ? symbols[0].samples.length : 0
+        var head = '<tr><th style="width:70px">Ke-</th>'
+        symbols.forEach(function (symbol) {
+            head += '<th class="text-center">' + escapeHtml(symbol.symbol) +
+                (symbol.uom ? ' <small class="text-muted">(' + escapeHtml(symbol.uom) + ')</small>' : '') + '</th>'
+        })
+        head += '</tr>'
+
+        var body = ''
+        for (var i = 0; i < sampleCount; i++) {
+            body += '<tr><td>' + (i + 1) + '</td>'
+            symbols.forEach(function (symbol) {
+                var sample = symbol.samples[i] || {}
+                var value = (sample.value === null || sample.value === undefined) ? '' : sample.value
+                body += '<td><input type="number" step="any" class="form-control edit_fitting_value" ' +
+                    'data-symbol-id="' + symbol.symbol_id + '" data-sample="' + (i + 1) + '" value="' + escapeHtml(String(value)) + '"></td>'
+            })
+            body += '</tr>'
+        }
+
+        $('#edit_fitting_grid').html(
+            '<div class="table-responsive"><table class="table table-sm table-bordered mb-0">' +
+            '<thead class="thead-light">' + head + '</thead><tbody>' + body + '</tbody></table></div>'
+        )
+
+        var logs = (window.fittingLogCache || {})[entry.inspection_sub_detail] || []
+        var history = ''
+        logs.forEach(function (log) {
+            history += '<div style="border-bottom:1px solid #eef2f7;padding:6px 0;font-size:11px">' +
+                '<b>' + escapeHtml(log.reason) + '</b>' +
+                '<span class="text-muted"> — ' + escapeHtml(log.creator_relation ? log.creator_relation.name : '-') +
+                ' · ' + escapeHtml(log.created_at) + '</span></div>'
+        })
+        $('#edit_fitting_history').html(history || '<p class="text-muted" style="font-size:11px">Belum ada perubahan.</p>')
+
+        $('#editFittingModal').modal('show')
+    })
+
+    $('#btn_update_fitting').on('click', function () {
+        var values = []
+        $('.edit_fitting_value').each(function () {
+            var raw = $(this).val()
+            values.push({
+                symbol_id: $(this).data('symbol-id'),
+                sample_no: $(this).data('sample'),
+                value: raw === '' ? null : raw
+            })
+        })
+
+        $('.message_error').html('')
+        postCallback('updateInspectionGoodsFitting', {
+            inspection_sub_detail: $('#edit_fitting_sub_detail').val(),
+            reason: $('#edit_fitting_reason').val(),
+            inspector: $('#edit_fitting_inspector').val(),
+            time: $('#edit_fitting_time').val(),
+            qty: $('#edit_fitting_qty').val(),
+            standard: $('#edit_fitting_standard').val(),
+            no_pp: $('#edit_fitting_no_pp').val(),
+            customer: $('#edit_fitting_customer').val(),
+            remark: $('#edit_fitting_remark').val(),
+            values: values
+        }, function (response) {
+            swal.close()
+            toastr['success'](response.meta.message)
+            $('#editFittingModal').modal('hide')
+            getCallbackNoSwal('getInspectionGoodsFittings', { 'inspection_detail': betsCurrentShift }, function (r) {
+                window.fittingLogCache = r.logs
+                window.fittingEntryCache = {}
+                ;(r.data || []).forEach(function (entry) { window.fittingEntryCache[entry.inspection_sub_detail] = entry })
+                renderFittingList(r.data || [], betsCurrentLocked)
+            })
+        })
+    })
 
     function renderBetsList(entries, shiftLocked) {
         // Sembunyikan seluruh fieldset Bell End / TS End bila shift ini tidak

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Transaction\Inspection\Concerns;
 
 use App\Helper\ResponseFormatter;
-use App\Models\Setting\ApprovalHistory;
+use App\Models\Transaction\Inspection\ApprovalHistory;
 use App\Models\Transaction\Inspection\InspectionGoodsDetail;
 use App\Models\Transaction\Insspection\InspectionGood;
 use NumConvert;
