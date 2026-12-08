@@ -73,9 +73,11 @@ class FittingSpecImportParser
                 continue;
             }
 
+            // simbol dicocokkan PERSIS huruf besar-kecilnya: di lembar QC
+            // D (diameter luar) dan d (diameter dalam) dimensi berbeda
             $symbol = ($symbols->get($fitting->id) ?: collect())
                 ->first(function ($candidate) use ($simbol) {
-                    return mb_strtoupper($candidate->symbol) === mb_strtoupper($simbol);
+                    return $candidate->symbol === $simbol;
                 });
             if (!$symbol) {
                 $issues[] = ['line' => $line, 'message' => $jenis . ': simbol "' . $simbol . '" tidak ada di master.'];

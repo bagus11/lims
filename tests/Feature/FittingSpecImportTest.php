@@ -114,6 +114,20 @@ class FittingSpecImportTest extends TestCase
         $this->assertSame(124.0, (float) $untouched->min, 'baris di luar file tidak boleh terhapus');
     }
 
+    /**
+     * D dan d adalah dimensi berbeda di lembar QC, jadi baris import untuk "d"
+     * tidak boleh diam-diam mendarat di simbol "D".
+     */
+    public function test_symbol_matching_is_case_sensitive()
+    {
+        $response = $this->postJson(route('previewFittingSpecImport'), [
+            'upload_file' => $this->csv(['IMPORT TEST,63,d,1,2,3']),
+        ])->assertOk();
+
+        $this->assertSame(0, $response->json('data.valid'));
+        $this->assertStringContainsString('simbol "d" tidak ada', $response->json('data.issues.0.message'));
+    }
+
     public function test_template_download_lists_every_size_and_symbol()
     {
         $response = $this->get(route('downloadFittingSpecTemplateCsv'))->assertOk();

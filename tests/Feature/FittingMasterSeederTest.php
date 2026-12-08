@@ -24,7 +24,14 @@ class FittingMasterSeederTest extends TestCase
             $socket->symbolsRelation()->orderBy('order')->pluck('symbol')->all()
         );
 
+        // baris spec yang dibuat seeder harus KOSONG. Dicek dengan menghapus
+        // dulu baris untuk ukuran ini, karena database bisa sudah berisi nilai
+        // yang diisi lewat halaman master.
         $size = $socket->sizesRelation()->where('size', '63')->firstOrFail();
+        MasterFittingSpec::where('size_id', $size->id)->delete();
+
+        (new FittingMasterSeeder)->run();
+
         $specs = MasterFittingSpec::where('size_id', $size->id)->get();
         $this->assertCount(4, $specs, 'satu baris spec per simbol');
         $this->assertNull($specs->first()->min);

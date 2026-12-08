@@ -38,6 +38,34 @@ class FittingMasterSchemaTest extends TestCase
         $this->assertSame(5, $fitting->fresh()->measurement_count);
     }
 
+    /**
+     * Di lembar QC huruf besar dan kecil adalah dimensi BERBEDA: D diameter
+     * luar vs d diameter dalam, T tebal badan vs t tebal socket. Collation
+     * default MySQL menyamakan keduanya di indeks unik sehingga simbol kedua
+     * hilang diam-diam — kolom simbol karena itu dibuat case-sensitive.
+     */
+    public function test_uppercase_and_lowercase_symbols_are_different_dimensions()
+    {
+        $fitting = MasterFitting::create([
+            'code' => 'CASE-TEST', 'name' => 'CASE TEST',
+            'measurement_count' => 5, 'status' => 1, 'user_id' => 1,
+        ]);
+
+        MasterFittingSymbol::create([
+            'fitting_id' => $fitting->id, 'symbol' => 'T', 'order' => 1,
+            'uom' => 'mm', 'status' => 1, 'user_id' => 1,
+        ]);
+        MasterFittingSymbol::create([
+            'fitting_id' => $fitting->id, 'symbol' => 't', 'order' => 2,
+            'uom' => 'mm', 'status' => 1, 'user_id' => 1,
+        ]);
+
+        $this->assertSame(
+            ['T', 't'],
+            $fitting->symbolsRelation()->orderBy('order')->pluck('symbol')->all()
+        );
+    }
+
     public function test_symbol_and_size_are_unique_per_fitting()
     {
         $fitting = MasterFitting::create([
