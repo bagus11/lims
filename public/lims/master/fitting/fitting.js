@@ -9,8 +9,26 @@
  */
 var fittingCurrent = null
 
+/**
+ * Select bawaan terpotong tingginya di modal (sama seperti dropdown BE/TS
+ * dulu), jadi semua select di halaman ini dijadikan select2. dropdownParent
+ * WAJIB diarahkan ke modalnya: tanpa itu panel select2 dirender ke <body>
+ * sehingga Bootstrap menganggap kliknya di luar modal dan menutup panel.
+ */
+function initFittingSelect2(selector, modalSelector) {
+    $(selector).each(function () {
+        if ($(this).hasClass('select2-hidden-accessible')) {
+            $(this).select2('destroy')
+        }
+    })
+    $(selector).select2({ width: '100%', dropdownParent: $(modalSelector) })
+}
+
 $(document).ready(function () {
     loadFittingList()
+    initFittingSelect2('#fitting_status', '#fittingTypeModal')
+    initFittingSelect2('#fitting_symbol_status', '#fittingSymbolModal')
+    initFittingSelect2('#fitting_size_status', '#fittingSizeModal')
 })
 
 function loadFittingList() {
@@ -64,7 +82,7 @@ $('#btn_add_fitting').on('click', function () {
     $('#fitting_code').val('')
     $('#fitting_name').val('')
     $('#fitting_measurement_count').val(5)
-    $('#fitting_status').val(1)
+    $('#fitting_status').val(1).trigger('change')
     $('#fittingTypeModal').modal('show')
 })
 
@@ -76,7 +94,7 @@ $('#btn_edit_fitting').on('click', function () {
     $('#fitting_code').val(fittingCurrent.code)
     $('#fitting_name').val(fittingCurrent.name)
     $('#fitting_measurement_count').val(fittingCurrent.measurement_count)
-    $('#fitting_status').val(fittingCurrent.status)
+    $('#fitting_status').val(fittingCurrent.status).trigger('change')
     $('#fittingTypeModal').modal('show')
 })
 
@@ -130,7 +148,7 @@ $('#btn_add_symbol').on('click', function () {
     $('#fitting_symbol').val('')
     $('#fitting_symbol_order').val((fittingCurrent.symbols_relation || []).length + 1)
     $('#fitting_symbol_uom').val('mm')
-    $('#fitting_symbol_status').val(1)
+    $('#fitting_symbol_status').val(1).trigger('change')
     $('#fittingSymbolModal').modal('show')
 })
 
@@ -146,7 +164,7 @@ $(document).on('click', '.btn-edit-symbol', function () {
     $('#fitting_symbol').val(symbol.symbol)
     $('#fitting_symbol_order').val(symbol.order)
     $('#fitting_symbol_uom').val(symbol.uom)
-    $('#fitting_symbol_status').val(symbol.status)
+    $('#fitting_symbol_status').val(symbol.status).trigger('change')
     $('#fittingSymbolModal').modal('show')
 })
 
@@ -197,7 +215,7 @@ $('#btn_add_size').on('click', function () {
     $('#fittingSizeModalTitle').text('Tambah Ukuran · ' + fittingCurrent.name)
     $('#fitting_size_id').val('')
     $('#fitting_size').val('')
-    $('#fitting_size_status').val(1)
+    $('#fitting_size_status').val(1).trigger('change')
     $('#fittingSizeModal').modal('show')
 })
 
@@ -211,7 +229,7 @@ $(document).on('click', '.btn-edit-size', function () {
     $('#fittingSizeModalTitle').text('Ubah Ukuran · ' + fittingCurrent.name)
     $('#fitting_size_id').val(size.id)
     $('#fitting_size').val(size.size)
-    $('#fitting_size_status').val(size.status)
+    $('#fitting_size_status').val(size.status).trigger('change')
     $('#fittingSizeModal').modal('show')
 })
 
