@@ -1365,12 +1365,14 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
         $('#edit_fitting_time').val(entry.time || '')
         $('#edit_fitting_reason').val('')
 
-        // daftar inspector memakai sumber yang sama dengan form tambah
-        var inspectorHtml = ''
-        $('#select_inspector option').each(function () {
-            inspectorHtml += '<option value="' + this.value + '"' + (String(this.value) === String(entry.inspector_id) ? ' selected' : '') + '>' + escapeHtml(this.text) + '</option>'
-        })
-        $('#edit_fitting_inspector').html(inspectorHtml)
+        // Daftar inspector ditarik sendiri, JANGAN disalin dari form Tambah:
+        // isinya baru terisi kalau form itu pernah dibuka, sehingga alur
+        // Detail -> Ubah mengirim inspector kosong dan ditolak server.
+        getActiveItems('getUser', null, 'edit_fitting_inspector', 'Inspector')
+        // getActiveItems mengisi secara asinkron; pilih nilainya setelah tiba
+        setTimeout(function () {
+            $('#edit_fitting_inspector').val(entry.inspector_id)
+        }, 600)
 
         var symbols = entry.symbols || []
         var sampleCount = symbols.length ? symbols[0].samples.length : 0
