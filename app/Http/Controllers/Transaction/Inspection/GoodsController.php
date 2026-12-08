@@ -29,67 +29,12 @@ use NumConvert;
 use \Mpdf\Mpdf as PDF;
 class GoodsController extends Controller
 {
+    use \App\Http\Controllers\Transaction\Inspection\Concerns\HandlesInspectionShift;
+
     function index(){
         return view('transaction.inspection.goods.goods-index');
     }
 
-    /**
-     * Akses lokasi menurut scope role: all=semua, location=lokasinya sendiri,
-     * own=tidak berbasis lokasi (akses lewat kepemilikan record, lihat canView*).
-     */
-    private function canAccessLocation($locationId): bool {
-        $scope = auth()->user()->transactionScope();
-        if ($scope === 'all') {
-            return true;
-        }
-        if ($scope === 'location') {
-            return (string) $locationId === (string) auth()->user()->kode_kantor;
-        }
-
-        return false;
-    }
-
-    /**
-     * Akses baca per-shift: lokasi sendiri/GM, pembuat record (own), atau
-     * approver yang pernah ditugaskan pada shift tersebut.
-     */
-    private function canViewShift($detailInspectionCode): bool {
-        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detailInspectionCode)->first();
-        if (!$detail) {
-            return true; // biarkan handler menangani not-found sendiri
-        }
-        $header = InspectionGood::where('inspection_code', $detail->inspection_code)->first();
-        if ($header && ($this->canAccessLocation($header->location_id) || (int) $header->user_id === (int) auth()->user()->id)) {
-            return true;
-        }
-
-        return ApprovalHistory::where('transaction_code', $detailInspectionCode)
-            ->where('inspection_type', 3)
-            ->where('user_id', auth()->user()->id)
-            ->exists();
-    }
-
-    private function forbiddenResponse() {
-        return ResponseFormatter::error(null, 'You are not allowed to access this transaction', 403);
-    }
-
-    /**
-     * Kode berjalan {seq}/{PREFIX}/{bulan romawi}/{tahun 2 digit}; reset tiap
-     * bulan/tahun; parsing format lama diguard supaya tidak meledak.
-     */
-    private function nextSequentialCode($lastCode, string $prefix): string {
-        $month = NumConvert::roman((int) date('m'));
-        $year = date('y');
-        $sequence = 1;
-        if ($lastCode) {
-            $parts = explode('/', $lastCode);
-            if (count($parts) >= 4 && is_numeric($parts[0]) && $parts[2] === $month && $parts[3] === (string) $year) {
-                $sequence = ((int) $parts[0]) + 1;
-            }
-        }
-
-        return $sequence . '/' . $prefix . '/' . $month . '/' . $year;
-    }
     function getInspectionGoods(Request $request)
     {
         $query = InspectionGood::with([
@@ -1025,25 +970,6 @@ class GoodsController extends Controller
      * Shift yang sudah di-lock (menunggu/menyelesaikan approval) = read-only.
      * UI memang menyembunyikan tombolnya, tapi endpoint harus ikut menolak.
      */
-    private function rejectIfShiftLocked($detailInspectionCode) {
-        $shift = InspectionGoodsDetail::where('detail_inspection_code', $detailInspectionCode)->first();
-        if (!$shift) {
-            return null;
-        }
-        $header = InspectionGood::where('inspection_code', $shift->inspection_code)->first();
-        if ($header && !$this->canAccessLocation($header->location_id)) {
-            return $this->forbiddenResponse();
-        }
-        if ((int) $shift->lock === 1) {
-            return ResponseFormatter::error(null, 'This shift is locked and cannot be modified', 400);
-        }
-        if ((int) $shift->status === 2) {
-            return ResponseFormatter::error(null, 'This shift is completed and cannot be modified', 400);
-        }
-
-        return null;
-    }
-
     function updateWallThickness(Request $request) {
         $request->validate([
             'id' => 'required|integer',
