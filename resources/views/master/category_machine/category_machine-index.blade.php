@@ -36,5 +36,5 @@
     @include('master.category_machine.modal.edit-category_machine')
 @endsection
 @push('js')
-    <script src="{{ asset('lims') }}/master/category_machine/category_machine.js"></script>
+    <script src="{{ asset('lims') }}/master/category_machine/category_machine.js?v={{ filemtime(public_path('lims/master/category_machine/category_machine.js')) }}"></script>
 @endpush

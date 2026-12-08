@@ -103,5 +103,5 @@
 @endsection
 
 @push('js')
-    <script src="{{ asset('lims') }}/profile-setting.js"></script>
+    <script src="{{ asset('lims') }}/profile-setting.js?v={{ filemtime(public_path('lims/profile-setting.js')) }}"></script>
 @endpush

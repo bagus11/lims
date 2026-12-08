@@ -41,5 +41,5 @@
 @include('setting.approval.modal.add-approval')
 @endsection
 @push('js')
-    <script src="{{ asset('lims') }}/setting/approval/approval.js"></script>
+    <script src="{{ asset('lims') }}/setting/approval/approval.js?v={{ filemtime(public_path('lims/setting/approval/approval.js')) }}"></script>
 @endpush

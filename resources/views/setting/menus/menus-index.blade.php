@@ -72,5 +72,5 @@
 @include('setting.menus.modal.edit-menus')
 @include('setting.menus.modal.edit-submenus')
 @push('js')
-    <script src="{{ asset('lims') }}/setting/menus/menus.js"></script>
+    <script src="{{ asset('lims') }}/setting/menus/menus.js?v={{ filemtime(public_path('lims/setting/menus/menus.js')) }}"></script>
 @endpush

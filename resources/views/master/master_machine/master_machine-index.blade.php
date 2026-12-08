@@ -40,5 +40,5 @@
     @include('master.master_machine.modal.add-master_machine')
 @endsection
 @push('js')
-    <script src="{{ asset('lims') }}/master/master_machine/master-machine.js"></script>
+    <script src="{{ asset('lims') }}/master/master_machine/master-machine.js?v={{ filemtime(public_path('lims/master/master_machine/master-machine.js')) }}"></script>
 @endpush

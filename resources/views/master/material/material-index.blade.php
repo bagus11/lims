@@ -39,5 +39,5 @@
 
 @endsection
 @push('js')
-    <script src="{{ asset('lims') }}/master/material/material.js"></script>
+    <script src="{{ asset('lims') }}/master/material/material.js?v={{ filemtime(public_path('lims/master/material/material.js')) }}"></script>
 @endpush

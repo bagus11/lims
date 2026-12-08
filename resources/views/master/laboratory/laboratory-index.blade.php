@@ -258,5 +258,5 @@
 @endsection
 
 @push('js')
-    <script src="{{ asset('lims') }}/master/laboratory/laboratory.js"></script>
+    <script src="{{ asset('lims') }}/master/laboratory/laboratory.js?v={{ filemtime(public_path('lims/master/laboratory/laboratory.js')) }}"></script>
 @endpush

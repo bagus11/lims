@@ -62,5 +62,5 @@
 @include('setting.role_permission.modal.edit_roles')
 @include('setting.role_permission.modal.add_permission')
 @push('js')
-    <script src="{{ asset('lims') }}/setting/role_permission/role_permission.js"></script>
+    <script src="{{ asset('lims') }}/setting/role_permission/role_permission.js?v={{ filemtime(public_path('lims/setting/role_permission/role_permission.js')) }}"></script>
 @endpush

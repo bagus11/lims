@@ -133,5 +133,5 @@
 @endsection
 
 @push('js')
-    <script src="{{ asset('lims') }}/master/fitting/fitting.js"></script>
+    <script src="{{ asset('lims') }}/master/fitting/fitting.js?v={{ filemtime(public_path('lims/master/fitting/fitting.js')) }}"></script>
 @endpush
