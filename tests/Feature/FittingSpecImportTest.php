@@ -50,10 +50,16 @@ class FittingSpecImportTest extends TestCase
         ]);
     }
 
+    /**
+     * Berkas unggahan sungguhan dari browser tersimpan di path sementara TANPA
+     * ekstensi, jadi file uji juga dibuat tanpa ekstensi. Dulu versi test
+     * memakai nama berakhiran .csv sehingga lolos, padahal di browser maatwebsite
+     * gagal menebak jenis berkasnya dan endpoint balas 500.
+     */
     private function csv(array $lines): UploadedFile
     {
         $content = "jenis,ukuran,simbol,min,toleransi,max\n" . implode("\n", $lines) . "\n";
-        $path = tempnam(sys_get_temp_dir(), 'fitting') . '.csv';
+        $path = tempnam(sys_get_temp_dir(), 'fitting');
         file_put_contents($path, $content);
 
         return new UploadedFile($path, 'spec.csv', 'text/csv', null, true);
@@ -72,7 +78,9 @@ class FittingSpecImportTest extends TestCase
 
         $this->assertSame(1, $response->json('data.valid'));
         $this->assertCount(3, $response->json('data.issues'));
-        $this->assertSame(0, MasterFittingSpec::whereNotNull('min')->count(), 'pratinjau tidak boleh menulis');
+        // dibatasi ke jenis milik test ini: tabel yang sama dipakai data lain
+        $written = MasterFittingSpec::where('size_id', $this->size->id)->whereNotNull('min')->count();
+        $this->assertSame(0, $written, 'pratinjau tidak boleh menulis');
     }
 
     public function test_import_upserts_and_logs_with_import_action()

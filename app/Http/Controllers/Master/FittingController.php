@@ -262,7 +262,7 @@ class FittingController extends Controller
         $this->guard();
         $request->validate(['upload_file' => 'required|mimes:xlsx,xls,csv,txt']);
 
-        $parsed = $parser->parse($request->file('upload_file')->getRealPath());
+        $parsed = $parser->parse($request->file('upload_file'));
         $changed = collect($parsed['rows'])->where('changed', true)->count();
 
         return ResponseFormatter::success([
@@ -279,7 +279,7 @@ class FittingController extends Controller
         $this->guard();
         $request->validate(['upload_file' => 'required|mimes:xlsx,xls,csv,txt']);
 
-        $parsed = $parser->parse($request->file('upload_file')->getRealPath());
+        $parsed = $parser->parse($request->file('upload_file'));
         $writer = new FittingMasterWriter();
         $applied = 0;
 

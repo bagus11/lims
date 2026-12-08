@@ -6,8 +6,10 @@ use App\Models\Master\MasterFitting;
 use App\Models\Master\MasterFittingSize;
 use App\Models\Master\MasterFittingSpec;
 use App\Models\Master\MasterFittingSymbol;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
+use Maatwebsite\Excel\Excel as ExcelFormat;
 use Maatwebsite\Excel\Facades\Excel;
 
 /**
@@ -18,9 +20,12 @@ use Maatwebsite\Excel\Facades\Excel;
  */
 class FittingSpecImportParser
 {
-    public function parse(string $path): array
+    public function parse(UploadedFile $file): array
     {
-        $sheets = Excel::toArray([], $path);
+        // Berkas unggahan tersimpan di path sementara tanpa ekstensi, sehingga
+        // maatwebsite tidak bisa menebak jenis pembacanya. Jenisnya ditentukan
+        // dari ekstensi asli yang dikirim browser.
+        $sheets = Excel::toArray([], $file, null, $this->readerTypeOf($file));
         $sheet = $sheets[0] ?? [];
 
         $rows = [];
@@ -116,6 +121,20 @@ class FittingSpecImportParser
         }
 
         return ['rows' => $rows, 'issues' => $issues];
+    }
+
+    private function readerTypeOf(UploadedFile $file): string
+    {
+        $extension = strtolower($file->getClientOriginalExtension() ?: $file->extension());
+
+        if ($extension === 'csv' || $extension === 'txt') {
+            return ExcelFormat::CSV;
+        }
+        if ($extension === 'xls') {
+            return ExcelFormat::XLS;
+        }
+
+        return ExcelFormat::XLSX;
     }
 
     private function differs($existing, array $values): bool
