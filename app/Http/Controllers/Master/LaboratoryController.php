@@ -259,6 +259,13 @@ class LaboratoryController extends Controller
         );
     }
 
+    private function hasValue(array $configuration, string $field): bool
+    {
+        return array_key_exists($field, $configuration)
+            && $configuration[$field] !== null
+            && $configuration[$field] !== '';
+    }
+
     private function validateConfiguration(array $configuration, $parameter, $index)
     {
         if (!$parameter) {
@@ -271,9 +278,11 @@ class LaboratoryController extends Controller
             return;
         }
 
+        $label = trim(($parameter->code ? $parameter->code . ' · ' : '') . $parameter->name);
+
         if (empty($configuration['source_type']) || empty($configuration['operator'])) {
             throw ValidationException::withMessages([
-                'parameters.' . $index . '.source_type' => ['Numeric parameter requires source type and operator.'],
+                'parameters.' . $index . '.source_type' => [$label . ': parameter numerik wajib punya Source dan Operator.'],
             ]);
         }
 
@@ -287,6 +296,15 @@ class LaboratoryController extends Controller
         $suffix = $sourceType === 'PRODUCT_FIELD' ? '_field' : '_value';
 
         if ($operator === 'BETWEEN') {
+            // Batas boleh ditulis dua cara: Min & Max, ATAU Target ± toleransi
+            // (mis. OD 60 ± 0,4). Bentuk kedua yang dipakai konfigurasi QC dan
+            // sudah lama didukung resolveStandard(); dulu ditolak di sini
+            // sehingga seluruh penyimpanan parameter batal.
+            if ($this->hasValue($configuration, $prefix . 'target' . $suffix)
+                && ($this->hasValue($configuration, 'tolerance_plus') || $this->hasValue($configuration, 'tolerance_minus'))) {
+                return;
+            }
+
             $required = [$prefix . 'min' . $suffix, $prefix . 'max' . $suffix];
         } elseif ($operator === '>=') {
             $required = [$prefix . 'min' . $suffix];
@@ -296,10 +314,21 @@ class LaboratoryController extends Controller
             $required = [$prefix . 'target' . $suffix];
         }
 
+        $fieldLabels = [
+            'min_value' => 'Static Min', 'max_value' => 'Static Max', 'target_value' => 'Static Target',
+            'source_min_field' => 'Min Product Field', 'source_max_field' => 'Max Product Field',
+            'source_target_field' => 'Target Product Field',
+        ];
+
         foreach ($required as $field) {
-            if (!array_key_exists($field, $configuration) || $configuration[$field] === null || $configuration[$field] === '') {
+            if (!$this->hasValue($configuration, $field)) {
+                // sebut nama parameternya: form memuat belasan kartu sekaligus
+                // dan satu kegagalan membatalkan seluruh penyimpanan
+                $hint = $operator === 'BETWEEN' ? ' (atau isi Static Target + toleransi)' : '';
                 throw ValidationException::withMessages([
-                    'parameters.' . $index . '.' . $field => ['This standard value is required for the selected operator.'],
+                    'parameters.' . $index . '.' . $field => [
+                        $label . ': ' . ($fieldLabels[$field] ?? $field) . ' wajib diisi untuk operator ' . $operator . $hint . '.',
+                    ],
                 ]);
             }
         }
