@@ -55,7 +55,9 @@ class FittingController extends Controller
                 $q->orderBy('order');
             },
             'sizesRelation' => function ($q) {
-                $q->orderBy('size');
+                // "63" harus muncul sebelum "110": urut angka depannya dulu,
+                // baru alfabet untuk ukuran gabungan seperti "8 X 6"
+                $q->orderByRaw('CAST(size AS UNSIGNED) ASC, size ASC');
             },
         ])->findOrFail($request->id);
 

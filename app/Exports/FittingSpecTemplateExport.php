@@ -26,7 +26,7 @@ class FittingSpecTemplateExport implements FromArray, WithHeadings, WithTitle
                 $query->where('status', 1)->orderBy('order');
             },
             'sizesRelation' => function ($query) {
-                $query->where('status', 1)->orderBy('size');
+                $query->where('status', 1)->orderByRaw('CAST(size AS UNSIGNED) ASC, size ASC');
             },
         ])->where('status', 1)->orderBy('name')->get();
 
