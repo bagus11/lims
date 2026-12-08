@@ -2,6 +2,10 @@
  * Master Fitting: jenis fitting -> simbol dimensi & ukuran -> spesifikasi
  * (min/toleransi/max) per ukuran x simbol. Semua perubahan tercatat di tab
  * Riwayat karena server menulisnya lewat FittingMasterWriter.
+ *
+ * Penambahan & pengubahan jenis/simbol/ukuran dilakukan di modal, bukan
+ * form yang menempel di halaman; tabel hanya menampilkan data dengan tombol
+ * ikon ubah/hapus.
  */
 var fittingCurrent = null
 
@@ -36,7 +40,8 @@ $(document).on('click', '.fitting-item', function (event) {
 function loadFittingDetail(id) {
     getCallbackNoSwal('getFittingDetail', { id: id }, function (response) {
         fittingCurrent = response.data
-        fillFittingForm(response.data)
+        $('#symbol_panel_title').text('Simbol Dimensi · ' + response.data.name)
+        $('#btn_edit_fitting, #btn_add_symbol, #btn_add_size').prop('disabled', false)
         renderFittingSymbols(response.data)
         renderFittingSizes(response.data)
         renderFittingSpecs(response.data, response.specs || [])
@@ -46,29 +51,34 @@ function loadFittingDetail(id) {
     })
 }
 
-/* ---------- jenis ---------- */
+function clearFittingErrors() {
+    $('.message_error, .code_error, .name_error, .measurement_count_error, .symbol_error, .order_error, .uom_error, .size_error, .status_error').html('')
+}
+
+/* ---------- jenis (modal) ---------- */
 
 $('#btn_add_fitting').on('click', function () {
+    clearFittingErrors()
+    $('#fittingTypeModalTitle').text('Tambah Jenis Fitting')
     $('#fitting_id').val('')
     $('#fitting_code').val('')
     $('#fitting_name').val('')
     $('#fitting_measurement_count').val(5)
     $('#fitting_status').val(1)
-    $('#fitting_form').show()
+    $('#fittingTypeModal').modal('show')
 })
 
-$('#btn_cancel_fitting').on('click', function () {
-    $('#fitting_form').hide()
+$('#btn_edit_fitting').on('click', function () {
+    if (!fittingCurrent) return
+    clearFittingErrors()
+    $('#fittingTypeModalTitle').text('Ubah Jenis Fitting')
+    $('#fitting_id').val(fittingCurrent.id)
+    $('#fitting_code').val(fittingCurrent.code)
+    $('#fitting_name').val(fittingCurrent.name)
+    $('#fitting_measurement_count').val(fittingCurrent.measurement_count)
+    $('#fitting_status').val(fittingCurrent.status)
+    $('#fittingTypeModal').modal('show')
 })
-
-function fillFittingForm(fitting) {
-    $('#fitting_id').val(fitting.id)
-    $('#fitting_code').val(fitting.code)
-    $('#fitting_name').val(fitting.name)
-    $('#fitting_measurement_count').val(fitting.measurement_count)
-    $('#fitting_status').val(fitting.status)
-    $('#fitting_form').show()
-}
 
 $('#btn_save_fitting').on('click', function () {
     postCallback('saveFitting', {
@@ -79,7 +89,8 @@ $('#btn_save_fitting').on('click', function () {
         status: $('#fitting_status').val()
     }, function (response) {
         swal.close()
-        $('.message_error').html('')
+        clearFittingErrors()
+        $('#fittingTypeModal').modal('hide')
         toastr['success'](response.meta.message)
         loadFittingList()
         loadFittingDetail(response.data.id)
@@ -92,47 +103,65 @@ function renderFittingSymbols(fitting) {
     var rows = ''
     ;(fitting.symbols_relation || []).forEach(function (symbol) {
         rows += '<tr>' +
-            '<td><input class="form-control form-control-sm sym-symbol" value="' + escapeHtml(symbol.symbol) + '"></td>' +
-            '<td><input type="number" class="form-control form-control-sm sym-order" value="' + symbol.order + '"></td>' +
-            '<td><input class="form-control form-control-sm sym-uom" value="' + escapeHtml(symbol.uom || '') + '"></td>' +
-            '<td><select class="form-control form-control-sm sym-status">' +
-                '<option value="1"' + (parseInt(symbol.status) === 1 ? ' selected' : '') + '>Aktif</option>' +
-                '<option value="0"' + (parseInt(symbol.status) === 0 ? ' selected' : '') + '>Nonaktif</option>' +
-            '</select></td>' +
+            '<td><b>' + escapeHtml(symbol.symbol) + '</b></td>' +
+            '<td>' + symbol.order + '</td>' +
+            '<td>' + escapeHtml(symbol.uom || '-') + '</td>' +
+            '<td>' + statusFittingBadge(symbol.status) + '</td>' +
             '<td class="text-right">' +
-                '<button type="button" class="btn btn-sm btn-success btn-save-symbol" data-id="' + symbol.id + '">Simpan</button> ' +
-                '<button type="button" class="btn btn-sm btn-outline-danger btn-delete-fitting" data-target="symbol" data-id="' + symbol.id + '">Hapus</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-primary btn-icon-action btn-edit-symbol" data-id="' + symbol.id + '" title="Ubah simbol"><i class="fa-solid fa-pen-to-square"></i></button> ' +
+                '<button type="button" class="btn btn-sm btn-outline-danger btn-icon-action btn-delete-fitting" data-target="symbol" data-id="' + symbol.id + '" title="Hapus simbol"><i class="fa-solid fa-trash"></i></button>' +
             '</td></tr>'
     })
 
     $('#fitting_symbols').html(
-        '<table class="table table-sm"><thead><tr>' +
-        '<th>Simbol</th><th style="width:90px">Urutan</th><th style="width:110px">Satuan</th><th style="width:130px">Status</th><th></th>' +
-        '</tr></thead><tbody>' + rows +
-        '<tr class="bg-light">' +
-        '<td><input class="form-control form-control-sm" id="new_symbol" placeholder="mis. D"></td>' +
-        '<td><input type="number" class="form-control form-control-sm" id="new_symbol_order" value="' + ((fitting.symbols_relation || []).length + 1) + '"></td>' +
-        '<td><input class="form-control form-control-sm" id="new_symbol_uom" value="mm"></td>' +
-        '<td></td>' +
-        '<td class="text-right"><button type="button" class="btn btn-sm btn-primary" id="btn_add_symbol">Tambah</button></td>' +
-        '</tr></tbody></table>'
+        rows
+            ? '<table class="table table-sm"><thead class="thead-light"><tr>' +
+              '<th>Simbol</th><th style="width:80px">Urutan</th><th style="width:90px">Satuan</th><th style="width:90px">Status</th><th style="width:90px"></th>' +
+              '</tr></thead><tbody>' + rows + '</tbody></table>'
+            : '<div class="fitting-empty">Belum ada simbol. Tambahkan lewat tombol + di atas.</div>'
     )
 }
 
-$(document).on('click', '#btn_add_symbol, .btn-save-symbol', function () {
-    var isNew = this.id === 'btn_add_symbol'
-    var row = $(this).closest('tr')
+$('#btn_add_symbol').on('click', function () {
+    if (!fittingCurrent) return
+    clearFittingErrors()
+    $('#fittingSymbolModalTitle').text('Tambah Simbol · ' + fittingCurrent.name)
+    $('#fitting_symbol_id').val('')
+    $('#fitting_symbol').val('')
+    $('#fitting_symbol_order').val((fittingCurrent.symbols_relation || []).length + 1)
+    $('#fitting_symbol_uom').val('mm')
+    $('#fitting_symbol_status').val(1)
+    $('#fittingSymbolModal').modal('show')
+})
 
+$(document).on('click', '.btn-edit-symbol', function () {
+    var symbol = (fittingCurrent.symbols_relation || []).find(function (item) {
+        return item.id === $(this).data('id')
+    }.bind(this))
+    if (!symbol) return
+
+    clearFittingErrors()
+    $('#fittingSymbolModalTitle').text('Ubah Simbol · ' + fittingCurrent.name)
+    $('#fitting_symbol_id').val(symbol.id)
+    $('#fitting_symbol').val(symbol.symbol)
+    $('#fitting_symbol_order').val(symbol.order)
+    $('#fitting_symbol_uom').val(symbol.uom)
+    $('#fitting_symbol_status').val(symbol.status)
+    $('#fittingSymbolModal').modal('show')
+})
+
+$('#btn_save_fitting_symbol').on('click', function () {
     postCallback('saveFittingSymbol', {
-        id: isNew ? null : $(this).data('id'),
+        id: $('#fitting_symbol_id').val() || null,
         fitting_id: fittingCurrent.id,
-        symbol: isNew ? $('#new_symbol').val() : row.find('.sym-symbol').val(),
-        order: isNew ? $('#new_symbol_order').val() : row.find('.sym-order').val(),
-        uom: isNew ? $('#new_symbol_uom').val() : row.find('.sym-uom').val(),
-        status: isNew ? 1 : row.find('.sym-status').val()
+        symbol: $('#fitting_symbol').val(),
+        order: $('#fitting_symbol_order').val(),
+        uom: $('#fitting_symbol_uom').val(),
+        status: $('#fitting_symbol_status').val()
     }, function (response) {
         swal.close()
-        $('.message_error').html('')
+        clearFittingErrors()
+        $('#fittingSymbolModal').modal('hide')
         toastr['success'](response.meta.message)
         loadFittingDetail(fittingCurrent.id)
         loadFittingList()
@@ -145,38 +174,57 @@ function renderFittingSizes(fitting) {
     var rows = ''
     ;(fitting.sizes_relation || []).forEach(function (size) {
         rows += '<tr>' +
-            '<td><input class="form-control form-control-sm size-value" value="' + escapeHtml(size.size) + '"></td>' +
-            '<td><select class="form-control form-control-sm size-status">' +
-                '<option value="1"' + (parseInt(size.status) === 1 ? ' selected' : '') + '>Aktif</option>' +
-                '<option value="0"' + (parseInt(size.status) === 0 ? ' selected' : '') + '>Nonaktif</option>' +
-            '</select></td>' +
+            '<td><b>' + escapeHtml(size.size) + '</b></td>' +
+            '<td>' + statusFittingBadge(size.status) + '</td>' +
             '<td class="text-right">' +
-                '<button type="button" class="btn btn-sm btn-success btn-save-size" data-id="' + size.id + '">Simpan</button> ' +
-                '<button type="button" class="btn btn-sm btn-outline-danger btn-delete-fitting" data-target="size" data-id="' + size.id + '">Hapus</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-primary btn-icon-action btn-edit-size" data-id="' + size.id + '" title="Ubah ukuran"><i class="fa-solid fa-pen-to-square"></i></button> ' +
+                '<button type="button" class="btn btn-sm btn-outline-danger btn-icon-action btn-delete-fitting" data-target="size" data-id="' + size.id + '" title="Hapus ukuran"><i class="fa-solid fa-trash"></i></button>' +
             '</td></tr>'
     })
 
     $('#fitting_sizes').html(
-        '<table class="table table-sm"><thead><tr><th>Ukuran</th><th style="width:130px">Status</th><th></th></tr></thead><tbody>' +
-        rows +
-        '<tr class="bg-light"><td><input class="form-control form-control-sm" id="new_size" placeholder="mis. 8 X 6"></td>' +
-        '<td></td><td class="text-right"><button type="button" class="btn btn-sm btn-primary" id="btn_add_size">Tambah</button></td></tr>' +
-        '</tbody></table>'
+        rows
+            ? '<table class="table table-sm"><thead class="thead-light"><tr>' +
+              '<th>Ukuran</th><th style="width:90px">Status</th><th style="width:90px"></th>' +
+              '</tr></thead><tbody>' + rows + '</tbody></table>'
+            : '<div class="fitting-empty">Belum ada ukuran. Tambahkan lewat tombol + di atas.</div>'
     )
 }
 
-$(document).on('click', '#btn_add_size, .btn-save-size', function () {
-    var isNew = this.id === 'btn_add_size'
-    var row = $(this).closest('tr')
+$('#btn_add_size').on('click', function () {
+    if (!fittingCurrent) return
+    clearFittingErrors()
+    $('#fittingSizeModalTitle').text('Tambah Ukuran · ' + fittingCurrent.name)
+    $('#fitting_size_id').val('')
+    $('#fitting_size').val('')
+    $('#fitting_size_status').val(1)
+    $('#fittingSizeModal').modal('show')
+})
 
+$(document).on('click', '.btn-edit-size', function () {
+    var size = (fittingCurrent.sizes_relation || []).find(function (item) {
+        return item.id === $(this).data('id')
+    }.bind(this))
+    if (!size) return
+
+    clearFittingErrors()
+    $('#fittingSizeModalTitle').text('Ubah Ukuran · ' + fittingCurrent.name)
+    $('#fitting_size_id').val(size.id)
+    $('#fitting_size').val(size.size)
+    $('#fitting_size_status').val(size.status)
+    $('#fittingSizeModal').modal('show')
+})
+
+$('#btn_save_fitting_size').on('click', function () {
     postCallback('saveFittingSize', {
-        id: isNew ? null : $(this).data('id'),
+        id: $('#fitting_size_id').val() || null,
         fitting_id: fittingCurrent.id,
-        size: isNew ? $('#new_size').val() : row.find('.size-value').val(),
-        status: isNew ? 1 : row.find('.size-status').val()
+        size: $('#fitting_size').val(),
+        status: $('#fitting_size_status').val()
     }, function (response) {
         swal.close()
-        $('.message_error').html('')
+        clearFittingErrors()
+        $('#fittingSizeModal').modal('hide')
         toastr['success'](response.meta.message)
         loadFittingDetail(fittingCurrent.id)
         loadFittingList()
@@ -205,7 +253,7 @@ function renderFittingSpecs(fitting, specs) {
     symbols.forEach(function (symbol) {
         head += '<th colspan="3" class="text-center">' + escapeHtml(symbol.symbol) +
             (symbol.uom ? ' <small class="text-muted">(' + escapeHtml(symbol.uom) + ')</small>' : '') + '</th>'
-        sub += '<th class="text-center"><small>Min</small></th><th class="text-center"><small>Tol</small></th><th class="text-center"><small>Max</small></th>'
+        sub += '<th class="text-center">Min</th><th class="text-center">Tol</th><th class="text-center">Max</th>'
     })
     head += '<th rowspan="2"></th></tr>'
     sub += '</tr>'
@@ -221,11 +269,11 @@ function renderFittingSpecs(fitting, specs) {
                     'data-symbol-id="' + symbol.id + '" data-field="' + field + '" value="' + escapeHtml(String(value)) + '"></td>'
             })
         })
-        body += '<td class="text-right"><button type="button" class="btn btn-sm btn-success btn-save-specs">Simpan</button></td></tr>'
+        body += '<td class="text-right"><button type="button" class="btn btn-sm btn-success btn-icon-action btn-save-specs" title="Simpan baris ini"><i class="fa-solid fa-floppy-disk"></i></button></td></tr>'
     })
 
     $('#fitting_specs').html(
-        '<div class="table-responsive"><table class="table table-sm table-bordered fitting-spec-table"><thead>' +
+        '<div class="table-responsive"><table class="table table-sm table-bordered fitting-spec-table"><thead class="thead-light">' +
         head + sub + '</thead><tbody>' +
         (body || '<tr><td class="fitting-empty">Tambahkan ukuran dulu di tab Ukuran.</td></tr>') +
         '</tbody></table></div>'
@@ -247,7 +295,7 @@ $(document).on('click', '.btn-save-specs', function () {
         specs: Object.keys(bySymbol).map(function (key) { return bySymbol[key] })
     }, function (response) {
         swal.close()
-        $('.message_error').html('')
+        clearFittingErrors()
         toastr['success'](response.meta.message)
         loadFittingDetail(fittingCurrent.id)
     })
@@ -273,12 +321,18 @@ $(document).on('click', '.btn-delete-fitting', function () {
 
 /* ---------- riwayat ---------- */
 
+function statusFittingBadge(status) {
+    return parseInt(status) === 1
+        ? '<span class="badge badge-success">Aktif</span>'
+        : '<span class="badge badge-secondary">Nonaktif</span>'
+}
+
 function loadFittingLogs(fittingId) {
     getCallbackNoSwal('getFittingLogs', { fitting_id: fittingId }, function (response) {
         var rows = ''
         ;(response.data || []).forEach(function (log) {
             rows += '<tr>' +
-                '<td><small>' + escapeHtml(log.created_at) + '</small></td>' +
+                '<td>' + escapeHtml(log.created_at) + '</td>' +
                 '<td>' + escapeHtml(log.target_label) + '</td>' +
                 '<td><span class="badge badge-light">' + escapeHtml(log.action) + '</span></td>' +
                 '<td>' + escapeHtml(log.field || '-') + '</td>' +
@@ -289,7 +343,7 @@ function loadFittingLogs(fittingId) {
         })
 
         $('#fitting_logs').html(
-            '<table class="table table-sm"><thead><tr>' +
+            '<table class="table table-sm"><thead class="thead-light"><tr>' +
             '<th>Waktu</th><th>Target</th><th>Aksi</th><th>Field</th><th>Sebelum → Sesudah</th><th>Oleh</th>' +
             '</tr></thead><tbody>' +
             (rows || '<tr><td colspan="6" class="fitting-empty">Belum ada perubahan.</td></tr>') +
@@ -320,13 +374,13 @@ $('#btn_preview_import').on('click', function () {
     postAttachment('previewFittingSpecImport', form, true, function (response) {
         swal.close()
         var data = response.data
-        var html = '<div class="alert alert-info py-2" style="font-size:13px">' +
+        var html = '<div class="alert alert-info py-2" style="font-size:11px">' +
             '<b>' + data.changed + '</b> baris akan diubah · ' +
             data.unchanged + ' sudah sama · ' +
             data.issues.length + ' bermasalah.</div>'
 
         if (data.issues.length) {
-            html += '<div class="text-danger" style="font-size:12px"><b>Baris bermasalah:</b><ul class="pl-4 mb-0">'
+            html += '<div class="text-danger" style="font-size:11px"><b>Baris bermasalah:</b><ul class="pl-4 mb-0">'
             data.issues.forEach(function (issue) {
                 html += '<li>Baris ' + issue.line + ': ' + escapeHtml(issue.message) + '</li>'
             })
@@ -348,7 +402,7 @@ $('#btn_apply_import').on('click', function () {
         $('#btn_apply_import').prop('disabled', true)
         $('#fitting_import_file').val('')
         $('#fitting_import_result').html(
-            '<div class="alert alert-success py-2" style="font-size:13px">' +
+            '<div class="alert alert-success py-2" style="font-size:11px">' +
             response.data.applied + ' baris tersimpan.</div>'
         )
         if (fittingCurrent) {
