@@ -146,6 +146,10 @@ Route::group(['middleware' => 'auth'], function () {
 			Route::post('/saveFittingSpecs', 'App\Http\Controllers\Master\FittingController@saveFittingSpecs')->name('saveFittingSpecs');
 			Route::post('/deleteFittingRecord', 'App\Http\Controllers\Master\FittingController@deleteFittingRecord')->name('deleteFittingRecord');
 			Route::get('/getFittingLogs', 'App\Http\Controllers\Master\FittingController@getFittingLogs')->name('getFittingLogs');
+			Route::post('/previewFittingSpecImport', 'App\Http\Controllers\Master\FittingController@previewFittingSpecImport')->name('previewFittingSpecImport');
+			Route::post('/importFittingSpec', 'App\Http\Controllers\Master\FittingController@importFittingSpec')->name('importFittingSpec');
+			Route::get('/downloadFittingSpecTemplate', 'App\Http\Controllers\Master\FittingController@downloadFittingSpecTemplate')->name('downloadFittingSpecTemplate');
+			Route::get('/downloadFittingSpecTemplateCsv', 'App\Http\Controllers\Master\FittingController@downloadFittingSpecTemplateCsv')->name('downloadFittingSpecTemplateCsv');
 			// Master Fitting
 	// Master
 

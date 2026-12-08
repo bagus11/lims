@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Master;
 
+use App\Exports\FittingSpecTemplateExport;
 use App\Helper\ResponseFormatter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Master\Fitting\SaveFittingRequest;
@@ -14,7 +15,9 @@ use App\Models\Master\MasterFittingSize;
 use App\Models\Master\MasterFittingSpec;
 use App\Models\Master\MasterFittingSymbol;
 use App\Services\FittingMasterWriter;
+use App\Services\FittingSpecImportParser;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Validation\ValidationException;
 
 class FittingController extends Controller
@@ -252,6 +255,85 @@ class FittingController extends Controller
         }
 
         return response()->json(['data' => $query->limit(500)->get()]);
+    }
+
+    function previewFittingSpecImport(Request $request, FittingSpecImportParser $parser)
+    {
+        $this->guard();
+        $request->validate(['upload_file' => 'required|mimes:xlsx,xls,csv,txt']);
+
+        $parsed = $parser->parse($request->file('upload_file')->getRealPath());
+        $changed = collect($parsed['rows'])->where('changed', true)->count();
+
+        return ResponseFormatter::success([
+            'valid' => count($parsed['rows']),
+            'changed' => $changed,
+            'unchanged' => count($parsed['rows']) - $changed,
+            'issues' => $parsed['issues'],
+            'preview' => collect($parsed['rows'])->take(50)->values(),
+        ], 'Pratinjau import siap. Belum ada data yang disimpan.');
+    }
+
+    function importFittingSpec(Request $request, FittingSpecImportParser $parser)
+    {
+        $this->guard();
+        $request->validate(['upload_file' => 'required|mimes:xlsx,xls,csv,txt']);
+
+        $parsed = $parser->parse($request->file('upload_file')->getRealPath());
+        $writer = new FittingMasterWriter();
+        $applied = 0;
+
+        foreach ($parsed['rows'] as $row) {
+            if (!$row['changed']) {
+                continue;
+            }
+
+            $values = ['min' => $row['min'], 'toleransi' => $row['toleransi'], 'max' => $row['max']];
+            $context = [
+                'fitting_id' => $row['fitting_id'],
+                'target_type' => 'spec',
+                'label' => $row['label'],
+                'action' => 'import',
+            ];
+
+            $spec = MasterFittingSpec::firstOrNew([
+                'size_id' => $row['size_id'], 'symbol_id' => $row['symbol_id'],
+            ]);
+
+            $spec->exists
+                ? $writer->update($spec, $values, $context)
+                : $writer->create($spec, $values + ['size_id' => $row['size_id'], 'symbol_id' => $row['symbol_id']], $context);
+
+            $applied++;
+        }
+
+        return ResponseFormatter::success([
+            'applied' => $applied,
+            'skipped' => count($parsed['rows']) - $applied,
+            'issues' => $parsed['issues'],
+        ], $applied . ' baris spesifikasi diperbarui');
+    }
+
+    function downloadFittingSpecTemplate()
+    {
+        $this->guard();
+
+        return Excel::download(new FittingSpecTemplateExport, 'template_spesifikasi_fitting_' . date('YmdHis') . '.xlsx');
+    }
+
+    function downloadFittingSpecTemplateCsv()
+    {
+        $this->guard();
+        $fileName = 'template_spesifikasi_fitting_' . date('YmdHis') . '.csv';
+
+        return response()->streamDownload(function () {
+            $output = fopen('php://output', 'w');
+            fputcsv($output, FittingSpecTemplateExport::formatHeadings());
+            foreach (FittingSpecTemplateExport::formatRows() as $row) {
+                fputcsv($output, $row);
+            }
+            fclose($output);
+        }, $fileName, ['Content-Type' => 'text/csv; charset=utf-8']);
     }
 
     /**
