@@ -821,7 +821,7 @@ class GoodsController extends Controller
             // diciutkan sampai jumlah halamannya satu.
             $html = (string) $cetak;
             $mpdf = null;
-            foreach ([1.0, 0.85, 0.72, 0.6, 0.5, 0.42] as $scale) {
+            foreach ([1.0, 0.92, 0.86, 0.8, 0.75, 0.7, 0.66, 0.62, 0.58, 0.52, 0.46, 0.4] as $scale) {
                 // tempDir wajib ke storage: vendor/ milik root di container, mpdf 500 kalau mkdir di sana
                 $mpdf           = new PDF(['tempDir' => storage_path('app/mpdf')]);
                 $mpdf->SetHTMLHeader($header);

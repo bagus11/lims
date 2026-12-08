@@ -711,7 +711,7 @@ class LaboratoryController extends Controller
         // bisa tahu tinggi sebenarnya, jadi hasilnya diperiksa: selama masih
         // lebih dari satu halaman, render ulang dengan skala lebih kecil.
         $mpdf = null;
-        foreach ([null, 0.82, 0.7, 0.6, 0.5, 0.42] as $scaleOverride) {
+        foreach ([null, 0.92, 0.86, 0.8, 0.75, 0.7, 0.66, 0.62, 0.58, 0.52, 0.46, 0.4] as $scaleOverride) {
             $mpdf = new \Mpdf\Mpdf([
                 // tempDir wajib ke storage: vendor/ milik root di container, mpdf 500 kalau mkdir di sana
                 'tempDir' => storage_path('app/mpdf'),
