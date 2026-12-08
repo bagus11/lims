@@ -714,6 +714,27 @@ class GoodsController extends Controller
 
     }
 
+    /**
+     * Ciutkan seluruh ukuran huruf & jarak di HTML report sebesar $scale.
+     * Dikerjakan di HTML jadi, bukan di blade, karena blade report memakai
+     * puluhan nilai px dengan !important yang tersebar — satu tempat lebih
+     * mudah dipercaya daripada menyebar variabel skala ke semua aturan CSS.
+     */
+    private function scaleReportHtml(string $html, float $scale): string
+    {
+        if ($scale >= 1.0) {
+            return $html;
+        }
+
+        return preg_replace_callback(
+            '/((?:font-size|padding|padding-top|padding-bottom|padding-left|padding-right|margin-bottom|margin-top)\s*:\s*)(-?[\d.]+)(px|pt)/i',
+            function ($match) use ($scale) {
+                return $match[1] . round(((float) $match[2]) * $scale, 2) . $match[3];
+            },
+            $html
+        );
+    }
+
     function exportInspectionGoodProgress($x) {
         $detail_code = str_replace("_", "/", $x);
         $detail = InspectionGoodsDetail::where('detail_inspection_code', $detail_code)->first();
@@ -795,24 +816,35 @@ class GoodsController extends Controller
                                 </table>';
 
 
-            // tempDir wajib ke storage: vendor/ milik root di container, mpdf 500 kalau mkdir di sana
-            $mpdf           = new PDF(['tempDir' => storage_path('app/mpdf')]);
-            $mpdf->SetHTMLHeader($header);
-            $mpdf->SetHTMLFooter($footer);
-            $mpdf->AddPage(
-                'P', // L - landscape, P - portrait
-                '',
-                '',
-                '',
-                '',
-                2, // margin_left
-                2, // margin right
-                18, // margin top
-                18, // margin bottom
-                2, // margin header
-                0
-            ); // margin footer
-            $mpdf->WriteHTML($cetak);
+            // QC meminta inspection report muat satu halaman berapa pun
+            // panjangnya: dirender berulang dengan ukuran huruf & jarak yang
+            // diciutkan sampai jumlah halamannya satu.
+            $html = (string) $cetak;
+            $mpdf = null;
+            foreach ([1.0, 0.85, 0.72, 0.6, 0.5, 0.42] as $scale) {
+                // tempDir wajib ke storage: vendor/ milik root di container, mpdf 500 kalau mkdir di sana
+                $mpdf           = new PDF(['tempDir' => storage_path('app/mpdf')]);
+                $mpdf->SetHTMLHeader($header);
+                $mpdf->SetHTMLFooter($footer);
+                $mpdf->AddPage(
+                    'P', // L - landscape, P - portrait
+                    '',
+                    '',
+                    '',
+                    '',
+                    2, // margin_left
+                    2, // margin right
+                    18, // margin top
+                    18, // margin bottom
+                    2, // margin header
+                    0
+                ); // margin footer
+                $mpdf->WriteHTML($this->scaleReportHtml($html, $scale));
+
+                if ($mpdf->page <= 1) {
+                    break;
+                }
+            }
             // Output a PDF file directly to the browser
             while (ob_get_level()) { ob_end_clean(); } // buffer bisa kosong di php-fpm (output_buffering off), ob_clean() polos malah error
             $mpdf->Output('LIMS_Inspection_Goods_' . str_replace('/', '_', $detail_code) . '_' . date('Ymd_Hi') . '.pdf', 'I');
