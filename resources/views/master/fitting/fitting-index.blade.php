@@ -4,23 +4,30 @@
     @include('layouts.headers.cards')
 
     <style>
-        .fitting-item { cursor: pointer; }
-        .fitting-item.is-active { border-left: 3px solid #0f766e; background: #f1f5f9; }
+        /* Skala huruf mengikuti halaman Inspection Goods/Material:
+           judul kartu 14px/700, label 11px/300, isi tabel & input 9px,
+           tombol kecil 12px/600. */
         .fitting-tabs .nav-link { font-size: 12px; font-weight: 700; }
-        .fitting-spec-table th { font-size: 11px; white-space: nowrap; }
+        .fitting-item { cursor: pointer; padding: .55rem .85rem; }
+        .fitting-item.is-active { border-left: 3px solid #0f766e; background: #f1f5f9; }
+        .fitting-item b { font-size: 12px; font-weight: 700; color: #32325d; }
+        .fitting-item small { font-size: 10px; font-weight: 400; }
+        .fitting-panel p { font-size: 11px; font-weight: 300; color: #525f7f; margin-bottom: .35rem; }
+        .fitting-panel table th { font-size: 9px; font-weight: 700; text-transform: uppercase; }
+        .fitting-panel table td { font-size: 9px; }
+        .fitting-spec-table th { white-space: nowrap; }
         .fitting-spec-table td input { min-width: 70px; }
-        .fitting-empty { color: #94a3b8; padding: 1rem; font-size: 13px; }
+        .fitting-empty { color: #94a3b8; padding: 1rem; font-size: 11px; font-weight: 300; }
     </style>
 
-    <div class="container-fluid mt--6">
+    <div class="row mx-2 mt-4 d-flex justify-content-center">
+      <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h3 class="mb-0">Master Fitting</h3>
-                <p class="text-muted mb-0" style="font-size:12px">
-                    Kelola jenis fitting, simbol dimensi, ukuran, dan spesifikasinya.
-                </p>
+                <strong class="cardTitle">Master Fitting</strong>
+                <p class="mb-0">Kelola jenis fitting, simbol dimensi, ukuran, dan spesifikasinya.</p>
             </div>
-            <div class="card-body">
+            <div class="card-body fitting-panel">
                 <div class="row">
                     <div class="col-md-4">
                         <div class="d-flex mb-2">
@@ -70,7 +77,7 @@
                                 <div id="fitting_specs"><div class="fitting-empty">Pilih jenis fitting di sebelah kiri.</div></div>
                             </div>
                             <div class="tab-pane fade" id="tab_import">
-                                <p class="text-muted" style="font-size:12px">
+                                <p>
                                     Format file: <b>jenis, ukuran, simbol, min, toleransi, max</b> — satu baris per simbol.
                                     Unduh template di bawah supaya strukturnya sudah benar, tinggal isi angkanya.
                                 </p>
@@ -91,6 +98,7 @@
                 </div>
             </div>
         </div>
+      </div>
     </div>
 @endsection
 
