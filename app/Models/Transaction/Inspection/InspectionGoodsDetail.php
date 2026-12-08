@@ -20,4 +20,8 @@ class InspectionGoodsDetail extends Model
     function betsRelation() {
         return $this->hasMany(InspectionGoodsBets::class,'inspection_detail','detail_inspection_code');
     }
+
+    function fittingRelation() {
+        return $this->hasMany(\App\Models\Transaction\Inspection\Fitting\InspectionGoodsFitting::class,'inspection_detail','detail_inspection_code');
+    }
 }

@@ -95,7 +95,8 @@ var BETS_COLUMNS = {
 }
 
 function betsSpecOf(product, type, param) {
-    if (!product || !type) return null
+    // tipe 3 = Fitting: spec-nya bukan dari master_product, jadi bukan urusan sini
+    if (!product || !type || !BETS_COLUMNS[type]) return null
     var col = BETS_COLUMNS[type][param]
     var min = parseFloat(String(product['min_' + col] || '').replace(',', '.'))
     var max = parseFloat(String(product['max_' + col] || '').replace(',', '.'))
@@ -105,9 +106,10 @@ function betsSpecOf(product, type, param) {
 
 function refreshBetsSpecLabels() {
     var type = $('#bets_type').val()
+    var labels = BETS_LABELS[type]
     var product = betsProductMap[$('#product').val()]
     ;['p1', 'p2', 'p3'].forEach(function (param) {
-        $('.bets_param_label[data-param="' + param + '"]').text(type ? BETS_LABELS[type][param] : '')
+        $('.bets_param_label[data-param="' + param + '"]').text(labels ? labels[param] : '')
         var spec = betsSpecOf(product, type, param)
         $('#bets_spec_' + param).text(spec ? spec.min + ' - ' + spec.max : '-')
     })
@@ -115,16 +117,32 @@ function refreshBetsSpecLabels() {
 }
 
 $('#bets_type').on('change', function () {
-    var isBets = $(this).val() !== ''
+    var value = $(this).val()
+    var isFitting = value === '3'
+    var isBets = value !== '' && !isFitting
+    var isPipe = value === ''
+
     $('#bets_fields').prop('hidden', !isBets)
-    // elemen khusus pipa disembunyikan saat mode BE/TS; validasi server tetap
-    // memisahkan dua jalur, ini murni tampilan
-    $('#tabs-icons-text-2-tab').closest('li').toggle(!isBets)      // tab Dimension
-    $('#select_appearance_of_pipe').closest('fieldset').toggle(!isBets) // fieldset Detail Inspection
-    $('#manufacturing_code').closest('.col-4').toggle(!isBets)
-    $('#manufacturing_code').closest('.col-4').prev('.col-2').toggle(!isBets)
-    $('#time').closest('.col-4').toggle(!isBets)
-    $('#time').closest('.col-4').prev('.col-2').toggle(!isBets)
+    $('#fitting_fields').prop('hidden', !isFitting)
+    // elemen khusus pipa disembunyikan saat mode BE/TS maupun Fitting;
+    // validasi server tetap memisahkan jalurnya, ini murni tampilan
+    $('#tabs-icons-text-2-tab').closest('li').toggle(isPipe)      // tab Dimension
+    $('#select_appearance_of_pipe').closest('fieldset').toggle(isPipe) // fieldset Detail Inspection
+    $('#manufacturing_code').closest('.col-4').toggle(isPipe)
+    $('#manufacturing_code').closest('.col-4').prev('.col-2').toggle(isPipe)
+    $('#time').closest('.col-4').toggle(isPipe)
+    $('#time').closest('.col-4').prev('.col-2').toggle(isPipe)
+    // Fitting tidak terikat produk pipa maupun mesin
+    $('#select_product').closest('.col-4').toggle(!isFitting)
+    $('#select_product').closest('.col-4').prev('.col-2').toggle(!isFitting)
+    $('#select_machine').closest('.col-4').toggle(!isFitting)
+    $('#select_machine').closest('.col-4').prev('.col-2').toggle(!isFitting)
+    $('#length_of_pipe').closest('.col-4').toggle(!isFitting)
+    $('#length_of_pipe').closest('.col-4').prev('.col-2').toggle(!isFitting)
+
+    if (isFitting) {
+        loadFittingOptions()
+    }
     refreshBetsSpecLabels()
 })
 // PENTING: bind ke #select_product (select2), BUKAN hidden #product — helper
@@ -141,7 +159,170 @@ $(document).on('change input', '.bets_value', function () {
 })
 // ===== Bell End / TS End =====
 
+// ===== Fitting =====
+var fittingOptions = null
+var fittingOptionMap = {}
+
+/**
+ * Daftar jenis fitting beserta simbol & ukurannya. Ditarik sekali lalu
+ * dipakai ulang; spesifikasi master boleh kosong sehingga ukuran TIDAK
+ * disaring berdasarkan kelengkapan spec.
+ */
+function loadFittingOptions() {
+    if (fittingOptions) {
+        return
+    }
+    getCallbackNoSwal('getFittingFormOptions', null, function (response) {
+        fittingOptions = response.data || []
+        fittingOptionMap = {}
+        var html = '<option value="">- Pilih jenis fitting -</option>'
+        fittingOptions.forEach(function (fitting) {
+            fittingOptionMap[fitting.id] = fitting
+            html += '<option value="' + fitting.id + '">' + escapeHtml(fitting.name) + '</option>'
+        })
+        $('#fitting_jenis').html(html)
+        if ($('#fitting_jenis').hasClass('select2-hidden-accessible')) {
+            $('#fitting_jenis').select2('destroy')
+        }
+        $('#fitting_jenis').select2({ width: '100%', dropdownParent: $('#addSubDetailInspection') })
+        $('#fitting_ukuran').select2({ width: '100%', dropdownParent: $('#addSubDetailInspection') })
+    })
+}
+
+$(document).on('change', '#fitting_jenis', function () {
+    var fitting = fittingOptionMap[$(this).val()]
+    var sizes = fitting ? (fitting.sizes_relation || []) : []
+
+    var html = '<option value="">- Pilih ukuran -</option>'
+    sizes.forEach(function (size) {
+        html += '<option value="' + size.id + '">' + escapeHtml(size.size) + '</option>'
+    })
+    html += '<option value="__lain__">Ukuran lain (ketik sendiri)</option>'
+    $('#fitting_ukuran').html(html).trigger('change')
+    $('#fitting_ukuran_text').prop('hidden', true).val('')
+
+    renderFittingMeasureGrid(fitting)
+})
+
+$(document).on('change', '#fitting_ukuran', function () {
+    $('#fitting_ukuran_text').prop('hidden', $(this).val() !== '__lain__')
+})
+
+/**
+ * Kolom pengukuran dibentuk dari simbol jenisnya; jumlah barisnya mengikuti
+ * measurement_count di master (lembar QC memakai 5).
+ */
+function renderFittingMeasureGrid(fitting) {
+    if (!fitting) {
+        $('#fitting_measure_grid').html('<p class="text-muted" style="font-size:10px">Pilih jenis fitting dulu.</p>')
+        return
+    }
+
+    var symbols = (fitting.symbols_relation || [])
+    if (!symbols.length) {
+        $('#fitting_measure_grid').html('<p class="text-danger" style="font-size:10px">Jenis ini belum punya simbol dimensi di Master Fitting.</p>')
+        return
+    }
+
+    var count = parseInt(fitting.measurement_count) || 5
+    var head = '<tr><th style="width:70px">Ke-</th>'
+    symbols.forEach(function (symbol) {
+        head += '<th class="text-center">' + escapeHtml(symbol.symbol) +
+            (symbol.uom ? ' <small class="text-muted">(' + escapeHtml(symbol.uom) + ')</small>' : '') + '</th>'
+    })
+    head += '</tr>'
+
+    var body = ''
+    for (var i = 1; i <= count; i++) {
+        body += '<tr><td>' + i + '</td>'
+        symbols.forEach(function (symbol) {
+            body += '<td><input type="number" step="any" class="form-control fitting_value" ' +
+                'data-symbol-id="' + symbol.id + '" data-sample="' + i + '"></td>'
+        })
+        body += '</tr>'
+    }
+
+    $('#fitting_measure_grid').html(
+        '<div class="table-responsive"><table class="table table-sm table-bordered mb-0">' +
+        '<thead class="thead-light">' + head + '</thead><tbody>' + body + '</tbody></table></div>'
+    )
+}
+
+function fittingEntryPayload() {
+    var values = []
+    $('.fitting_value').each(function () {
+        var raw = $(this).val()
+        values.push({
+            symbol_id: $(this).data('symbol-id'),
+            sample_no: $(this).data('sample'),
+            value: raw === '' ? null : raw
+        })
+    })
+
+    var sizeChoice = $('#fitting_ukuran').val()
+
+    return {
+        detail_inspection_code_id: $('#detail_inspection_code_id').val(),
+        fitting_id: $('#fitting_jenis').val(),
+        size_id: sizeChoice && sizeChoice !== '__lain__' ? sizeChoice : null,
+        size_text: sizeChoice === '__lain__' ? $('#fitting_ukuran_text').val() : null,
+        qty: $('#fitting_qty').val(),
+        standard: $('#fitting_standard').val(),
+        no_pp: $('#fitting_no_pp').val(),
+        customer: $('#fitting_customer').val(),
+        inspector: $('#inspector').val(),
+        time: $('#time').val(),
+        remark: $('#fitting_remark').val(),
+        values: values
+    }
+}
+
+/**
+ * Lampiran diunggah SETELAH entry tersimpan karena kuncinya memakai kode
+ * entry yang baru terbit di server.
+ */
+function uploadFittingEntryAttachment(subDetailCode, done) {
+    var file = $('#fitting_attachment_file')[0].files[0]
+    if (!file) {
+        done()
+        return
+    }
+
+    var form = new FormData()
+    form.append('owner_type', 'entry')
+    form.append('owner_key', subDetailCode)
+    form.append('kind', 'drawing')
+    form.append('attachment', file)
+
+    postAttachment('uploadFittingAttachment', form, true, function () {
+        swal.close()
+        $('#fitting_attachment_file').val('')
+        done()
+    })
+}
+
         $('#btn_save_sub_detail').on('click', function(){
+            if ($('#bets_type').val() === '3') {
+                var fittingData = fittingEntryPayload()
+                Swal.fire({
+                    title: 'Are you sure?', text: "You won't be able to revert this!", icon: 'warning',
+                    showCancelButton: true, confirmButtonColor: '#3085d6', cancelButtonColor: '#d33', confirmButtonText: 'Ok',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        postCallback('addInspectionGoodsFitting', fittingData, function (response) {
+                            swal.close()
+                            uploadFittingEntryAttachment(response.data.inspection_sub_detail, function () {
+                                toastr['success'](response.meta.message)
+                                $('#addSubDetailInspection').modal('hide')
+                                getCallbackNoSwal('getInspectionGoods', goodsFilterData(), function (response) {
+                                    mappingTable(response.data)
+                                })
+                            })
+                        })
+                    }
+                })
+                return
+            }
             if ($('#bets_type').val() !== '') {
                 var betsData = {
                     'detail_inspection_code_id': $('#detail_inspection_code_id').val(),
@@ -547,6 +728,11 @@ $(document).on('change input', '.bets_value', function () {
         getActiveItems('getActiveMachine',null,'select_machine','Machine')
         getActiveItems('getUser',null,'select_inspector','Inspector')
         $('#bets_type').val('').trigger('change')
+        // kosongkan isian fitting supaya entry berikutnya tidak mewarisi isian lama
+        $('#fitting_jenis').val('').trigger('change')
+        $('#fitting_qty, #fitting_standard, #fitting_no_pp, #fitting_customer, #fitting_remark').val('')
+        $('#fitting_ukuran_text').val('').prop('hidden', true)
+        $('#fitting_attachment_file').val('')
         BETS_FIELDS.forEach(function (f) { $('#bets_' + f).val('').css({ 'border-color': '', 'color': '' }) })
         $('#bets_remark').val('')
     })

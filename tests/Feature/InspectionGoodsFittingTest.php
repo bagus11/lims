@@ -129,6 +129,42 @@ class InspectionGoodsFittingTest extends TestCase
         ]);
     }
 
+    public function test_shift_containing_only_fitting_entries_can_be_locked()
+    {
+        [$approvalHeader, $creator] = $this->fixtures();
+        $this->actingAs($creator);
+        [$fitting, $symbolD, , $size] = $this->master($creator->id);
+
+        $code = $this->postJson(route('addInspectionGoodsHeader'), ['location_id' => $approvalHeader->location])
+            ->assertOk()->json('data.inspection_code');
+        $detail = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 1)->firstOrFail();
+
+        // tanpa entry apa pun, lock harus ditolak
+        $this->postJson(route('lockInspectionGoods'), ['detail_inspection_code' => $detail->detail_inspection_code])
+            ->assertStatus(400);
+
+        $this->postJson(route('addInspectionGoodsFitting'), [
+            'detail_inspection_code_id' => $detail->detail_inspection_code,
+            'fitting_id' => $fitting->id, 'size_id' => $size->id,
+            'inspector' => $creator->id,
+            'values' => [['symbol_id' => $symbolD->id, 'sample_no' => 1, 'value' => 63.1]],
+        ])->assertOk();
+
+        $this->postJson(route('lockInspectionGoods'), ['detail_inspection_code' => $detail->detail_inspection_code])
+            ->assertOk();
+
+        $detail->refresh();
+        $this->assertSame(1, (int) $detail->lock);
+
+        // setelah terkunci, entry tidak boleh ditambah atau diubah
+        $this->postJson(route('addInspectionGoodsFitting'), [
+            'detail_inspection_code_id' => $detail->detail_inspection_code,
+            'fitting_id' => $fitting->id, 'size_id' => $size->id,
+            'inspector' => $creator->id,
+            'values' => [['symbol_id' => $symbolD->id, 'sample_no' => 1, 'value' => 63.2]],
+        ])->assertStatus(400);
+    }
+
     public function test_update_requires_a_reason_and_keeps_the_previous_state_in_the_log()
     {
         [$approvalHeader, $creator] = $this->fixtures();

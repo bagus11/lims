@@ -31,6 +31,7 @@
                                         <option value="">Pipa</option>
                                         <option value="1">Bell End</option>
                                         <option value="2">TS End</option>
+                                        <option value="3">Fitting</option>
                                     </select>
                                 </div>
                             </div>
@@ -115,6 +116,64 @@
                                 <div class="col-2 mt-2"><p>Remark</p></div>
                                 <div class="col-10">
                                     <textarea class="form-control" id="bets_remark" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border" id="fitting_fields" hidden>
+                            <legend class="scheduler-border">Inspeksi Fitting</legend>
+                            <div class="row">
+                                <div class="col-2 mt-2"><p>Jenis Fitting</p></div>
+                                <div class="col-4">
+                                    <select id="fitting_jenis" class="form-control"></select>
+                                    <span class="message_error fitting_id_error text-red block"></span>
+                                </div>
+                                <div class="col-2 mt-2"><p>Ukuran</p></div>
+                                <div class="col-4">
+                                    <select id="fitting_ukuran" class="form-control"></select>
+                                    <input type="text" id="fitting_ukuran_text" class="form-control mt-1" placeholder="Ketik ukuran bila belum ada di daftar" hidden>
+                                    <span class="message_error size_id_error text-red block"></span>
+                                </div>
+
+                                <div class="col-2 mt-2"><p>Jumlah</p></div>
+                                <div class="col-4">
+                                    <input type="text" id="fitting_qty" class="form-control">
+                                </div>
+                                <div class="col-2 mt-2"><p>Standard</p></div>
+                                <div class="col-4">
+                                    <input type="text" id="fitting_standard" class="form-control" placeholder="mis. SNI">
+                                </div>
+
+                                <div class="col-2 mt-2"><p>No. PP</p></div>
+                                <div class="col-4">
+                                    <input type="text" id="fitting_no_pp" class="form-control">
+                                </div>
+                                <div class="col-2 mt-2"><p>Customer</p></div>
+                                <div class="col-4">
+                                    <input type="text" id="fitting_customer" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <p class="mb-1">Hasil Ukur</p>
+                                    <div id="fitting_measure_grid">
+                                        <p class="text-muted" style="font-size:10px">Pilih jenis fitting dulu.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-2 mt-2"><p>Lampiran Gambar</p></div>
+                                <div class="col-10">
+                                    <input type="file" id="fitting_attachment_file" class="form-control-file" accept="image/png,image/jpeg,image/gif,image/webp">
+                                    <p class="text-muted mb-0" style="font-size:10px">Opsional — gambar teknik atau foto hasil inspeksi, maks 5 MB. Diunggah setelah entry tersimpan.</p>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-2 mt-2"><p>Keterangan</p></div>
+                                <div class="col-10">
+                                    <textarea class="form-control" id="fitting_remark" rows="2"></textarea>
                                 </div>
                             </div>
                         </fieldset>

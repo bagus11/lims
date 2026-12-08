@@ -91,7 +91,7 @@ class GoodsController extends Controller
         $data = InspectionGoodsDetail::with([
                 'subdetailRelation',
                 'headerRelation.LocationRelation'
-            ])->withCount('betsRelation')
+            ])->withCount(['betsRelation', 'fittingRelation'])
             ->where('inspection_code', $request->inspection_code)->get();
 
         return response()->json([
@@ -459,8 +459,11 @@ class GoodsController extends Controller
          if ((int) $detail->lock === 1 || (int) $detail->status !== 0) {
             return ResponseFormatter::error(null, 'This shift is already locked or completed', 400);
          }
+         // shift boleh berisi salah satu saja: progress pipa, entry BE/TS,
+         // atau entry fitting
          $hasProgress = InspectionGoodsSubDetail::where('inspection_detail', $detail->detail_inspection_code)->count() > 0
-             || InspectionGoodsBets::where('inspection_detail', $detail->detail_inspection_code)->count() > 0;
+             || InspectionGoodsBets::where('inspection_detail', $detail->detail_inspection_code)->count() > 0
+             || \App\Models\Transaction\Inspection\Fitting\InspectionGoodsFitting::where('inspection_detail', $detail->detail_inspection_code)->count() > 0;
          if (!$hasProgress) {
             return ResponseFormatter::error(null, 'Add at least one inspection progress before locking', 400);
          }
