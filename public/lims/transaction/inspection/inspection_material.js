@@ -53,7 +53,6 @@ $('#btn_add_header').on('click', function(){
     $('#inspector').val('')
     $('#supplier').val('')
     $('#brand').val('')
-    $('#amount').val('')
     $('#weight').val('')
     $('#certificate').val('')
     $('#standard').val('')
@@ -84,7 +83,6 @@ $("#btn_save_header").on('click', function(){
         'supplier'  : $('#supplier').val(),
         'produsen_id'  : $('#produsen_id').val(),
         'brand'  : $('#brand').val(),
-        'amount'  : $('#amount').val(),
         'weight'  : $('#weight').val(),
         'certificate'  : $('#certificate').val(),
         'standard'  : $('#standard').val(),
@@ -115,7 +113,6 @@ $('#inspection_material_table').on('click','.resin',function(){
             $('#resin_standard').html(': ' + escapeHtml(response.detail.standard))
             $('#resin_certificate').html(': ' + escapeHtml(response.detail.certificate))
             $('#resin_weight').html(': ' + escapeHtml(response.detail.weight) + ' kg')
-            $('#resin_amount').html(': ' + escapeHtml(response.detail.amount) + ' sak')
             $('#resin_no_lot').html(': ' + escapeHtml(response.detail.no_lot))
         // General Information
         // Bulk Density
@@ -248,7 +245,6 @@ $('#inspection_material_table').on('click','.pellet',function(){
             $('#pellet_standard').html(': ' + escapeHtml(response.detail.standard))
             $('#pellet_certificate').html(': ' + escapeHtml(response.detail.certificate))
             $('#pellet_weight').html(': ' + escapeHtml(response.detail.weight) + ' kg')
-            $('#pellet_amount').html(': ' + escapeHtml(response.detail.amount) + ' sak')
             $('#pellet_no_lot').html(': ' + escapeHtml(response.detail.no_lot))
         // General Information
         // Detail Inspectoin
@@ -337,7 +333,6 @@ $('#btn_save_pellet').on('click', function(){
                     $('#label_resin_standard').html(escapeHtml(response.detail.standard))
                     $('#label_resin_certificate').html(escapeHtml(response.detail.certificate))
                     $('#label_resin_weight').html(escapeHtml(response.detail.weight) + ' kg')
-                    $('#label_resin_amount').html(escapeHtml(response.detail.amount) + ' sak')
                     $('#label_resin_no_lot').html(escapeHtml(response.detail.no_lot))
                 // General Information
                 // Bulk Density
@@ -435,7 +430,6 @@ $('#btn_save_pellet').on('click', function(){
                     $('#label_pellet_standard').html(escapeHtml(response.detail.standard))
                     $('#label_pellet_certificate').html(escapeHtml(response.detail.certificate))
                     $('#label_pellet_weight').html(escapeHtml(response.detail.weight) + ' kg')
-                    $('#label_pellet_amount').html(escapeHtml(response.detail.amount) + ' sak')
                     $('#label_pellet_no_lot').html(escapeHtml(response.detail.no_lot))
                 // General Information
                     console.log(response)
@@ -627,7 +621,6 @@ function updateResin(x,y,z){
             $('#resin_standard').html(': ' + escapeHtml(response.detail.standard))
             $('#resin_certificate').html(': ' + escapeHtml(response.detail.certificate))
             $('#resin_weight').html(': ' + escapeHtml(response.detail.weight) + ' kg')
-            $('#resin_amount').html(': ' + escapeHtml(response.detail.amount) + ' sak')
             $('#resin_no_lot').html(': ' + escapeHtml(response.detail.no_lot))
         // General Information
         // Bulk Density

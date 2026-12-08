@@ -20,6 +20,30 @@ use \Mpdf\Mpdf as PDF;
 
 class InspectionMaterialController extends Controller
 {
+    /** Berat satu sak resin PVC, dasar konversi ambang sampling dari sak ke kg. */
+    private const KILOGRAM_PER_SAK = 25;
+
+    /**
+     * Jumlah titik sampling resin menurut besar kedatangan (kg).
+     * Ambang aslinya dalam sak: <=50, 51-100, 101-150, >=151.
+     */
+    private function samplingStepFromWeight(float $weight): int
+    {
+        $sak = $weight / self::KILOGRAM_PER_SAK;
+
+        if ($sak <= 50) {
+            return 6;
+        }
+        if ($sak <= 100) {
+            return 8;
+        }
+        if ($sak <= 150) {
+            return 13;
+        }
+
+        return 20;
+    }
+
     function  index() {
         return view('transaction.inspection.material.inspection_material-index');
     }
@@ -142,7 +166,9 @@ class InspectionMaterialController extends Controller
             'product_id'        =>$request->material,
             'supplier'          =>$request->supplier,
             'merk'              =>$request->brand,
-            'amount'            =>$request->amount,
+            // jumlah sak tidak lagi dicatat (permintaan QC): kedatangan diukur
+            // dalam kg. Kolom amount dipertahankan agar data lama tetap terbaca.
+            'amount'            =>0,
             'weight'            =>$request->weight,
             'standard'          =>$request->standard,
             'no_lot'            =>$request->no_lot,
@@ -162,16 +188,12 @@ class InspectionMaterialController extends Controller
             'produsen_id'    =>$request->produsen_id,
             'mfr'    =>0,
         ];
-        $step = 0;
-        if($request->amount <= 50 ){
-            $step = 6;
-        }else if($request->amount >= 51 && $request->amount <=100){
-            $step = 8;
-        }else if($request->amount >= 101 && $request->amount <= 150){
-            $step = 13;
-        }else if($request->amount >= 151){
-            $step = 20;
-        }
+        // Jumlah titik sampling resin dulu ditentukan oleh jumlah sak
+        // (<=50 sak -> 6 titik, 51-100 -> 8, 101-150 -> 13, >=151 -> 20).
+        // Form kedatangan kini mencatat kg, jadi ambangnya dikonversi memakai
+        // berat sak resin PVC standar. Ubah KILOGRAM_PER_SAK bila QC memakai
+        // kemasan lain — jumlah titiknya ikut menyesuaikan.
+        $step = $this->samplingStepFromWeight((float) $request->weight);
         $post_resin =[
             'inspection_code'   =>$ticket_code,
             'color'   =>'',

@@ -31,8 +31,9 @@ class AddInspectionMaterialRequest extends FormRequest
             'supplier'  =>'required|exists:suppliers,id',
             'produsen_id' =>'nullable|required_if:type,2|exists:suppliers,id',
             'brand'  =>'required|string|max:255',
-            'amount'  =>'required|integer|min:1',
-            'weight'  =>'required|numeric|min:0',
+            // jumlah sak dihapus dari form kedatangan (permintaan QC); kedatangan
+            // dicatat dalam kg dan jumlah titik sampling diturunkan dari berat
+            'weight'  =>'required|numeric|min:0.01',
             'certificate'  =>'required|string|max:255',
             'standard'  =>'required|string|max:255',
             'no_lot'  =>'required|string|max:255',

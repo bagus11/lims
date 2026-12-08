@@ -73,13 +73,6 @@
                              <span class="message_error brand_error text-red block "></span>
                         </div>
                         <div class="col-2 mt-2">
-                             <p>Jumlah Sak</p>
-                        </div>
-                        <div class="col-4">
-                             <input type="number" class="form-control" id="amount" placeholder="Jumlah sak per kedatangan">
-                             <span class="message_error amount_error text-red block "></span>
-                        </div>
-                        <div class="col-2 mt-2">
                              <p>Total Berat (kg)</p>
                         </div>
                         <div class="col-4">

@@ -55,7 +55,6 @@ class InspectionMaterialWorkflowTest extends TestCase
             'inspector' => $creator->id,
             'supplier' => $supplier->id,
             'brand' => 'Demo Brand',
-            'amount' => 60,
             'weight' => 1500,
             'certificate' => 'CERT-DEMO',
             'standard' => 'SNI-DEMO',
@@ -67,14 +66,14 @@ class InspectionMaterialWorkflowTest extends TestCase
 
         $header = InspectionMaterial::where('inspection_code', $code)->firstOrFail();
         $this->assertSame(0, (int) $header->status);
-        // amount 60 -> 8 step bulk density
+        // 1500 kg = 60 sak -> 8 step bulk density
         $this->assertSame(8, ResinDetail::where('inspection_code', $code)->count());
 
-        // amount <= 0 ditolak
+        // berat kedatangan wajib diisi: jumlah titik sampling diturunkan darinya
         $this->postJson(route('addInspectionMaterial'), [
             'type' => 1, 'location' => $approvalHeader->location, 'material' => $material->id,
             'inspector' => $creator->id, 'supplier' => $supplier->id, 'brand' => 'X',
-            'amount' => 0, 'weight' => 1, 'certificate' => 'X', 'standard' => 'X', 'no_lot' => 'X',
+            'weight' => 0, 'certificate' => 'X', 'standard' => 'X', 'no_lot' => 'X',
         ])->assertStatus(422);
 
         $this->postJson(route('updateResinDetail'), [

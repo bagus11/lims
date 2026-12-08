@@ -88,12 +88,6 @@
                                               <p id="label_resin_weight"></p>
                                          </div>
                                          <div class="col-2">
-                                              <p>Amount</p>
-                                         </div>
-                                         <div class="col-4">
-                                              <p id="label_resin_amount"></p>
-                                         </div>
-                                         <div class="col-2">
                                               <p>No Lot</p>
                                          </div>
                                          <div class="col-4">
