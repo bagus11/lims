@@ -1,0 +1,3239 @@
+[
+    {
+        "code": "SADLE-BELL-BRANCH-2026",
+        "name": "SADLE BELL BRANCH 2026",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "D2",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "8 X 6"
+        ]
+    },
+    {
+        "code": "ALL-BELL-TEE-W-DRAAD",
+        "name": "ALL BELL TEE W DRAAD",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "DOUBLE-NIPLE",
+        "name": "DOUBLE NIPLE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L1",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-TEE-W-DRAAD",
+        "name": "BELL TEE W DRAAD",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "Y-D",
+        "name": "Y  D",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 MM X 110 MM",
+            "200 MM X 110 MM",
+            "110 X 110"
+        ]
+    },
+    {
+        "code": "REDUCER-HDPE",
+        "name": "REDUCER HDPE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-VALVE-SOCKET",
+        "name": "BELL VALVE SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "d",
+                "order": 3
+            },
+            {
+                "symbol": "L",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "FLANGE-BELL-END",
+        "name": "FLANGE BELL END",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d x n",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            }
+        ],
+        "sizes": [
+            "63",
+            "160",
+            "110",
+            "200",
+            "315",
+            "90",
+            "250",
+            "400",
+            "355"
+        ]
+    },
+    {
+        "code": "FLANGE-BELL-END-CI",
+        "name": "FLANGE BELL END CI",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d x n",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "ALL-BELL-BEND-90",
+        "name": "ALL BELL BEND 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63",
+            "90",
+            "160",
+            "110"
+        ]
+    },
+    {
+        "code": "ALL-BELL-BEND-45",
+        "name": "ALL BELL BEND 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63",
+            "160"
+        ]
+    },
+    {
+        "code": "ALL-BELL-BEND-11-25",
+        "name": "ALL BELL BEND 11,25",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "90",
+            "160",
+            "110",
+            "63",
+            "250"
+        ]
+    },
+    {
+        "code": "ALL-BELL-BEND-22-5",
+        "name": "ALL BELL BEND 22,5",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "200 MM",
+            "315 MM"
+        ]
+    },
+    {
+        "code": "BELL-BEND-90",
+        "name": "BELL BEND 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L 1",
+                "order": 3
+            },
+            {
+                "symbol": "L 2",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "R",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "63",
+            "110",
+            "90",
+            "200",
+            "160"
+        ]
+    },
+    {
+        "code": "BELL-BEND-45",
+        "name": "BELL BEND 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L 1",
+                "order": 3
+            },
+            {
+                "symbol": "L 2",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "R",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "63",
+            "110",
+            "90",
+            "160",
+            "250",
+            "315",
+            "200"
+        ]
+    },
+    {
+        "code": "ALL-BELL-BEND-11",
+        "name": "ALL BELL BEND 11¼",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63"
+        ]
+    },
+    {
+        "code": "BELL-BEND-22",
+        "name": "BELL BEND 22½",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L 1",
+                "order": 3
+            },
+            {
+                "symbol": "L 2",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "R",
+                "order": 6
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-BEND-11",
+        "name": "BELL BEND 11¼",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L 1",
+                "order": 3
+            },
+            {
+                "symbol": "L 2",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "R",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "6\"",
+            "250",
+            "315"
+        ]
+    },
+    {
+        "code": "ALL-FLANGE-BEND-45",
+        "name": "ALL FLANGE BEND 45",
+        "symbols": [
+            {
+                "symbol": "C",
+                "order": 1
+            },
+            {
+                "symbol": "D",
+                "order": 2
+            },
+            {
+                "symbol": "d",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            },
+            {
+                "symbol": "d x n",
+                "order": 6
+            },
+            {
+                "symbol": "T",
+                "order": 7
+            },
+            {
+                "symbol": "t",
+                "order": 8
+            },
+            {
+                "symbol": "R",
+                "order": 9
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "ALL-FLANGE-BEND-22-5",
+        "name": "ALL FLANGE BEND 22,5",
+        "symbols": [
+            {
+                "symbol": "C",
+                "order": 1
+            },
+            {
+                "symbol": "D",
+                "order": 2
+            },
+            {
+                "symbol": "d",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            },
+            {
+                "symbol": "d x n",
+                "order": 6
+            },
+            {
+                "symbol": "T",
+                "order": 7
+            },
+            {
+                "symbol": "t",
+                "order": 8
+            },
+            {
+                "symbol": "R",
+                "order": 9
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "ALL-FLANGE-BEND-11-25",
+        "name": "ALL FLANGE BEND 11,25",
+        "symbols": [
+            {
+                "symbol": "C",
+                "order": 1
+            },
+            {
+                "symbol": "D",
+                "order": 2
+            },
+            {
+                "symbol": "d",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            },
+            {
+                "symbol": "d x n",
+                "order": 6
+            },
+            {
+                "symbol": "T",
+                "order": 7
+            },
+            {
+                "symbol": "t",
+                "order": 8
+            },
+            {
+                "symbol": "R",
+                "order": 9
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "ALL-FLANGE-BEND-90",
+        "name": "ALL FLANGE BEND 90",
+        "symbols": [
+            {
+                "symbol": "C",
+                "order": 1
+            },
+            {
+                "symbol": "D",
+                "order": 2
+            },
+            {
+                "symbol": "d",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            },
+            {
+                "symbol": "d x n",
+                "order": 6
+            },
+            {
+                "symbol": "T",
+                "order": 7
+            },
+            {
+                "symbol": "t",
+                "order": 8
+            },
+            {
+                "symbol": "R",
+                "order": 9
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "CLAMP-SADDLE-PVC",
+        "name": "CLAMP SADDLE PVC",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L 1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "DRESSER-JOINT",
+        "name": "DRESSER JOINT",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D 1",
+                "order": 2
+            },
+            {
+                "symbol": "D 2",
+                "order": 3
+            },
+            {
+                "symbol": "C",
+                "order": 4
+            },
+            {
+                "symbol": "d",
+                "order": 5
+            },
+            {
+                "symbol": "d x n",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            },
+            {
+                "symbol": "t 1",
+                "order": 8
+            },
+            {
+                "symbol": "L",
+                "order": 9
+            }
+        ],
+        "sizes": [
+            "315",
+            "355",
+            "110",
+            "90",
+            "160",
+            "6\"",
+            "8\"",
+            "63",
+            "400"
+        ]
+    },
+    {
+        "code": "FLANGE-SPIGOT",
+        "name": "FLANGE SPIGOT",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d Xn",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            }
+        ],
+        "sizes": [
+            "63",
+            "110",
+            "160 MM",
+            "110 MM",
+            "63 MM",
+            "90 MM",
+            "160",
+            "50",
+            "90"
+        ]
+    },
+    {
+        "code": "FLANGE-SPIGOT-CI",
+        "name": "FLANGE SPIGOT CI",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d Xn",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "ALL-BELL-REDUCER",
+        "name": "ALL BELL REDUCER",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "200 X 110",
+            "90 X 63"
+        ]
+    },
+    {
+        "code": "BELL-SOCKET-SN-JIS",
+        "name": "BELL SOCKET SN JIS",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "250"
+        ]
+    },
+    {
+        "code": "ALL-BELL-TEE-BELL-BRANCH",
+        "name": "ALL BELL TEE BELL BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "t 1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "110 X 63",
+            "160 X 63",
+            "160 X 90",
+            "110 X 110",
+            "90 X 63",
+            "160 X 160",
+            "160 X 200 X 110"
+        ]
+    },
+    {
+        "code": "BELL-REDUCER",
+        "name": "BELL REDUCER",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "200 X 160",
+            "110 X 63",
+            "110 X 90",
+            "90 X 63"
+        ]
+    },
+    {
+        "code": "ALL-FLANGE-TEE-FLANGE-BRANCH",
+        "name": "ALL FLANGE TEE FLANGE BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "CF",
+                "order": 5
+            },
+            {
+                "symbol": "cf",
+                "order": 6
+            },
+            {
+                "symbol": "DF",
+                "order": 7
+            },
+            {
+                "symbol": "df",
+                "order": 8
+            },
+            {
+                "symbol": "d x n",
+                "order": 9
+            },
+            {
+                "symbol": "d 1 X n 1",
+                "order": 10
+            },
+            {
+                "symbol": "t",
+                "order": 11
+            },
+            {
+                "symbol": "t 1",
+                "order": 12
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-REDUCER-PANJANG",
+        "name": "BELL REDUCER PANJANG",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "t1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "110 X 63",
+            "200 X 160",
+            "110 X 90",
+            "160 X 110",
+            "200 X 63"
+        ]
+    },
+    {
+        "code": "BELL-REPAIR",
+        "name": "BELL REPAIR",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "t",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "63",
+            "160",
+            "110",
+            "315",
+            "90",
+            "200",
+            "250",
+            "4\""
+        ]
+    },
+    {
+        "code": "DV-TEE",
+        "name": "DV TEE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 X 110"
+        ]
+    },
+    {
+        "code": "BELL-TEE-BELL-BRANCH",
+        "name": "BELL TEE BELL BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "t",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "90 X 63",
+            "90 X 90",
+            "110 X 90",
+            "110 X 110",
+            "160 X 63",
+            "160 X 110",
+            "110 X 63",
+            "160 X 160",
+            "63 X 63",
+            "160 X 90",
+            "6\"",
+            "200 X 200"
+        ]
+    },
+    {
+        "code": "BELL-TEE-TS-BRANCH",
+        "name": "BELL TEE TS BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "t1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "90 X 63",
+            "110 X 50",
+            "63 X 50",
+            "8\" X 2 \"",
+            "4\" X 2\""
+        ]
+    },
+    {
+        "code": "BELL-SOCKET",
+        "name": "BELL SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "Z",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "110",
+            "63",
+            "90"
+        ]
+    },
+    {
+        "code": "BELL-CAP",
+        "name": "BELL CAP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "t",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "63",
+            "160",
+            "90",
+            "200",
+            "250",
+            "110"
+        ]
+    },
+    {
+        "code": "FLEXIBLE-SOCKET-SPIGOT",
+        "name": "FLEXIBLE SOCKET SPIGOT",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "E",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-TEE-FLANGE-BRANCH",
+        "name": "BELL TEE FLANGE BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "cf",
+                "order": 5
+            },
+            {
+                "symbol": "df",
+                "order": 6
+            },
+            {
+                "symbol": "d x n",
+                "order": 7
+            },
+            {
+                "symbol": "t",
+                "order": 8
+            },
+            {
+                "symbol": "t 1",
+                "order": 9
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "VALVE-SOCKET",
+        "name": "VALVE SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D 1",
+                "order": 2
+            },
+            {
+                "symbol": "d",
+                "order": 3
+            },
+            {
+                "symbol": "L 1",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63 MM",
+            "63",
+            "50",
+            "50 MM",
+            "90",
+            "25",
+            "110"
+        ]
+    },
+    {
+        "code": "REPAIR-SOCKET",
+        "name": "REPAIR SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D 1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "L 1",
+                "order": 4
+            },
+            {
+                "symbol": "L2",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "CLAMP-SADDLE-MALEABLE",
+        "name": "CLAMP SADDLE MALEABLE",
+        "symbols": [
+            {
+                "symbol": "A",
+                "order": 1
+            },
+            {
+                "symbol": "B",
+                "order": 2
+            },
+            {
+                "symbol": "D",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "TS-BEND-90",
+        "name": "TS BEND 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63",
+            "160",
+            "90",
+            "110",
+            "50",
+            "32",
+            "6\"",
+            "4\"",
+            "3\"",
+            "2 1\/2\"",
+            "2\""
+        ]
+    },
+    {
+        "code": "TS-BEND-45",
+        "name": "TS BEND 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 MM",
+            "50 MM",
+            "63 MM",
+            "160",
+            "63",
+            "2\"",
+            "4\"",
+            "6\""
+        ]
+    },
+    {
+        "code": "TS-BEND-22-5",
+        "name": "TS BEND 22,5",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 MM",
+            "200",
+            "160",
+            "63",
+            "110"
+        ]
+    },
+    {
+        "code": "TS-BEND-11-25",
+        "name": "TS BEND 11,25",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            },
+            {
+                "symbol": "R",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "160 MM"
+        ]
+    },
+    {
+        "code": "TS-SOCKET",
+        "name": "TS SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "Z",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "63",
+            "110",
+            "160 X 6\"",
+            "110 X 4\"",
+            "2\" X 63MM",
+            "50 MM",
+            "63 MM",
+            "3 X 90 MM",
+            "90 MM",
+            "110 MM",
+            "160 MM",
+            "200 MM"
+        ]
+    },
+    {
+        "code": "TS-REDUCER",
+        "name": "TS REDUCER",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "75 X 63",
+            "250 X 200",
+            "200 X 160",
+            "110 X 90",
+            "90 X 63",
+            "25 X 20",
+            "63 X 32",
+            "50 X 32",
+            "110 X 63",
+            "63 X 50",
+            "2½\" X 1 \""
+        ]
+    },
+    {
+        "code": "FLANGE-SOCKET",
+        "name": "FLANGE SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d x n",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            }
+        ],
+        "sizes": [
+            "8\"",
+            "63",
+            "90",
+            "50",
+            "110",
+            "63 MM",
+            "90 MM",
+            "160 MM",
+            "50 MM",
+            "315 MM",
+            "250",
+            "160"
+        ]
+    },
+    {
+        "code": "FLANGE-SOCKET-CI",
+        "name": "FLANGE SOCKET CI",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d x n",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "TS-CAP",
+        "name": "TS CAP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "t",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "63",
+            "90",
+            "110",
+            "160",
+            "200 MM",
+            "50 MM",
+            "90 MM",
+            "63 MM",
+            "110 MM",
+            "50",
+            "315",
+            "200",
+            "8\""
+        ]
+    },
+    {
+        "code": "TS-FAUCET-SOCKET",
+        "name": "TS FAUCET SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "Z",
+                "order": 3
+            },
+            {
+                "symbol": "L 1",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "20",
+            "63",
+            "50",
+            "90"
+        ]
+    },
+    {
+        "code": "TS-FAUCET-TEE",
+        "name": "TS FAUCET TEE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D 1",
+                "order": 2
+            },
+            {
+                "symbol": "H",
+                "order": 3
+            },
+            {
+                "symbol": "L1",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63 X 32"
+        ]
+    },
+    {
+        "code": "TS-ELBOW-90",
+        "name": "TS ELBOW 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D 1",
+                "order": 2
+            },
+            {
+                "symbol": "L 1",
+                "order": 3
+            },
+            {
+                "symbol": "L",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "20",
+            "63",
+            "90",
+            "200",
+            "110",
+            "160",
+            "50",
+            "63 MM",
+            "90 MM",
+            "25",
+            "60"
+        ]
+    },
+    {
+        "code": "TS-ELBOW-45",
+        "name": "TS ELBOW 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "TS-TEE",
+        "name": "TS TEE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "63 X 50",
+            "63 X 63",
+            "110 X 63",
+            "90 X 90",
+            "110 X 110",
+            "110 X 90",
+            "90 X 63",
+            "32 X 25",
+            "160 X 90",
+            "160 X 110",
+            "50 X 50",
+            "32 X 20",
+            "20 X 20",
+            "63 X 32",
+            "50 X 32",
+            "90 X 50",
+            "90",
+            "2½\" X 1 \"",
+            "50",
+            "200",
+            "63",
+            "90 X 32",
+            "110"
+        ]
+    },
+    {
+        "code": "DV-ELBOW-90-LONG",
+        "name": "DV ELBOW 90 LONG",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "110 MM"
+        ]
+    },
+    {
+        "code": "DV-ELBOW-90",
+        "name": "DV ELBOW 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "110 MM",
+            "160 MM"
+        ]
+    },
+    {
+        "code": "DV-ELBOW-45",
+        "name": "DV ELBOW 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "160 MM",
+            "110 MM"
+        ]
+    },
+    {
+        "code": "DV-TY-90",
+        "name": "DV TY 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H 1",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 X 110",
+            "90 X 90",
+            "8 X 10"
+        ]
+    },
+    {
+        "code": "DV-TY-45",
+        "name": "DV TY 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H 1",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "DV-LONG-TY",
+        "name": "DV LONG TY",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "200 X 160"
+        ]
+    },
+    {
+        "code": "DV-TEE-CROSS",
+        "name": "DV TEE CROSS",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H 1",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "DV-SOCKET",
+        "name": "DV SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "Z",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-ELBOW-45",
+        "name": "BELL ELBOW 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L1",
+                "order": 3
+            },
+            {
+                "symbol": "L2",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "315 MM"
+        ]
+    },
+    {
+        "code": "ALL-BELL-Y",
+        "name": "ALL BELL Y",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "T1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "160 MM",
+            "400 X 160",
+            "315 X 160",
+            "400 X 400",
+            "400 X 315",
+            "400 X 110",
+            "315 X 315",
+            "315 X 110"
+        ]
+    },
+    {
+        "code": "ALL-BELL-TY-D",
+        "name": "ALL BELL TY D",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "t",
+                "order": 6
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "TEE-PE",
+        "name": "TEE PE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "T1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "315X315",
+            "90 X 90",
+            "160 X 160",
+            "200 X 200",
+            "200 X 90",
+            "160 X 90",
+            "110 X 63",
+            "110 X 110",
+            "200 X 110",
+            "110  X 110",
+            "200 X 160",
+            "160 X 63",
+            "160 X 110",
+            "315 X 250",
+            "110 X 90",
+            "315 X 110",
+            "90 X 63",
+            "355 X 355"
+        ]
+    },
+    {
+        "code": "BELL-LONG",
+        "name": "BELL LONG",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "t1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "160 MM"
+        ]
+    },
+    {
+        "code": "DRESSER-JOIN",
+        "name": "DRESSER JOIN",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "D2",
+                "order": 3
+            },
+            {
+                "symbol": "C",
+                "order": 4
+            },
+            {
+                "symbol": "d",
+                "order": 5
+            },
+            {
+                "symbol": "dxn",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            },
+            {
+                "symbol": "t1",
+                "order": 8
+            },
+            {
+                "symbol": "L",
+                "order": 9
+            }
+        ],
+        "sizes": [
+            "200 MM",
+            "250 MM",
+            "315 MM",
+            "355 MM",
+            "110 MM",
+            "160",
+            "63",
+            "200",
+            "315",
+            "400 MM",
+            "6\"",
+            "110",
+            "10\"",
+            "12\""
+        ]
+    },
+    {
+        "code": "BEND-HDPE-90",
+        "name": "BEND HDPE 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L1",
+                "order": 2
+            },
+            {
+                "symbol": "L2",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "315",
+            "63",
+            "110",
+            "200"
+        ]
+    },
+    {
+        "code": "BEND-HDPE-22-5",
+        "name": "BEND HDPE 22,5",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L1",
+                "order": 2
+            },
+            {
+                "symbol": "L2",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "400 MM",
+            "500 MM",
+            "110 MM",
+            "200 MM"
+        ]
+    },
+    {
+        "code": "BEND-HDPE-45",
+        "name": "BEND HDPE 45",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L1",
+                "order": 2
+            },
+            {
+                "symbol": "L2",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "315",
+            "200 MM"
+        ]
+    },
+    {
+        "code": "BEND-HDPE-11-25",
+        "name": "BEND HDPE 11,25",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H 1",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "CROSS-TEE",
+        "name": "CROSS TEE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L1",
+                "order": 2
+            },
+            {
+                "symbol": "L2",
+                "order": 3
+            },
+            {
+                "symbol": "L",
+                "order": 4
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "DV-REDUCER-SOCKET",
+        "name": "DV REDUCER SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "t",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "110 X 90"
+        ]
+    },
+    {
+        "code": "DV-CAP",
+        "name": "DV CAP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "t",
+                "order": 3
+            }
+        ],
+        "sizes": [
+            "110 MM",
+            "160 MM",
+            "200 MM",
+            "90 MM"
+        ]
+    },
+    {
+        "code": "SOCKET-SPIGOT",
+        "name": "SOCKET SPIGOT",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-Y",
+        "name": "BELL Y",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            },
+            {
+                "symbol": "t1",
+                "order": 6
+            },
+            {
+                "symbol": "t2",
+                "order": 7
+            }
+        ],
+        "sizes": [
+            "200 X 160",
+            "200 X 200"
+        ]
+    },
+    {
+        "code": "TY-D",
+        "name": "TY D",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "H",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 MM",
+            "12 X 18",
+            "10 X 8",
+            "12 X 8"
+        ]
+    },
+    {
+        "code": "BELL-LONG-TY",
+        "name": "BELL LONG TY",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            },
+            {
+                "symbol": "t1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "160 X110",
+            "160 X 110"
+        ]
+    },
+    {
+        "code": "FAUCET-ELBOW",
+        "name": "FAUCET ELBOW",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "Z",
+                "order": 3
+            },
+            {
+                "symbol": "L1",
+                "order": 4
+            },
+            {
+                "symbol": "L",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "20"
+        ]
+    },
+    {
+        "code": "CLEAN-OUT-CAP",
+        "name": "CLEAN OUT CAP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "110 MM"
+        ]
+    },
+    {
+        "code": "BELL-REDUCER-SOCKET",
+        "name": "BELL REDUCER SOCKET",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "Z",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            }
+        ],
+        "sizes": []
+    },
+    {
+        "code": "BELL-ELBOW-DV-90",
+        "name": "BELL ELBOW DV 90",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "Z",
+                "order": 2
+            },
+            {
+                "symbol": "L1",
+                "order": 3
+            },
+            {
+                "symbol": "L2",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "400 MM"
+        ]
+    },
+    {
+        "code": "ALL-BELL-TEE-FRP",
+        "name": "ALL BELL TEE FRP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "T1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "200 X 160",
+            "200 X 110",
+            "200 X 63",
+            "355 X 90",
+            "200 X 200"
+        ]
+    },
+    {
+        "code": "LTY",
+        "name": "LTY",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "Z",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "200 X 160",
+            "10 X 4"
+        ]
+    },
+    {
+        "code": "BEND-ALL-FLANGE-HDPE",
+        "name": "BEND ALL FLANGE HDPE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "L1",
+                "order": 4
+            },
+            {
+                "symbol": "DF",
+                "order": 5
+            },
+            {
+                "symbol": "CF",
+                "order": 6
+            },
+            {
+                "symbol": "DXN",
+                "order": 7
+            },
+            {
+                "symbol": "T",
+                "order": 8
+            },
+            {
+                "symbol": "T1",
+                "order": 9
+            }
+        ],
+        "sizes": [
+            "200 MM"
+        ]
+    },
+    {
+        "code": "TS-TEE-FRP",
+        "name": "TS TEE FRP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "T1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "200 X 160",
+            "200 X 110",
+            "200X 160",
+            "200 X 200",
+            "250 X 250"
+        ]
+    },
+    {
+        "code": "BELL-TEE-BELL-BRANCH-FRP",
+        "name": "BELL TEE BELL BRANCH FRP",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "T1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "200 X 110",
+            "250 X 90",
+            "250 X 200"
+        ]
+    },
+    {
+        "code": "DOUBLE-FAUCET-ELBOW",
+        "name": "DOUBLE FAUCET ELBOW",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "L1",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "2\"",
+            "1\""
+        ]
+    },
+    {
+        "code": "DOUBLE-NIPLE-2",
+        "name": "DOUBLE NIPLE (2)",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "D1",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "L1",
+                "order": 4
+            }
+        ],
+        "sizes": [
+            "1 X 8",
+            "1 X 15"
+        ]
+    },
+    {
+        "code": "SADLE-BELL-BRANCH",
+        "name": "SADLE BELL BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L1",
+                "order": 2
+            },
+            {
+                "symbol": "L2",
+                "order": 3
+            },
+            {
+                "symbol": "T",
+                "order": 4
+            },
+            {
+                "symbol": "T1",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "8 X 6",
+            "8 X 8"
+        ]
+    },
+    {
+        "code": "Y-45-PE",
+        "name": "Y 45 PE",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "T",
+                "order": 5
+            },
+            {
+                "symbol": "T1",
+                "order": 6
+            }
+        ],
+        "sizes": [
+            "315 X 315",
+            "110 X 90"
+        ]
+    },
+    {
+        "code": "BELL-TEE-FEMALE-THREAD",
+        "name": "BELL TEE FEMALE THREAD",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "H",
+                "order": 3
+            },
+            {
+                "symbol": "L",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "4\" X 2\"",
+            "6\" X 2\""
+        ]
+    },
+    {
+        "code": "ALL-SPIGOT-TEE-FL-BRANCH",
+        "name": "ALL SPIGOT TEE FL BRANCH",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "L",
+                "order": 2
+            },
+            {
+                "symbol": "CF",
+                "order": 3
+            },
+            {
+                "symbol": "DF",
+                "order": 4
+            },
+            {
+                "symbol": "d X n",
+                "order": 5
+            },
+            {
+                "symbol": "T",
+                "order": 6
+            },
+            {
+                "symbol": "t",
+                "order": 7
+            },
+            {
+                "symbol": "H",
+                "order": 8
+            }
+        ],
+        "sizes": [
+            "315 X 63",
+            "200 X 63"
+        ]
+    },
+    {
+        "code": "REDUCER-BHUSING",
+        "name": "REDUCER BHUSING",
+        "symbols": [
+            {
+                "symbol": "D",
+                "order": 1
+            },
+            {
+                "symbol": "d",
+                "order": 2
+            },
+            {
+                "symbol": "L",
+                "order": 3
+            },
+            {
+                "symbol": "H",
+                "order": 4
+            },
+            {
+                "symbol": "t",
+                "order": 5
+            }
+        ],
+        "sizes": [
+            "90 X 40",
+            "90 X 20",
+            "110 X 20"
+        ]
+    }
+]

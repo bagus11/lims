@@ -78,7 +78,7 @@
                                 <div class="card-header" style="background: #C96868 !important; color: white;">
                                     <b style="font-size:12px"><i class="fa-solid fa-receipt mr-1"></i> TRANSACTION INFORMATION</b>
                                 </div>
-                                <div class="card-body p-3" id="detailSummaryContainer" style="font-size: 13px;">
+                                <div class="card-body p-3" id="detailSummaryContainer" style="font-size: 11px;">
                                     <div class="text-center text-muted small py-2">Loading...</div>
                                 </div>
                             </div>
@@ -94,7 +94,7 @@
                                     </b>
                                     <span id="certificate_attachment_action"></span>
                                 </div>
-                                <div class="card-body p-3" id="certificate_attachment_list" style="font-size: 13px;">
+                                <div class="card-body p-3" id="certificate_attachment_list" style="font-size: 11px;">
                                     <div class="text-center text-muted small py-2">Loading...</div>
                                 </div>
                             </div>
@@ -143,7 +143,7 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body p-3" id="infoModalBody" style="font-size: 13px;">
+                <div class="modal-body p-3" id="infoModalBody" style="font-size: 11px;">
                     <div class="text-center text-muted small py-4">Loading...</div>
                 </div>
                 <div class="modal-footer justify-content-end">

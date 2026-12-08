@@ -135,6 +135,22 @@ Route::group(['middleware' => 'auth'], function () {
 			Route::get('/getLaboratoryMethodParameters', 'App\Http\Controllers\Master\LaboratoryController@getLaboratoryMethodParameters')->name('getLaboratoryMethodParameters');
 			Route::post('/saveLaboratoryMethodParameters', 'App\Http\Controllers\Master\LaboratoryController@saveLaboratoryMethodParameters')->name('saveLaboratoryMethodParameters');
 			// Master Laboratory
+
+			// Master Fitting
+			Route::get('/master_fitting', 'App\Http\Controllers\Master\FittingController@index')->name('master_fitting');
+			Route::get('/getFittings', 'App\Http\Controllers\Master\FittingController@getFittings')->name('getFittings');
+			Route::get('/getFittingDetail', 'App\Http\Controllers\Master\FittingController@getFittingDetail')->name('getFittingDetail');
+			Route::post('/saveFitting', 'App\Http\Controllers\Master\FittingController@saveFitting')->name('saveFitting');
+			Route::post('/saveFittingSymbol', 'App\Http\Controllers\Master\FittingController@saveFittingSymbol')->name('saveFittingSymbol');
+			Route::post('/saveFittingSize', 'App\Http\Controllers\Master\FittingController@saveFittingSize')->name('saveFittingSize');
+			Route::post('/saveFittingSpecs', 'App\Http\Controllers\Master\FittingController@saveFittingSpecs')->name('saveFittingSpecs');
+			Route::post('/deleteFittingRecord', 'App\Http\Controllers\Master\FittingController@deleteFittingRecord')->name('deleteFittingRecord');
+			Route::get('/getFittingLogs', 'App\Http\Controllers\Master\FittingController@getFittingLogs')->name('getFittingLogs');
+			Route::post('/previewFittingSpecImport', 'App\Http\Controllers\Master\FittingController@previewFittingSpecImport')->name('previewFittingSpecImport');
+			Route::post('/importFittingSpec', 'App\Http\Controllers\Master\FittingController@importFittingSpec')->name('importFittingSpec');
+			Route::get('/downloadFittingSpecTemplate', 'App\Http\Controllers\Master\FittingController@downloadFittingSpecTemplate')->name('downloadFittingSpecTemplate');
+			Route::get('/downloadFittingSpecTemplateCsv', 'App\Http\Controllers\Master\FittingController@downloadFittingSpecTemplateCsv')->name('downloadFittingSpecTemplateCsv');
+			// Master Fitting
 	// Master
 
 	// Transaction

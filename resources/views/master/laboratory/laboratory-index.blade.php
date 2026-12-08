@@ -52,12 +52,25 @@
         .laboratory-config-row.is-disabled .laboratory-config-grid { display: none; }
         .laboratory-config-row.is-disabled { padding: .65rem 1rem; }
         .laboratory-config-row.is-disabled .laboratory-config-head { margin-bottom: 0; }
+        /* label mengikuti skala halaman Inspection Goods/Material: 11px/300 */
         .laboratory-config-grid p,
         .laboratory-config-toolbar p {
-            font-size: 10px !important;
-            font-weight: 700;
-            color: #475569;
+            font-size: 11px !important;
+            font-weight: 300;
+            color: #525f7f;
             margin-bottom: .35rem;
+        }
+        /* nama parameter sempat sebesar judul kartu (14px) sehingga tiap kartu
+           terbaca seperti heading; disamakan dengan judul bagian dalam kartu */
+        /* argon memasang .custom-checkbox .custom-control-input ~ .custom-control-label
+           (kekhususan 0,3,0), jadi selektornya ditandingi, bukan dipaksa !important */
+        .laboratory-config-head .custom-checkbox .custom-control-input ~ .custom-control-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #32325d;
+        }
+        .laboratory-config-head small {
+            font-size: 10px;
         }
         /* the method list lives in a narrow column; let it wrap instead of
            growing its own horizontal scrollbar */
@@ -72,7 +85,7 @@
         }
         .laboratory-empty {
             color: #64748b;
-            font-size: 12px;
+            font-size: 11px;
             padding: 2rem;
             text-align: center;
         }
@@ -200,7 +213,7 @@
                             <div class="row">
                                 <div class="col-lg-3 mb-3 mb-lg-0">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
-                                        <strong style="font-size:12px">Configured Methods</strong>
+                                        <strong style="font-size:12px; color:#32325d">Configured Methods</strong>
                                         <span class="badge badge-light" id="configured_method_count">0</span>
                                     </div>
                                     <div class="table-responsive">
@@ -220,7 +233,7 @@
                                 <div class="col-lg-9">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <div>
-                                            <strong style="font-size:12px" id="parameter_configuration_title">Parameter Configuration</strong>
+                                            <strong style="font-size:12px; color:#32325d" id="parameter_configuration_title">Parameter Configuration</strong>
                                             <p class="mb-0 text-muted" id="parameter_configuration_hint">Choose a configured method.</p>
                                         </div>
                                         <button type="button" id="btn_save_method_parameters" class="btn btn-sm btn-success" disabled>
