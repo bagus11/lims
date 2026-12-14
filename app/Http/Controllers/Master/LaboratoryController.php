@@ -82,6 +82,41 @@ class LaboratoryController extends Controller
         return ResponseFormatter::success($post, 'Laboratory test method successfully updated');
     }
 
+    /**
+     * Hapus test method. Terbatas role Admin & Super Admin (bukan sekadar
+     * pemegang view-master_laboratory seperti tombol tambah/ubah).
+     *
+     * laboratory_product_methods.test_method_id memakai onDelete('restrict'),
+     * jadi method yang masih dipakai produk HARUS ditolak di sini — kalau
+     * tidak, MySQL yang menolak dan user cuma melihat 500.
+     */
+    function deleteLaboratoryTestMethod(Request $request)
+    {
+        if (!auth()->user()->isAdministrator()) {
+            abort(403, 'Hanya Admin & Super Admin yang boleh menghapus test method');
+        }
+
+        $request->validate(['id' => 'required|integer']);
+        $method = LaboratoryTestMethod::findOrFail($request->id);
+
+        $used = LaboratoryProductMethod::where('test_method_id', $method->id)->count();
+        if ($used > 0) {
+            throw ValidationException::withMessages([
+                'id' => ['Test method ini masih dipakai ' . $used . ' konfigurasi produk. '
+                    . 'Lepas dulu dari produknya di tab Product Configuration, atau nonaktifkan saja.'],
+            ]);
+        }
+
+        DB::transaction(function () use ($method) {
+            $method->delete();
+        });
+
+        return ResponseFormatter::success(
+            ['id' => $method->id, 'code' => $method->code],
+            'Laboratory test method successfully deleted'
+        );
+    }
+
     function getLaboratoryTestParameters()
     {
         return response()->json([

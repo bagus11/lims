@@ -87,6 +87,18 @@ class User extends Authenticatable
     }
 
     /**
+     * Gate khusus tindakan merusak (hapus master) — HANYA role Admin &
+     * Super Admin, bukan pemegang permission view-* seperti canManageModule().
+     * Nama role di produksi: "Super Admin", "Admin", "User".
+     */
+    public function isAdministrator(): bool
+    {
+        return $this->roles->pluck('name')->contains(function ($role) {
+            return stripos($role, 'admin') !== false;
+        });
+    }
+
+    /**
      * The attributes that should be cast.
      *
      * @var array<string, string>
