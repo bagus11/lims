@@ -136,6 +136,9 @@
                             </div>
                         </div>
                         <div class="card-body p-0">
+                            {{-- tombol hapus hanya untuk role Admin & Super Admin; server tetap
+                                 memeriksa sendiri di deleteLaboratoryTestMethod --}}
+                            <input type="hidden" id="laboratory_can_delete_method" value="{{ auth()->user()->isAdministrator() ? 1 : 0 }}">
                             <table class="datatable-stepper" id="laboratory_method_table" style="width:100%">
                                 <thead class="thead-light">
                                     <tr>

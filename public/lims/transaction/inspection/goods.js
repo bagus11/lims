@@ -921,7 +921,7 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
             }
         } else if (type == 2) {
             if (fittingMode) {
-                toastr['info']('Report Excel untuk fitting belum tersedia, gunakan PDF.')
+                window.open(`exportInspectionGoodFittingExcel/${detail_code}`, '_blank');
                 return
             }
             window.open((betsMode ? `exportInspectionGoodBetsExcel/${detail_code}` : `exportInspectionGoodProgressExcel/${detail_code}`), '_blank');

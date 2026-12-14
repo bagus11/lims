@@ -14,7 +14,29 @@ class DashboardComposer
      */
     public function compose(View $view)
     {
-        $view->with('charts', $this->chartData(auth()->id()));
+        $charts = $this->chartData(auth()->id());
+
+        $view->with('charts', $charts);
+        $view->with('summary', $this->summary($charts, auth()->id()));
+    }
+
+    /**
+     * Tiga angka di kepala dashboard. Dua di antaranya diturunkan dari data
+     * chart yang sudah dihitung (tanpa query tambahan); hanya antrean approval
+     * yang perlu query sendiri.
+     */
+    private function summary(array $charts, $userId): array
+    {
+        $trend = $charts['trend']['data'] ?? [];
+
+        return [
+            'pending' => $userId
+                ? (int) DB::table('approval_histories')->where('user_id', $userId)->where('status', 0)->count()
+                : 0,
+            // bucket terakhir = bulan berjalan
+            'month' => (int) (end($trend) ?: 0),
+            'total' => (int) array_sum(array_column($charts['modules'] ?? [], 'value')),
+        ];
     }
 
     /**

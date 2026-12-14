@@ -3,378 +3,231 @@
 @section('content')
     @include('layouts.headers.cards')
     <style>
-        .qc-dashboard {
-            margin-top: 1.75rem;
+        /* Dashboard = lembar kendali shift: antrean yang harus dikerjakan jadi
+           isi utama halaman, angka dibaca seperti pembacaan alat. Tidak ada
+           permukaan dekoratif dan tidak ada kalimat yang menjelaskan UI. */
+        :root {
+            --qc-ink: #0f1d26;
+            --qc-muted: #5c6b73;
+            --qc-rule: #e3e8e9;
+            --qc-teal: #179bae;
+            --qc-amber: #b45309;
+            --qc-flag: #c0392b;
         }
-        .qc-panel {
-            border: 1px solid rgba(23, 155, 174, .10);
-            box-shadow: 0 18px 42px rgba(15, 23, 42, .06);
+        /* angka & kode transaksi pakai mono bertabular: seluruh produk ini
+           berisi hasil ukur dan dokumen berkode, persis kegunaan mono */
+        .qc-mono {
+            font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+            font-variant-numeric: tabular-nums;
         }
-        .qc-hero {
-            position: relative;
-            overflow: hidden;
-            border-radius: 24px;
-            padding: 2rem;
-            min-height: 100%;
-            background: linear-gradient(135deg, #0f766e 0%, #179bae 45%, #1e3a8a 100%);
-            color: #fff;
-        }
-        .qc-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at top right, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 30%),
-                radial-gradient(circle at bottom left, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 35%);
-        }
-        .qc-hero > * {
-            position: relative;
-            z-index: 1;
-        }
-        .qc-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            border-radius: 999px;
-            padding: .35rem .75rem;
-            background: rgba(255, 255, 255, .14);
+        .qc-label {
             font-size: 10px;
             font-weight: 700;
-            letter-spacing: .08em;
+            letter-spacing: .09em;
             text-transform: uppercase;
+            color: var(--qc-muted);
+            margin: 0;
         }
-        .qc-hero__title {
-            font-size: 28px;
-            font-weight: 800;
-            line-height: 1.2;
-            margin: 1rem 0 .65rem;
-        }
-        .qc-hero__desc {
-            max-width: 620px;
-            font-size: 12px;
-            color: rgba(255, 255, 255, .84);
-            line-height: 1.75;
-            margin-bottom: 1.5rem;
-        }
-        .qc-hero__stats {
+
+        .qc-dash { margin-top: 1.5rem; }
+
+        /* --- strip angka --- */
+        .qc-readout {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: .85rem;
-        }
-        .qc-hero__stat {
-            padding: 1rem;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, .12);
-            border: 1px solid rgba(255, 255, 255, .14);
-        }
-        .qc-hero__stat-label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: rgba(255, 255, 255, .72);
-            margin-bottom: .45rem;
-        }
-        .qc-hero__stat-value {
-            font-size: 21px;
-            font-weight: 800;
-            line-height: 1;
-        }
-        .qc-hero__stat-note {
-            margin-top: .35rem;
-            font-size: 10px;
-            color: rgba(255, 255, 255, .72);
-        }
-        .qc-mini-card {
-            border-radius: 24px;
-            padding: 1.4rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             background: #fff;
-            height: 100%;
+            border: 1px solid var(--qc-rule);
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(15, 29, 38, .08);
+            overflow: hidden;
         }
-        .qc-mini-card__header {
+        .qc-readout__cell {
+            padding: 1.1rem 1.35rem;
+            border-left: 1px solid var(--qc-rule);
+            min-width: 0;
+        }
+        .qc-readout__cell:first-child { border-left: 0; }
+        .qc-readout__value {
+            display: block;
+            margin-top: .3rem;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--qc-ink);
+        }
+        .qc-readout__value--flag { color: var(--qc-flag); }
+        .qc-readout__stamp {
+            grid-column: 1 / -1;
             display: flex;
-            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: .5rem 1rem;
+            justify-content: space-between;
+            padding: .5rem 1.35rem;
+            border-top: 1px solid var(--qc-rule);
+            background: #fbfcfc;
+            font-size: 10px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--qc-muted);
+        }
+
+        /* --- panel --- */
+        .qc-panel {
+            background: #fff;
+            border: 1px solid var(--qc-rule);
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(15, 29, 38, .06);
+        }
+        .qc-panel__head {
+            display: flex;
+            align-items: baseline;
             justify-content: space-between;
             gap: 1rem;
-            margin-bottom: 1rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--qc-rule);
         }
-        .qc-mini-card__title {
+        .qc-panel__title {
             margin: 0;
-            color: #0f172a;
-            font-size: 16px;
-            font-weight: 800;
-        }
-        .qc-mini-card__subtitle {
-            margin: .3rem 0 0;
-            color: #64748b;
-            font-size: 11px;
-            line-height: 1.5;
-        }
-        .qc-chip {
-            display: inline-flex;
-            align-items: center;
-            border-radius: 999px;
-            padding: .3rem .65rem;
-            font-size: 10px;
-            font-weight: 700;
-            background: rgba(23, 155, 174, .10);
-            color: #0f766e;
-            white-space: nowrap;
-        }
-        .qc-progress-list,
-        .qc-activity-list {
-            display: grid;
-            gap: .9rem;
-        }
-        .qc-progress-item,
-        .qc-activity-item {
-            border-radius: 18px;
-            padding: 1rem;
-            background: #f8fbfd;
-            border: 1px solid rgba(148, 163, 184, .16);
-        }
-        .qc-progress-top,
-        .qc-activity-top {
-            display: flex;
-            justify-content: space-between;
-            gap: .75rem;
-        }
-        .qc-progress-name,
-        .qc-activity-name {
             font-size: 13px;
             font-weight: 700;
-            color: #0f172a;
+            color: var(--qc-ink);
+        }
+        .qc-panel__body { padding: .5rem 0; }
+
+        /* --- antrean approval --- */
+        #apporval_container {
+            list-style: none;
             margin: 0;
+            padding: 0;
+            max-height: 29rem;
+            overflow-y: auto;
+            /* garis umur baris terakhir menonjol 1px; tanpa ini scrollbar
+               muncul walau antreannya pendek */
+            padding-bottom: 2px;
         }
-        .qc-progress-meta,
-        .qc-activity-meta {
-            font-size: 10px;
-            color: #64748b;
-            margin-top: .2rem;
+        .qc-queue__row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 2.6rem minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: .9rem;
+            padding: .75rem 1.25rem;
+            border-bottom: 1px solid var(--qc-rule);
         }
-        .qc-progress-bar {
-            margin-top: .85rem;
-            height: 8px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, .18);
+        #apporval_container li:last-child .qc-queue__row { border-bottom: 0; }
+        .qc-queue__tag {
+            display: inline-block;
+            padding: .18rem 0;
+            width: 2.6rem;
+            text-align: center;
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            color: var(--qc-muted);
+        }
+        .qc-queue__code {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--qc-ink);
             overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
-        .qc-progress-bar span {
+        .qc-queue__age {
+            font-size: 11px;
+            color: var(--qc-muted);
+            white-space: nowrap;
+        }
+        .qc-queue__age--warn { color: var(--qc-amber); font-weight: 600; }
+        .qc-queue__age--late { color: var(--qc-flag); font-weight: 700; }
+        /* Garis pemisah antar baris SEKALIGUS jadi ukuran umur: makin lama
+           menunggu makin panjang terisi dan makin merah. Jadi tidak ada hiasan
+           tambahan — rule yang memang sudah ada yang membawa informasinya. */
+        .qc-queue__meter {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+        }
+        .qc-queue__meter span {
             display: block;
             height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #14b8a6, #179bae);
+            background: var(--qc-teal);
         }
-        .qc-status {
-            display: inline-flex;
-            align-items: center;
-            gap: .35rem;
-            border-radius: 999px;
-            padding: .32rem .65rem;
-            font-size: 10px;
-            font-weight: 700;
-        }
-        .qc-status--ok {
-            background: rgba(34, 197, 94, .12);
-            color: #15803d;
-        }
-        .qc-status--warn {
-            background: rgba(245, 158, 11, .12);
-            color: #b45309;
-        }
-        .qc-status--info {
-            background: rgba(37, 99, 235, .10);
-            color: #1d4ed8;
-        }
-        .qc-section-title {
-            font-size: 18px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 1rem;
-        }
-        .qc-table-wrap {
-            overflow-x: auto;
-            border-radius: 22px;
-            background: #fff;
-            padding: 1rem;
-        }
-        .qc-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 .75rem;
-        }
-        .qc-table thead th {
-            border: 0;
-            font-size: 10px;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: #64748b;
-            padding: 0 .9rem;
-        }
-        .qc-table tbody tr {
-            box-shadow: 0 8px 22px rgba(15, 23, 42, .04);
-        }
-        .qc-table tbody td {
-            background: #fff;
-            padding: .95rem .9rem;
-            font-size: 11px !important;
-            color: #0f172a;
-            vertical-align: middle;
-            border-top: 1px solid rgba(148, 163, 184, .16);
-            border-bottom: 1px solid rgba(148, 163, 184, .16);
-        }
-        .qc-table tbody td:first-child {
-            border-left: 1px solid rgba(148, 163, 184, .16);
-            border-top-left-radius: 14px;
-            border-bottom-left-radius: 14px;
-        }
-        .qc-table tbody td:last-child {
-            border-right: 1px solid rgba(148, 163, 184, .16);
-            border-top-right-radius: 14px;
-            border-bottom-right-radius: 14px;
-        }
-        .qc-tag {
-            display: inline-flex;
-            align-items: center;
-            border-radius: 999px;
-            padding: .28rem .6rem;
-            font-size: 10px;
-            font-weight: 700;
-            background: #ecfeff;
-            color: #0f766e;
-        }
-        #apporval_container {
-            display: grid;
-            gap: .85rem;
-            padding: 0;
-            margin: 0;
-        }
-        #apporval_container .list-group-item {
-            margin: 0 !important;
-            padding: 1rem !important;
-            max-height: none !important;
-            border-radius: 18px;
-            border: 1px solid rgba(148, 163, 184, .16);
-            background: #f8fbfd;
-        }
-        #apporval_container label {
-            display: block;
-            margin-bottom: .25rem;
-            font-size: 12px !important;
-            font-weight: 800 !important;
-            color: #0f172a;
-        }
-        #apporval_container p {
-            margin: 0;
-            color: #64748b;
-            font-size: 10px !important;
-            line-height: 1.55;
-        }
-        #apporval_container .btn {
-            min-width: 34px;
-            min-height: 34px;
-            padding: 0;
+        .qc-queue__meter span.is-warn { background: var(--qc-amber); }
+        .qc-queue__meter span.is-late { background: var(--qc-flag); }
+        .qc-queue__open {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px;
-            box-shadow: 0 10px 18px rgba(23, 155, 174, .16);
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid var(--qc-rule);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--qc-teal);
         }
-        #apporval_container .btn-info {
-            background: linear-gradient(135deg, #179bae, #1e88c9);
-            border-color: transparent;
+        .qc-queue__open:hover { background: var(--qc-teal); border-color: var(--qc-teal); color: #fff; }
+        .qc-queue__open:focus-visible { outline: 2px solid var(--qc-teal); outline-offset: 2px; }
+        .qc-empty {
+            padding: 2.5rem 1.25rem;
+            text-align: center;
+            font-size: 12px;
+            color: var(--qc-muted);
         }
-        .qc-lab-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-        .qc-lab-box {
-            border-radius: 18px;
-            padding: 1.1rem;
-            background: linear-gradient(180deg, #f8fbfd 0%, #ffffff 100%);
-            border: 1px solid rgba(148, 163, 184, .16);
-        }
-        .qc-lab-box h6 {
-            margin: 0 0 .35rem;
-            color: #0f172a;
-            font-size: 13px;
-            font-weight: 700;
-        }
-        .qc-lab-box p {
-            margin: 0;
-            color: #64748b;
-            font-size: 11px !important;
-        }
-        @media (max-width: 1199.98px) {
-            .qc-hero__stats {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-        @media (max-width: 991.98px) {
-            .qc-dashboard {
-                margin-top: 1rem;
-            }
-        }
+
+        .qc-chart { position: relative; height: 230px; padding: .35rem 1rem 1rem; }
+
         @media (max-width: 767.98px) {
-            .qc-hero {
-                padding: 1.35rem;
-            }
-            .qc-hero__title {
-                font-size: 22px;
-            }
-            .qc-hero__stats,
-            .qc-lab-grid {
-                grid-template-columns: 1fr;
-            }
-            .qc-mini-card {
-                padding: 1rem;
-            }
-            .qc-table-wrap {
-                padding: .75rem;
-            }
+            .qc-dash { margin-top: 1rem; }
+            .qc-readout { grid-template-columns: 1fr; }
+            .qc-readout__cell { border-left: 0; border-top: 1px solid var(--qc-rule); }
+            .qc-readout__cell:first-child { border-top: 0; }
+            .qc-queue__row { grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: .6rem; }
+            .qc-queue__age { grid-column: 2 / 3; font-size: 10px; }
         }
     </style>
 
-    <div class="container-fluid qc-dashboard">
-        <div class="row">
-            <div class="col-xl-8 mb-4">
-                @php
-                    $authUser = auth()->user();
-                    $roleName = $authUser->getRoleNames()->implode(', ') ?: 'Tanpa Role';
-                @endphp
-                <div class="qc-hero shadow">
-                    <span class="qc-eyebrow">
-                        <i class="ni ni-atom"></i>
-                        Dashboard QC Lab
-                    </span>
-                    <h1 class="qc-hero__title">Halo, {{ $authUser->name }}</h1>
-                    <p class="qc-hero__desc">
-                        Anda masuk sebagai <strong>{{ $roleName }}</strong>. Berikut ringkasan transaksi
-                        dan approval sesuai hak akses Anda.
-                    </p>
-                    <span class="qc-eyebrow">
-                        <i class="ni ni-badge"></i>
-                        {{ $roleName }}
-                    </span>
-                </div>
+    <div class="container-fluid qc-dash">
+        <div class="qc-readout mb-4">
+            <div class="qc-readout__cell">
+                <p class="qc-label">Perlu persetujuan</p>
+                <span class="qc-mono qc-readout__value {{ ($summary['pending'] ?? 0) > 0 ? 'qc-readout__value--flag' : '' }}">{{ $summary['pending'] ?? 0 }}</span>
             </div>
-
-            <div class="col-xl-4 mb-4">
-                <div class="card qc-panel qc-mini-card">
-                    <div class="qc-mini-card__header">
-                        <div>
-                            <p class="qc-mini-card__title">Approval Inbox</p>
-                            {{-- <p class="qc-mini-card__subtitle"></p> --}}
-                        </div>
-                        {{-- <span class="qc-chip">Dynamic</span> --}}
-                    </div>
-
-                    <ul class="list-group list-group-flush list my--3" id="apporval_container"></ul>
-                </div>
+            <div class="qc-readout__cell">
+                <p class="qc-label">Transaksi bulan ini</p>
+                <span class="qc-mono qc-readout__value">{{ $summary['month'] ?? 0 }}</span>
+            </div>
+            <div class="qc-readout__cell">
+                <p class="qc-label">Total tercatat</p>
+                <span class="qc-mono qc-readout__value">{{ $summary['total'] ?? 0 }}</span>
+            </div>
+            <div class="qc-readout__stamp">
+                <span class="qc-mono">{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</span>
+                <span class="qc-mono">{{ auth()->user()->getRoleNames()->implode(' · ') ?: 'Tanpa role' }}</span>
             </div>
         </div>
 
-        @include('dashboard.charts')
+        <div class="row">
+            <div class="col-xl-7 mb-4">
+                <div class="qc-panel">
+                    <div class="qc-panel__head">
+                        <p class="qc-panel__title">Antrean persetujuan Anda</p>
+                    </div>
+                    <div class="qc-panel__body">
+                        <ul id="apporval_container"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-5 mb-4">
+                @include('dashboard.charts')
+            </div>
+        </div>
 
         @include('layouts.footers.auth')
     </div>

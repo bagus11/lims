@@ -55,8 +55,20 @@ abstract class NativeReportExport implements FromArray, WithEvents, WithTitle
     protected function wrap(string $range): void { $this->ops[] = ['wrap', $range]; }
     protected function fill(string $range, string $argb = 'FFEEEEEE'): void { $this->ops[] = ['fill', $range, $argb]; }
     protected function fontSize(string $range, int $size): void { $this->ops[] = ['size', $range, $size]; }
+    protected function fontColor(string $range, string $argb): void { $this->ops[] = ['color', $range, $argb]; }
     protected function rowHeight(int $row, int $height): void { $this->ops[] = ['height', $row, $height]; }
     protected function colWidth(string $col, int $width): void { $this->ops[] = ['width', $col, $width]; }
+
+    /**
+     * Sisipkan gambar pada satu sel. Sengaja memakai Drawing + setPath (berkas
+     * di disk) dan BUKAN MemoryDrawing, supaya tidak bergantung ekstensi GD
+     * yang belum tentu ada di container. Berkasnya harus masih ada saat writer
+     * jalan — pemanggil yang mengurus pembuatan & pembersihannya.
+     */
+    protected function image(string $cell, string $path, int $height): void
+    {
+        $this->ops[] = ['image', $cell, $path, $height];
+    }
 
     /** Baris pasangan label: nilai dua kolom gaya form (B..C dan E..F). */
     protected function kvRow($label1, $value1, $label2 = null, $value2 = null): int
@@ -80,8 +92,18 @@ abstract class NativeReportExport implements FromArray, WithEvents, WithTitle
                         case 'wrap': $sheet->getStyle($op[1])->getAlignment()->setWrapText(true)->setVertical(Alignment::VERTICAL_TOP); break;
                         case 'fill': $sheet->getStyle($op[1])->applyFromArray(['fill' => ['fillType' => 'solid', 'startColor' => ['argb' => $op[2]]]]); break;
                         case 'size': $sheet->getStyle($op[1])->getFont()->setSize($op[2]); break;
+                        case 'color': $sheet->getStyle($op[1])->getFont()->getColor()->setARGB($op[2]); break;
                         case 'height': $sheet->getRowDimension($op[1])->setRowHeight($op[2]); break;
                         case 'width': $sheet->getColumnDimension($op[1])->setWidth($op[2]); break;
+                        case 'image':
+                            if (is_file($op[2])) {
+                                $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
+                                $drawing->setPath($op[2]);
+                                $drawing->setHeight($op[3]);
+                                $drawing->setCoordinates($op[1]);
+                                $drawing->setWorksheet($sheet);
+                            }
+                            break;
                     }
                 }
             },

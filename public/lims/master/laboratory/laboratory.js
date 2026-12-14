@@ -45,7 +45,12 @@ function loadLaboratoryMethods() {
                 { data: 'description', defaultContent: '-', render: function (data) { return escapeLaboratoryHtml(data || '-') } },
                 { data: 'status', className: 'text-center', render: function (data) { return statusLaboratoryBadge(data) } },
                 { data: 'id', className: 'text-center', orderable: false, render: function (data) {
-                    return '<button type="button" class="btn btn-sm btn-warning edit-laboratory-method" data-id="' + data + '" data-toggle="modal" data-target="#laboratoryMethodModal" title="Edit method"><i class="fa-solid fa-pen"></i></button>'
+                    var buttons = '<button type="button" class="btn btn-sm btn-warning edit-laboratory-method" data-id="' + data + '" data-toggle="modal" data-target="#laboratoryMethodModal" title="Edit method"><i class="fa-solid fa-pen"></i></button>'
+                    // hanya Admin & Super Admin; server memeriksa ulang
+                    if ($('#laboratory_can_delete_method').val() === '1') {
+                        buttons += ' <button type="button" class="btn btn-sm btn-outline-danger delete-laboratory-method" data-id="' + data + '" title="Hapus method"><i class="fa-solid fa-trash"></i></button>'
+                    }
+                    return buttons
                 } }
             ]
         })
@@ -97,6 +102,21 @@ $(document).on('click', '.edit-laboratory-method', function () {
     $('#laboratory_method_status').val(String(method.status)).trigger('change')
     $('.laboratory-method-status').show()
     $('#laboratoryMethodModal .text-danger').html('')
+})
+
+$(document).on('click', '.delete-laboratory-method', function () {
+    var id = parseInt($(this).data('id'))
+    var method = laboratoryMethods.find(function (item) { return parseInt(item.id) === id })
+    if (!method) return
+    if (!confirm('Hapus test method "' + method.code + '"? Method yang masih dipakai produk tidak bisa dihapus, cukup dinonaktifkan.')) {
+        return
+    }
+
+    postCallback('deleteLaboratoryTestMethod', { id: id }, function (response) {
+        swal.close()
+        toastr['success'](response.meta.message)
+        loadLaboratoryMethods()
+    })
 })
 
 $('#btn_save_laboratory_method').on('click', function () {

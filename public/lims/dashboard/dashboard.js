@@ -2,27 +2,51 @@ getCallbackNoSwal('getApprovalUser', null, function(response){
    mappingApproval(response.data)
 
 })
+// Tag modul dibaca dari inspection_type — dulu tiap baris mencetak kalimat
+// remark yang sama persis ("Approval for ... Inspection"), jadi tidak
+// membedakan apa pun.
+var APPROVAL_TAGS = { 1: 'LAB', 2: 'IM', 3: 'IG', 4: 'RG' }
+
+/** Umur antrean dalam jam; dipakai untuk label dan panjang garis umur. */
+function approvalAgeHours(createdAt) {
+    if (!createdAt) return 0
+    // "2026-12-08 07:00:00" -> Safari menolak format ini tanpa 'T'
+    var parsed = new Date(String(createdAt).replace(' ', 'T'))
+    if (isNaN(parsed)) return 0
+    return Math.max(0, (Date.now() - parsed.getTime()) / 36e5)
+}
+
+function approvalAgeLabel(hours) {
+    if (hours < 1) return 'baru'
+    if (hours < 24) return Math.floor(hours) + ' jam'
+    var days = Math.floor(hours / 24)
+    return days + ' hari'
+}
+
 function mappingApproval(response){
-    $('#apporval_container').empty()
-    var data =''
-    for(i = 0 ; i < response.length; i++){
-        data +=`
-                <li class="list-group-item mx-4 p-0">
-                    <div class="row px-4">
-                    <div class="px-2 col-10">
-                        <label style="font-size:10px !important;font-weight:bold">${escapeHtml(response[i].transaction_code)}</label>
-                        <p>${escapeHtml(response[i].remark)}</p>
-                        </div>
-                        <div class="px-2 col-2">
-                            <button class="btn btn-sm btn-info rounded" onclick="detail('${escapeHtml(response[i].transaction_code)}','${escapeHtml(response[i].inspection_type)}','${escapeHtml(response[i].type)}')" title ="Detail">
-                            <i class="fa-solid fa-eye"></i>
-                            </button>
-                        </div>
-                    </div>
-                </li>
-        `
+    var rows = ''
+    for (var i = 0; i < response.length; i++) {
+        var item = response[i]
+        var hours = approvalAgeHours(item.created_at)
+        var level = hours >= 72 ? 'late' : (hours >= 24 ? 'warn' : 'ok')
+        var fill = Math.min(100, Math.round((hours / 72) * 100))
+        var tag = APPROVAL_TAGS[parseInt(item.inspection_type)] || '—'
+
+        rows += '<li>' +
+            '<div class="qc-queue__row">' +
+                '<span class="qc-queue__tag">' + escapeHtml(tag) + '</span>' +
+                '<span class="qc-mono qc-queue__code" title="' + escapeHtml(item.transaction_code) + '">' + escapeHtml(item.transaction_code) + '</span>' +
+                '<span class="qc-mono qc-queue__age' + (level === 'ok' ? '' : ' qc-queue__age--' + level) + '">' + approvalAgeLabel(hours) + '</span>' +
+                '<button type="button" class="qc-queue__open" title="Buka transaksi" ' +
+                    'onclick="detail(\'' + escapeHtml(item.transaction_code) + '\',\'' + escapeHtml(item.inspection_type) + '\',\'' + escapeHtml(item.type) + '\')">' +
+                    '<i class="fa-solid fa-arrow-right"></i>' +
+                '</button>' +
+                '<span class="qc-queue__meter"><span class="' + (level === 'ok' ? '' : 'is-' + level) + '" style="width:' + fill + '%"></span></span>' +
+            '</div>' +
+        '</li>'
     }
-    $('#apporval_container').html(data)
+
+    $('#apporval_container').html(rows || '<li class="qc-empty">Tidak ada yang menunggu persetujuan Anda.</li>')
 }
 $('#btn_ig_approve').on('click', function(){
     var data ={

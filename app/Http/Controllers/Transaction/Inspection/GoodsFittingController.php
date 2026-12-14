@@ -321,47 +321,7 @@ class GoodsFittingController extends Controller
      */
     function exportInspectionGoodFitting($x)
     {
-        $detailCode = str_replace('_', '/', $x);
-        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detailCode)->first();
-        if (!$detail) {
-            abort(404, 'Inspection shift transaction not found');
-        }
-        if (!$this->canViewShift($detailCode)) {
-            abort(403, 'You are not allowed to access this transaction');
-        }
-
-        $headers = InspectionGood::with(['locationRelation'])->where('inspection_code', $detail->inspection_code)->first();
-        $rows = InspectionGoodsFitting::with(['valuesRelation', 'inspectorRelation', 'userRelation'])
-            ->where('inspection_detail', $detailCode)->orderBy('id')->get();
-        if ($rows->isEmpty()) {
-            abort(404, 'Tidak ada entry fitting pada shift ini');
-        }
-
-        $images = FittingAttachment::where('owner_type', 'entry')
-            ->whereIn('owner_key', $rows->pluck('inspection_sub_detail'))
-            ->get()
-            ->groupBy('owner_key');
-
-        $entries = $rows->map(function ($row) use ($images) {
-            return $this->entryPayload($row) + [
-                'images' => $images->get($row->inspection_sub_detail, collect())->map(function ($file) {
-                    return ['src' => 'data:' . $file->mime_type . ';base64,' . $file->content];
-                })->values()->all(),
-            ];
-        })->values();
-
-        $checkApproval = ApprovalHistory::where('transaction_code', $detailCode)->first();
-        $setApproval = ApprovalHistory::where('transaction_code', $detailCode)->get();
-        $approval = '';
-        if ($checkApproval !== null) {
-            $approvalHeader = ApprovalHeader::where([
-                'inspection_type' => 3, 'type' => 1,
-                'shift' => $detail->shift, 'location' => $headers->location_id,
-            ])->first();
-            if ($approvalHeader) {
-                $approval = ApprovalDetail::with(['userRelation'])->where('approval_code', $approvalHeader->approval_code)->get();
-            }
-        }
+        [$detailCode, $detail, $headers, $rows, $entries, $approval, $setApproval] = $this->shiftReportData($x);
 
         $firstInspector = optional($rows->first())->inspectorRelation;
 
@@ -403,7 +363,87 @@ class GoodsFittingController extends Controller
         ]);
     }
 
+    /**
+     * Lembar inspeksi fitting per shift (Excel) — padanan dari report PDF,
+     * dibangun cell-per-cell lewat NativeReportExport. Dipakai tombol "Excel"
+     * di modal report saat isi shift seluruhnya fitting.
+     */
+    function exportInspectionGoodFittingExcel($x)
+    {
+        [$detailCode, $detail, $headers, , $entries, $approval, $setApproval] = $this->shiftReportData($x);
+
+        $fileName = 'LIMS_Inspection_Fitting_' . str_replace('/', '_', $detailCode) . '_' . date('Ymd_Hi') . '.xlsx';
+
+        return \Maatwebsite\Excel\Facades\Excel::download(
+            new \App\Exports\Transaction\Inspection\InspectionGoodsFittingSheetExport(
+                $entries, $detail, $headers, $approval, $setApproval
+            ),
+            $fileName
+        );
+    }
+
     /* ---------- internal ---------- */
+
+    /**
+     * Satu pintu pengambilan data report per shift, dipakai bersama oleh
+     * endpoint PDF dan Excel: penjagaan akses, entry beserta nilainya,
+     * lampiran gambar, dan chain approval untuk baris tanda tangan.
+     *
+     * @return array{0:string,1:mixed,2:mixed,3:mixed,4:mixed,5:mixed,6:mixed}
+     */
+    private function shiftReportData($x): array
+    {
+        $detailCode = str_replace('_', '/', $x);
+        $detail = InspectionGoodsDetail::where('detail_inspection_code', $detailCode)->first();
+        if (!$detail) {
+            abort(404, 'Inspection shift transaction not found');
+        }
+        if (!$this->canViewShift($detailCode)) {
+            abort(403, 'You are not allowed to access this transaction');
+        }
+
+        $headers = InspectionGood::with(['locationRelation'])->where('inspection_code', $detail->inspection_code)->first();
+        $rows = InspectionGoodsFitting::with(['valuesRelation', 'inspectorRelation', 'userRelation'])
+            ->where('inspection_detail', $detailCode)->orderBy('id')->get();
+        if ($rows->isEmpty()) {
+            abort(404, 'Tidak ada entry fitting pada shift ini');
+        }
+
+        $images = FittingAttachment::where('owner_type', 'entry')
+            ->whereIn('owner_key', $rows->pluck('inspection_sub_detail'))
+            ->get()
+            ->groupBy('owner_key');
+
+        // PDF memakai 'src' (data URI), Excel memakai 'content' mentah karena
+        // Drawing butuh berkas nyata — keduanya dibawa sekaligus.
+        $entries = $rows->map(function ($row) use ($images) {
+            return $this->entryPayload($row) + [
+                'images' => $images->get($row->inspection_sub_detail, collect())->map(function ($file) {
+                    return [
+                        'src' => 'data:' . $file->mime_type . ';base64,' . $file->content,
+                        'file_name' => $file->file_name,
+                        'mime_type' => $file->mime_type,
+                        'content' => $file->content,
+                    ];
+                })->values()->all(),
+            ];
+        })->values();
+
+        $checkApproval = ApprovalHistory::where('transaction_code', $detailCode)->first();
+        $setApproval = ApprovalHistory::where('transaction_code', $detailCode)->get();
+        $approval = '';
+        if ($checkApproval !== null) {
+            $approvalHeader = ApprovalHeader::where([
+                'inspection_type' => 3, 'type' => 1,
+                'shift' => $detail->shift, 'location' => $headers->location_id,
+            ])->first();
+            if ($approvalHeader) {
+                $approval = ApprovalDetail::with(['userRelation'])->where('approval_code', $approvalHeader->approval_code)->get();
+            }
+        }
+
+        return [$detailCode, $detail, $headers, $rows, $entries, $approval, $setApproval];
+    }
 
     private function allowedMimes(): array
     {
