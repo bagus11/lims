@@ -1,50 +1,19 @@
 @if (!empty($charts['modules']))
-    @php
-        $totalTransaksi = array_sum(array_column($charts['modules'], 'value'));
-    @endphp
-    <style>
-        .qc-chart-box {
-            position: relative;
-            height: 280px;
-        }
-        .qc-chart-total {
-            font-size: 11px;
-            color: #64748b;
-        }
-        .qc-chart-total strong {
-            color: #0f172a;
-            font-size: 13px;
-        }
-    </style>
-
-    <div class="row">
-        <div class="col-xl-5 mb-4">
-            <div class="card qc-panel qc-mini-card h-100">
-                <div class="qc-mini-card__header">
-                    <div>
-                        <p class="qc-mini-card__title">Transaksi per Modul</p>
-                        <p class="qc-mini-card__subtitle">Komposisi jumlah transaksi pada modul yang bisa Anda akses.</p>
-                    </div>
-                    <span class="qc-chip">{{ $totalTransaksi }} total</span>
-                </div>
-                <div class="qc-chart-box">
-                    <canvas id="qcModuleChart"></canvas>
-                </div>
-            </div>
+    <div class="qc-panel mb-4">
+        <div class="qc-panel__head">
+            <p class="qc-panel__title">Transaksi per modul</p>
         </div>
+        <div class="qc-chart">
+            <canvas id="qcModuleChart"></canvas>
+        </div>
+    </div>
 
-        <div class="col-xl-7 mb-4">
-            <div class="card qc-panel qc-mini-card h-100">
-                <div class="qc-mini-card__header">
-                    <div>
-                        <p class="qc-mini-card__title">Tren Inspeksi 6 Bulan</p>
-                        <p class="qc-mini-card__subtitle">Total transaksi per bulan dari modul yang bisa Anda akses.</p>
-                    </div>
-                </div>
-                <div class="qc-chart-box">
-                    <canvas id="qcTrendChart"></canvas>
-                </div>
-            </div>
+    <div class="qc-panel">
+        <div class="qc-panel__head">
+            <p class="qc-panel__title">Tren 6 bulan</p>
+        </div>
+        <div class="qc-chart">
+            <canvas id="qcTrendChart"></canvas>
         </div>
     </div>
 
@@ -73,8 +42,12 @@
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
-                            cutoutPercentage: 62,
-                            legend: { display: true, position: 'bottom', labels: { usePointStyle: true, padding: 16 } },
+                            cutoutPercentage: 70,
+                            legend: {
+                                display: true,
+                                position: 'bottom',
+                                labels: { usePointStyle: true, padding: 14, boxWidth: 8, fontSize: 11, fontColor: '#5c6b73' }
+                            },
                             tooltips: {
                                 enabled: true,
                                 custom: null,
@@ -110,11 +83,13 @@
                                 borderColor: '#179bae',
                                 backgroundColor: 'rgba(23, 155, 174, 0.12)',
                                 borderWidth: 2,
-                                pointBackgroundColor: '#179bae',
-                                pointRadius: 4,
-                                pointHoverRadius: 6,
+                                pointBackgroundColor: '#ffffff',
+                                pointBorderColor: '#179bae',
+                                pointBorderWidth: 2,
+                                pointRadius: 3,
+                                pointHoverRadius: 5,
                                 fill: true,
-                                lineTension: 0.35
+                                lineTension: 0.3
                             }]
                         },
                         options: {
@@ -131,7 +106,14 @@
                                 }
                             },
                             scales: {
-                                yAxes: [{ ticks: { beginAtZero: true, precision: 0 } }]
+                                yAxes: [{
+                                    gridLines: { color: '#eef1f2', zeroLineColor: '#e3e8e9', drawBorder: false },
+                                    ticks: { beginAtZero: true, precision: 0, fontColor: '#5c6b73', fontSize: 11, padding: 8 }
+                                }],
+                                xAxes: [{
+                                    gridLines: { display: false, drawBorder: false },
+                                    ticks: { fontColor: '#5c6b73', fontSize: 11 }
+                                }]
                             },
                             plugins: {
                                 datalabels: { display: false }
