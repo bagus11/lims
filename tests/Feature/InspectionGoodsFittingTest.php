@@ -246,6 +246,80 @@ class InspectionGoodsFittingTest extends TestCase
             ->assertStatus(404);
     }
 
+    public function test_shift_excel_mirrors_the_pdf_sheet()
+    {
+        [$approvalHeader, $creator] = $this->fixtures();
+        $this->actingAs($creator);
+        [$fitting, $symbolD, $symbolL, $size] = $this->master($creator->id);
+
+        $code = $this->postJson(route('addInspectionGoodsHeader'), ['location_id' => $approvalHeader->location])
+            ->assertOk()->json('data.inspection_code');
+        $withFitting = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 1)->firstOrFail();
+        $withoutFitting = InspectionGoodsDetail::where('inspection_code', $code)->where('shift', 2)->firstOrFail();
+
+        $values = [];
+        foreach ([1, 2, 3] as $sample) {
+            // sample 2 pada D sengaja di luar spec 63 - 63.3
+            $values[] = ['symbol_id' => $symbolD->id, 'sample_no' => $sample, 'value' => $sample === 2 ? 70 : 63.1];
+            $values[] = ['symbol_id' => $symbolL->id, 'sample_no' => $sample, 'value' => 124 + $sample];
+        }
+
+        $this->postJson(route('addInspectionGoodsFitting'), [
+            'detail_inspection_code_id' => $withFitting->detail_inspection_code,
+            'fitting_id' => $fitting->id, 'size_id' => $size->id,
+            'qty' => '20', 'standard' => 'SNI', 'no_pp' => 'PP-1', 'customer' => 'PT Uji',
+            'inspector' => $creator->id, 'time' => '08:30', 'remark' => 'uji excel',
+            'values' => $values,
+        ])->assertOk();
+
+        $entry = InspectionGoodsFitting::where('inspection_detail', $withFitting->detail_inspection_code)->firstOrFail();
+        $this->post(route('uploadFittingAttachment'), [
+            'owner_type' => 'entry', 'owner_key' => $entry->inspection_sub_detail,
+            'kind' => 'drawing', 'attachment' => UploadedFile::fake()->image('gambar.png', 40, 40),
+        ])->assertOk();
+
+        $response = $this->get('exportInspectionGoodFittingExcel/' . str_replace('/', '_', $withFitting->detail_inspection_code))
+            ->assertOk();
+        $this->assertStringContainsString('.xlsx', $response->headers->get('content-disposition'));
+
+        $path = $response->baseResponse->getFile()->getPathname();
+        $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($path)->getActiveSheet();
+        $grid = $sheet->toArray(null, true, false, false);
+        $flat = collect($grid)->map(function ($row) { return implode('|', array_map('strval', $row)); })->implode("\n");
+
+        $this->assertStringContainsString('INSPECTION REPORT — FITTING', $flat);
+        $this->assertStringContainsString('FTG TEST — 63', $flat, 'judul blok = jenis + ukuran');
+        $this->assertStringContainsString('Standard : SNI', $flat);
+        $this->assertStringContainsString('Keterangan : uji excel', $flat);
+        $this->assertStringContainsString('D (mm)', $flat);
+        // simbol dengan spec tampil rentangnya, simbol tanpa spec tetap "-"
+        $this->assertStringContainsString('SPEC|63 - 63.3|-', $flat);
+        $this->assertStringContainsString('Factory Manager', $flat);
+
+        // sel di luar spec diberi latar merah muda; yang masuk spec tidak
+        $specRow = collect($grid)->search(function ($row) { return ($row[0] ?? null) === 'SPEC'; }) + 1;
+        $this->assertSame(
+            'FFF8D7DA',
+            $sheet->getStyle('B' . ($specRow + 2))->getFill()->getStartColor()->getARGB(),
+            'nilai 70 di luar spec harus ditandai'
+        );
+        $this->assertNotSame(
+            'FFF8D7DA',
+            $sheet->getStyle('B' . ($specRow + 1))->getFill()->getStartColor()->getARGB()
+        );
+        $this->assertNotSame(
+            'FFF8D7DA',
+            $sheet->getStyle('C' . ($specRow + 2))->getFill()->getStartColor()->getARGB(),
+            'simbol tanpa spec tidak boleh pernah ditandai'
+        );
+
+        $this->assertCount(1, $sheet->getDrawingCollection(), 'lampiran gambar ikut disisipkan');
+
+        // shift tanpa entry fitting: 404 ramah, bukan 500
+        $this->get('exportInspectionGoodFittingExcel/' . str_replace('/', '_', $withoutFitting->detail_inspection_code))
+            ->assertStatus(404);
+    }
+
     public function test_image_attachment_can_be_uploaded_listed_and_served()
     {
         [$approvalHeader, $creator] = $this->fixtures();
