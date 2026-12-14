@@ -19,29 +19,44 @@ function approvalAgeHours(createdAt) {
 function approvalAgeLabel(hours) {
     if (hours < 1) return 'baru'
     if (hours < 24) return Math.floor(hours) + ' jam'
-    var days = Math.floor(hours / 24)
-    return days + ' hari'
+    return Math.floor(hours / 24) + ' hari'
+}
+
+/**
+ * Ambang umur dipatok harian dan longgar. Antrean nyata di produksi berumur
+ * 7 s/d 121 hari: skala jam — atau ambang seminggu — membuat SEMUA baris
+ * merah sehingga warnanya tidak menunjuk apa pun. Peringkatnya sudah dibawa
+ * angka yang terurut; warna hanya menandai yang benar-benar mandek.
+ */
+function approvalAgeLevel(hours) {
+    var days = hours / 24
+    if (days >= 30) return 'late'
+    if (days >= 8) return 'warn'
+    return 'ok'
 }
 
 function mappingApproval(response){
+    // tunggakan: yang paling tua paling perlu dilihat, jadi ditaruh di atas
+    var items = (response || []).slice().sort(function (a, b) {
+        return approvalAgeHours(b.created_at) - approvalAgeHours(a.created_at)
+    })
+
     var rows = ''
-    for (var i = 0; i < response.length; i++) {
-        var item = response[i]
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i]
         var hours = approvalAgeHours(item.created_at)
-        var level = hours >= 72 ? 'late' : (hours >= 24 ? 'warn' : 'ok')
-        var fill = Math.min(100, Math.round((hours / 72) * 100))
+        var level = approvalAgeLevel(hours)
         var tag = APPROVAL_TAGS[parseInt(item.inspection_type)] || '—'
 
         rows += '<li>' +
-            '<div class="qc-queue__row">' +
-                '<span class="qc-queue__tag">' + escapeHtml(tag) + '</span>' +
-                '<span class="qc-mono qc-queue__code" title="' + escapeHtml(item.transaction_code) + '">' + escapeHtml(item.transaction_code) + '</span>' +
-                '<span class="qc-mono qc-queue__age' + (level === 'ok' ? '' : ' qc-queue__age--' + level) + '">' + approvalAgeLabel(hours) + '</span>' +
-                '<button type="button" class="qc-queue__open" title="Buka transaksi" ' +
+            '<div class="qc-row">' +
+                '<span class="qc-mono qc-row__age' + (level === 'ok' ? '' : ' qc-row__age--' + level) + '">' + approvalAgeLabel(hours) + '</span>' +
+                '<span class="qc-row__tag">' + escapeHtml(tag) + '</span>' +
+                '<span class="qc-mono qc-row__code" title="' + escapeHtml(item.transaction_code) + '">' + escapeHtml(item.transaction_code) + '</span>' +
+                '<button type="button" class="qc-row__open" title="Buka transaksi" ' +
                     'onclick="detail(\'' + escapeHtml(item.transaction_code) + '\',\'' + escapeHtml(item.inspection_type) + '\',\'' + escapeHtml(item.type) + '\')">' +
                     '<i class="fa-solid fa-arrow-right"></i>' +
                 '</button>' +
-                '<span class="qc-queue__meter"><span class="' + (level === 'ok' ? '' : 'is-' + level) + '" style="width:' + fill + '%"></span></span>' +
             '</div>' +
         '</li>'
     }
