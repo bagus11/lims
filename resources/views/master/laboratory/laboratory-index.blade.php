@@ -8,7 +8,7 @@
             border-radius: 12px 12px 0 0;
             color: #64748b;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             padding: .8rem 1rem;
         }
         .laboratory-tabs .nav-link.active {
@@ -70,7 +70,8 @@
             color: #32325d;
         }
         .laboratory-config-head small {
-            font-size: 10px;
+            font-size: 11px;
+            font-weight: 300;
         }
         /* the method list lives in a narrow column; let it wrap instead of
            growing its own horizontal scrollbar */
@@ -91,7 +92,7 @@
         }
         .laboratory-code {
             color: #0f766e;
-            font-weight: 800;
+            font-weight: 700;
         }
         @media (max-width: 767.98px) {
             .laboratory-config-toolbar { grid-template-columns: 1fr; }
@@ -216,11 +217,11 @@
                             <div class="row">
                                 <div class="col-lg-3 mb-3 mb-lg-0">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
-                                        <strong style="font-size:12px; color:#32325d">Configured Methods</strong>
+                                        <strong class="cardTitle">Configured Methods</strong>
                                         <span class="badge badge-light" id="configured_method_count">0</span>
                                     </div>
                                     <div class="table-responsive">
-                                        <table class="table table-sm" id="configured_method_table">
+                                        <table class="datatable-stepper" id="configured_method_table">
                                             <thead class="thead-light">
                                                 <tr>
                                                     <th>Method</th>
@@ -236,7 +237,7 @@
                                 <div class="col-lg-9">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <div>
-                                            <strong style="font-size:12px; color:#32325d" id="parameter_configuration_title">Parameter Configuration</strong>
+                                            <strong class="cardTitle" id="parameter_configuration_title">Parameter Configuration</strong>
                                             <p class="mb-0 text-muted" id="parameter_configuration_hint">Choose a configured method.</p>
                                         </div>
                                         <button type="button" id="btn_save_method_parameters" class="btn btn-sm btn-success" disabled>

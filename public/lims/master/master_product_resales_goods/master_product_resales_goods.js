@@ -212,40 +212,6 @@ function mappingTable(data) {
                 }
             },
             {
-                data: 'spesification',
-                className: 'text-center',
-                render: function (data, type, row) {
-                    if (!data || data == '' || (Array.isArray(data) && data.length == 0)) {
-                        return '<span class="text-muted">-</span>';
-                    }
-                    var html = '';
-                    try {
-                        var specList = (typeof data === 'string') ? JSON.parse(data) : data;
-                        if (Array.isArray(specList) && specList.length > 0) {
-                            if (typeof specList[0] === 'object') {
-                                for (var i = 0; i < specList.length; i++) {
-                                    var sp = specList[i];
-                                    var sym = (sp && sp.symbol) ? sp.symbol.toString() : '';
-                                    var std = formatSpecStandard(sp);
-                                    if (sym == '' && std == '') continue;
-                                    html += '<span class="badge badge-info badge-spec">' + escapeHtml(sym) + (std ? ': ' + escapeHtml(std) : '') + '</span>';
-                                }
-                            } else {
-                                for (var j = 0; j < specList.length; j++) {
-                                    var s = specList[j];
-                                    if (s && s.toString().trim() != '') {
-                                        html += '<span class="badge badge-info badge-spec">' + escapeHtml(s) + '</span>';
-                                    }
-                                }
-                            }
-                        }
-                    } catch (e) {
-                        html = '<span class="text-muted">-</span>';
-                    }
-                    return html == '' ? '<span class="text-muted">-</span>' : html;
-                }
-            },
-            {
                 data: 'created_at',
                 className: 'text-center',
                 render: function (data, type, row) {

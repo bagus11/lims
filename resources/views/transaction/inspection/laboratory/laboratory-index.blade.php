@@ -4,15 +4,6 @@
     @include('layouts.headers.cards')
 
     <style>
-        .laboratory-status {
-            display: inline-flex;
-            align-items: center;
-            gap: .35rem;
-            font-size: 10px;
-            font-weight: 700;
-            border-radius: 999px;
-            padding: .35rem .65rem;
-        }
         .laboratory-result-item {
             border: 1px solid #e2e8f0;
             border-radius: 14px;
@@ -41,13 +32,13 @@
         .laboratory-result-grid p,
         .laboratory-measurement-wrap p {
             color: #475569;
-            font-size: 10px !important;
-            font-weight: 700;
+            font-size: 11px !important;
+            font-weight: 300;
             margin-bottom: .35rem;
         }
         .laboratory-standard {
             color: #0f766e;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
             text-align: right;
         }
@@ -102,7 +93,7 @@
             padding-right: .25rem;
         }
         .laboratory-param-progress {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .04em;
@@ -117,7 +108,7 @@
             margin-bottom: .2rem;
             border: 1px solid transparent;
             border-radius: 10px;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             color: #334155;
             cursor: pointer;
