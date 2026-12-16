@@ -39,18 +39,45 @@
            warnanya sama dengan navbar, keduanya terbaca sebagai satu bidang. */
         .header.bg-success { display: none; }
         .qc-topstrip {
+            padding: calc(76px + .5rem) 1.5rem 1.1rem;
+            background: #179bae;
+            color: rgba(255, 255, 255, .82);
+        }
+        .qc-topstrip__head {
             display: flex;
             flex-wrap: wrap;
             align-items: baseline;
             justify-content: space-between;
-            gap: .5rem 1.5rem;
-            padding: calc(76px + .45rem) 1.5rem .95rem;
-            background: #179bae;
-            color: rgba(255, 255, 255, .82);
-            font-size: 11px;
-            letter-spacing: .04em;
+            gap: .25rem 1.5rem;
         }
-        .qc-topstrip b { font-weight: 700; color: #fff; }
+        .qc-topstrip__title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .qc-topstrip__meta { font-size: 11px; letter-spacing: .04em; }
+        .qc-topstrip__meta b { font-weight: 700; color: #fff; }
+        /* Angka tinggal di dalam pita, bukan jadi tiga kotak putih sendiri —
+           pitanya jadi terpakai, dan badan halaman tetap untuk antrean+chart. */
+        .qc-figures {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            margin-top: .9rem;
+            padding-top: .85rem;
+            border-top: 1px solid rgba(255, 255, 255, .22);
+        }
+        .qc-figures__label {
+            margin: 0 0 .15rem;
+            font-size: 10px !important;
+            font-weight: 300;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .78);
+        }
+        .qc-figures__value { font-size: 20px; font-weight: 700; color: #fff; line-height: 1; }
 
         .qc-dash { margin-top: 1.1rem; padding-bottom: 1rem; }
 
@@ -187,8 +214,27 @@
     </style>
 
     <div class="qc-topstrip">
-        <span class="qc-mono">{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}</span>
-        <span class="qc-mono"><b>{{ auth()->user()->name }}</b> · {{ auth()->user()->getRoleNames()->implode(' · ') ?: 'Tanpa role' }}</span>
+        <div class="qc-topstrip__head">
+            <h1 class="qc-topstrip__title">Dashboard</h1>
+            <span class="qc-mono qc-topstrip__meta">
+                {{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }} ·
+                <b>{{ auth()->user()->name }}</b> · {{ auth()->user()->getRoleNames()->implode(' · ') ?: 'Tanpa role' }}
+            </span>
+        </div>
+        <div class="qc-figures">
+            <div>
+                <p class="qc-figures__label">Perlu persetujuan</p>
+                <span class="qc-mono qc-figures__value">{{ $summary['pending'] ?? 0 }}</span>
+            </div>
+            <div>
+                <p class="qc-figures__label">Transaksi bulan ini</p>
+                <span class="qc-mono qc-figures__value">{{ $summary['month'] ?? 0 }}</span>
+            </div>
+            <div>
+                <p class="qc-figures__label">Total tercatat</p>
+                <span class="qc-mono qc-figures__value">{{ $summary['total'] ?? 0 }}</span>
+            </div>
+        </div>
     </div>
 
     <div class="container-fluid qc-dash">

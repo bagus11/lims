@@ -1,13 +1,18 @@
-@if (!empty($charts['modules']))
-    @php
-        $modules = $charts['modules'];
-        $totalTransaksi = array_sum(array_column($modules, 'value'));
-    @endphp
+@php
+    $modules = $charts['modules'] ?? [];
+    $totalTransaksi = array_sum(array_column($modules, 'value'));
+    $adaTren = array_sum($charts['trend']['data'] ?? []) > 0;
+@endphp
 
-    <div class="qc-panel mb-4">
-        <div class="qc-panel__head">
-            <p class="qc-panel__title">Transaksi per modul</p>
-        </div>
+{{-- Panel SELALU dirender. Sebelumnya seluruh bagian ini dibungkus
+     @if(!empty($modules)) sehingga pada sistem yang belum berisi transaksi
+     kedua chart lenyap tanpa jejak dan dashboard tinggal satu kartu kecil di
+     pojok — halaman terlihat rusak, bukan kosong. --}}
+<div class="qc-panel mb-4">
+    <div class="qc-panel__head">
+        <p class="qc-panel__title">Transaksi per modul</p>
+    </div>
+    @if ($modules)
         <div class="qc-donut">
             <canvas id="qcModuleChart"></canvas>
             {{-- lubang donat dipakai untuk totalnya, jadi tidak perlu kartu angka sendiri --}}
@@ -23,17 +28,26 @@
                 </div>
             @endforeach
         </div>
-    </div>
+    @else
+        <div class="qc-empty">Belum ada transaksi yang tercatat.</div>
+    @endif
+</div>
 
-    <div class="qc-panel">
-        <div class="qc-panel__head">
-            <p class="qc-panel__title">Tren 6 bulan</p>
-            <span class="qc-mono qc-count">{{ $summary['month'] ?? 0 }}</span>
-        </div>
+<div class="qc-panel">
+    <div class="qc-panel__head">
+        <p class="qc-panel__title">Tren 6 bulan</p>
+        <span class="qc-mono qc-count">{{ $summary['month'] ?? 0 }}</span>
+    </div>
+    @if ($adaTren)
         <div class="qc-trend">
             <canvas id="qcTrendChart"></canvas>
         </div>
-    </div>
+    @else
+        <div class="qc-empty">Belum ada transaksi dalam 6 bulan terakhir.</div>
+    @endif
+</div>
+
+@if ($modules || $adaTren)
 
     @push('js')
         <script>
