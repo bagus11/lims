@@ -84,6 +84,9 @@ Route::group(['middleware' => 'auth'], function () {
 	// Master
 			Route::get('/master_product', 'App\Http\Controllers\Master\MasterProductController@index')->name('master_product');
 			Route::get('/getMasterProduct', 'App\Http\Controllers\Master\MasterProductController@getMasterProduct')->name('getMasterProduct');
+			Route::get('/getActiveMasterProduct', 'App\Http\Controllers\Master\MasterProductController@getActiveMasterProduct')->name('getActiveMasterProduct');
+			Route::post('/updateStatusMasterProduct', 'App\Http\Controllers\Master\MasterProductController@updateStatusMasterProduct')->name('updateStatusMasterProduct');
+			Route::post('/deleteMasterProduct', 'App\Http\Controllers\Master\MasterProductController@deleteMasterProduct')->name('deleteMasterProduct');
 			Route::post('/uploadMasterProduct', 'App\Http\Controllers\Master\MasterProductController@uploadMasterProduct')->name('uploadMasterProduct');
 			Route::get('/downloadFormatMasterProduct', 'App\Http\Controllers\Master\MasterProductController@downloadFormatMasterProduct')->name('downloadFormatMasterProduct');
 			Route::get('/downloadFormatCsvMasterProduct', 'App\Http\Controllers\Master\MasterProductController@downloadFormatCsvMasterProduct')->name('downloadFormatCsvMasterProduct');

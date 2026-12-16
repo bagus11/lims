@@ -11,6 +11,7 @@ use App\Models\Master\MasterProduct;
 use App\Exports\MasterProductFormatExport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 class MasterProductController extends Controller
 {
@@ -31,6 +32,128 @@ class MasterProductController extends Controller
         return response()->json([
             'data'=>$data,
         ]);
+    }
+
+    /**
+     * Daftar produk untuk dropdown transaksi — hanya yang aktif. Halaman master
+     * tetap memakai getMasterProduct() supaya produk nonaktif masih terlihat
+     * dan bisa diaktifkan lagi. Pola sama dengan getActiveMaterial/Machine.
+     */
+    function getActiveMasterProduct() {
+        return response()->json([
+            'data' => MasterProduct::where('status', 1)->get(),
+        ]);
+    }
+
+    /**
+     * Aktif/nonaktifkan produk. Dipakai untuk memensiunkan produk yang tidak
+     * diproduksi lagi tanpa menghapus barisnya — transaksi lama tetap bisa
+     * menampilkan nama produknya.
+     */
+    function updateStatusMasterProduct(Request $request) {
+        if (!auth()->user()->canManageModule('view-master_product')) {
+            abort(403, 'You are not allowed to manage this master data');
+        }
+
+        $request->validate([
+            'id' => 'required|integer',
+            'status' => 'required|in:0,1',
+        ]);
+
+        $product = MasterProduct::findOrFail($request->id);
+        $status = (int) $request->status;
+
+        DB::transaction(function () use ($product, $status) {
+            $product->update(['status' => $status, 'updated_at' => date('Y-m-d H:i:s')]);
+            LogMasterProduct::create($this->logSnapshot($product, $status));
+        });
+
+        return ResponseFormatter::success(
+            ['id' => $product->id, 'status' => $status],
+            $status === 1 ? 'Product successfully activated' : 'Product successfully deactivated'
+        );
+    }
+
+    /**
+     * Hapus permanen — hanya Admin & Super Admin, dan hanya bila produknya
+     * belum pernah dipakai di mana pun. Dua FK (laboratory_headers,
+     * laboratory_product_methods) bersifat RESTRICT sehingga MySQL akan
+     * menolak dengan 500; tabel Goods/Material/Resales malah TIDAK punya FK
+     * sama sekali sehingga penghapusan akan membuat barisnya yatim tanpa
+     * peringatan. Keduanya dicegah di sini.
+     */
+    function deleteMasterProduct(Request $request) {
+        if (!auth()->user()->isAdministrator()) {
+            abort(403, 'Hanya Admin & Super Admin yang boleh menghapus produk');
+        }
+
+        $request->validate(['id' => 'required|integer']);
+        $product = MasterProduct::findOrFail($request->id);
+
+        $used = $this->productUsage($product->id);
+        if ($used) {
+            throw ValidationException::withMessages([
+                'id' => ['Produk ini masih dipakai: ' . implode(', ', $used)
+                    . '. Nonaktifkan saja supaya hilang dari pilihan transaksi tanpa merusak data lama.'],
+            ]);
+        }
+
+        DB::transaction(function () use ($product) {
+            $product->delete();
+        });
+
+        return ResponseFormatter::success(
+            ['id' => $product->id, 'marking' => $product->marking],
+            'Product successfully deleted'
+        );
+    }
+
+    /** Daftar pemakaian produk, dipakai untuk menolak penghapusan. */
+    private function productUsage($productId): array
+    {
+        $tables = [
+            'laboratory_headers' => 'transaksi Lab',
+            'laboratory_product_methods' => 'konfigurasi Master Lab',
+            'inspection_goods_sub_details' => 'inspeksi Goods',
+            'inspection_sub_detail_logs' => 'riwayat inspeksi Goods',
+            'inspection_goods_bets' => 'inspeksi Bell End / TS End',
+            'inspection_goods_bets_logs' => 'riwayat Bell End / TS End',
+            'inspection_materials' => 'inspeksi Material',
+            'resales_good_models' => 'inspeksi Resales Goods',
+        ];
+
+        $used = [];
+        foreach ($tables as $table => $label) {
+            $count = DB::table($table)->where('product_id', $productId)->count();
+            if ($count > 0) {
+                $used[] = $label . ' (' . $count . ')';
+            }
+        }
+
+        return $used;
+    }
+
+    /**
+     * Baris log mencerminkan nilai produk saat ini; tabel log tidak punya kolom
+     * aksi, jadi perubahan status terbaca dari kolom status pada snapshot.
+     */
+    private function logSnapshot(MasterProduct $product, int $status): array
+    {
+        $snapshot = [
+            'seri', 'join', 'ukuran', 'marking', 'berat_pcs', 'berat', 'kode_ts', 'kode_be',
+            'marking_2', 'formula', 'min_od', 'toleransi_od', 'marking_od', 'max_od', 'avg_od',
+            'min_wt', 'toleransi_wt', 'marking_wt', 'max_wt', 'avg_wt',
+        ];
+
+        $post = [];
+        foreach (array_merge($snapshot, $this->betsColumns) as $column) {
+            $post[$column] = $product->{$column};
+        }
+        $post['status'] = $status;
+        $post['user_id'] = auth()->user()->id;
+        $post['created_at'] = date('Y-m-d H:i:s');
+
+        return $post;
     }
     function uploadMasterProduct(Request $request) {
         // try{

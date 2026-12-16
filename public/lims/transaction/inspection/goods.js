@@ -719,7 +719,11 @@ function uploadFittingEntryAttachment(subDetailCode, done) {
 
         var inspection = $(this).data('inspection')
         $('#detail_inspection_code_id').val(inspection)
-        getCallbackNoSwal('getMasterProduct',null, function(response){
+        // form TAMBAH hanya memuat produk aktif supaya produk yang sudah
+        // dipensiunkan tidak bisa dipakai lagi. Form UBAH di bawah sengaja
+        // tetap memuat semuanya, kalau tidak entry lama yang produknya sudah
+        // dinonaktifkan akan kehilangan pilihannya saat disunting.
+        getCallbackNoSwal('getActiveMasterProduct',null, function(response){
             var data = ''
             var response= response.data
             $('#select_product').empty()

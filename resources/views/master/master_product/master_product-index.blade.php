@@ -50,6 +50,8 @@
                 </div>
             </div>
             <div class="card-body p-0">
+                {{-- hapus permanen hanya untuk Admin & Super Admin; server memeriksa ulang --}}
+                <input type="hidden" id="master_product_can_delete" value="{{ auth()->user()->isAdministrator() ? 1 : 0 }}">
                 <div class="table-container">
                     <table class="datatable-stepper" id="master_product_table">
                         <thead class="thead-light">
@@ -64,6 +66,7 @@
                                 <th rowspan="2" scope="col" class="sort" style="text-align: center">Formula</th>
                                 <th colspan="5" scope="col" class="sort" style="text-align: center">OD Standart</th>
                                 <th colspan="5" scope="col" class="sort" style="text-align: center">WT Standart</th>
+                                <th rowspan="2" scope="col" class="sort" style="text-align: center">Status</th>
                                 <th rowspan="2" scope="col" class="sort" style="text-align: center">Action</th>
                             </tr>
                             <tr style="border-top: solid white 1px !important">

@@ -76,18 +76,26 @@ class MasterProductBetsColumnsTest extends TestCase
             'min_wt' => '0', 'toleransi_wt' => '0', 'marking_wt' => '', 'avg_wt' => '0', 'max_wt' => '0',
         ];
 
-        $recreated = (new \App\Imports\Master\UploadMasterProduct)->model($oldFormatRow);
-        $recreated->save();
+        // Baris yang sudah ada diperbarui DI TEMPAT, jadi model() balas null —
+        // dulu barisnya dihapus lalu dibuat ulang sehingga id produk berganti
+        // dan transaksi yang menunjuknya ikut putus.
+        $originalId = $product->id;
+        $this->assertNull(
+            (new \App\Imports\Master\UploadMasterProduct)->model($oldFormatRow),
+            'produk yang sudah ada tidak boleh disisipkan sebagai baris baru'
+        );
 
-        $this->assertSame('63.3', MasterProduct::where('marking', 'TEST-BETS-REIMPORT')->first()->max_be_d);
+        $after = MasterProduct::where('marking', 'TEST-BETS-REIMPORT')->get();
+        $this->assertCount(1, $after);
+        $this->assertSame($originalId, $after->first()->id, 'id produk harus tetap');
+        $this->assertSame('63.3', $after->first()->max_be_d);
 
         // Kasus kedua: heading min_be_d ADA di file tapi selnya dikosongkan
         // user secara eksplisit -> harus jadi null, bukan dipertahankan.
         $explicitEmptyRow = $oldFormatRow;
         $explicitEmptyRow['min_be_d'] = '';
 
-        $recreated2 = (new \App\Imports\Master\UploadMasterProduct)->model($explicitEmptyRow);
-        $recreated2->save();
+        (new \App\Imports\Master\UploadMasterProduct)->model($explicitEmptyRow);
 
         $this->assertNull(MasterProduct::where('marking', 'TEST-BETS-REIMPORT')->first()->min_be_d);
     }
