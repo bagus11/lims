@@ -102,6 +102,47 @@ $('#btn_update_product').on('click', function(){
         })
     })
 })
+function canDeleteProduct(){
+    return $('#master_product_can_delete').val() === '1'
+}
+function statusProductBadge(status){
+    return parseInt(status) === 1
+        ? '<span class="badge badge-success">Aktif</span>'
+        : '<span class="badge badge-secondary">Nonaktif</span>'
+}
+function statusProductButton(product){
+    var active = parseInt(product.status) === 1
+    // produk yang dipensiunkan hilang dari dropdown transaksi tapi tetap
+    // terbaca di transaksi lama — itu sebabnya ini dipisah dari tombol hapus
+    return '<button class="btn btn-sm ' + (active ? 'btn-outline-secondary' : 'btn-outline-success') +
+        ' toggle-status-product" data-id="' + product.id + '" data-status="' + (active ? 0 : 1) +
+        '" title="' + (active ? 'Nonaktifkan' : 'Aktifkan') + '">' +
+        '<i class="fa-solid ' + (active ? 'fa-ban' : 'fa-check') + '"></i></button>'
+}
+
+$(document).on('click', '.toggle-status-product', function(){
+    var id = $(this).data('id')
+    var status = $(this).data('status')
+    postCallback('updateStatusMasterProduct', { id: id, status: status }, function(response){
+        swal.close()
+        toastr['success'](response.meta.message)
+        getCallbackNoSwal('getMasterProduct', null, function(result){ mappingTable(result.data) })
+    })
+})
+
+$(document).on('click', '.delete-product', function(){
+    var id = $(this).data('id')
+    var marking = $(this).data('marking')
+    if (!confirm('Hapus permanen produk "' + marking + '"? Produk yang pernah dipakai transaksi tidak bisa dihapus — nonaktifkan saja.')) {
+        return
+    }
+    postCallback('deleteMasterProduct', { id: id }, function(response){
+        swal.close()
+        toastr['success'](response.meta.message)
+        getCallbackNoSwal('getMasterProduct', null, function(result){ mappingTable(result.data) })
+    })
+})
+
 function mappingTable(response){
     var data = '';
 
@@ -130,10 +171,13 @@ function mappingTable(response){
                 <td style="text-align:center">${response[i].marking_wt}</td>
                 <td style="text-align:center">${response[i].avg_wt}</td>
                 <td style="text-align:center">${response[i].max_wt}</td>
-                <td>
-                    <button class="btn btn-sm btn-warning edit" data-id="${response[i].id}" data-toggle="modal" data-target="#editMasterProduct">
+                <td style="text-align:center">${statusProductBadge(response[i].status)}</td>
+                <td style="white-space:nowrap">
+                    <button class="btn btn-sm btn-warning edit" data-id="${response[i].id}" data-toggle="modal" data-target="#editMasterProduct" title="Ubah">
                         <i class="fas fa-edit"></i>
                     </button>
+                    ${statusProductButton(response[i])}
+                    ${canDeleteProduct() ? `<button class="btn btn-sm btn-outline-danger delete-product" data-id="${response[i].id}" data-marking="${escapeHtml(response[i].marking || '')}" title="Hapus permanen"><i class="fa-solid fa-trash"></i></button>` : ''}
                 </td>
             </tr>
         `;

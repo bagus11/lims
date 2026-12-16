@@ -67,9 +67,6 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             $extra[$col] = ($row[$col] ?? '') === '' ? null : $row[$col];
         }
 
-        if ($existingProduct) {
-            $existingProduct->delete();
-        }
         $insert = LogMasterProduct::insert([[
             'seri' => $seri,
             'join' => $join,
@@ -92,11 +89,11 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'avg_wt' => $avg_wt,
             'max_wt' => $max_wt,
         ] + $extra + [
+            'status' => $existingProduct->status ?? 1,
             'user_id' => auth()->user()->id,
             'created_at'=>date('Y-m-d H:i:s')
         ]]);
-        // Create new product record
-        return new MasterProduct([
+        $attributes = [
             'seri' => $seri,
             'join' => $join,
             'ukuran' => $ukuran,
@@ -117,7 +114,22 @@ class UploadMasterProduct implements ToModel, WithHeadingRow, WithCalculatedForm
             'marking_wt' => $marking_wt,
             'avg_wt' => $avg_wt,
             'max_wt' => $max_wt,
-        ] + $extra + [
+        ] + $extra;
+
+        // Baris yang sudah ada DIPERBARUI di tempat. Dulu barisnya dihapus lalu
+        // dibuat ulang, sehingga id produk berganti tiap unggah ulang — itu
+        // memutus seluruh transaksi yang menunjuknya, dan pada tabel lab yang
+        // ber-FK RESTRICT penghapusannya langsung gagal (500). Status juga
+        // sengaja tidak disentuh supaya produk yang sudah dipensiunkan tidak
+        // hidup lagi hanya karena ikut terbawa di berkas unggahan.
+        if ($existingProduct) {
+            $existingProduct->update($attributes + ['updated_at' => date('Y-m-d H:i:s')]);
+
+            return null;
+        }
+
+        return new MasterProduct($attributes + [
+            'status' => 1,
             'user_id' => auth()->user()->id,
             'created_at'=>date('Y-m-d H:i:s')
         ]);
