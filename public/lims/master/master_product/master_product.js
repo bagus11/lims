@@ -107,8 +107,8 @@ function canDeleteProduct(){
 }
 function statusProductBadge(status){
     return parseInt(status) === 1
-        ? '<span class="badge badge-success">Aktif</span>'
-        : '<span class="badge badge-secondary">Nonaktif</span>'
+        ? '<span class="lims-status badge badge-success">Aktif</span>'
+        : '<span class="lims-status badge badge-secondary">Nonaktif</span>'
 }
 function statusProductButton(product){
     var active = parseInt(product.status) === 1

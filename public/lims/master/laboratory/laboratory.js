@@ -394,7 +394,7 @@ function productFieldOptions() {
 }
 
 function statusLaboratoryBadge(status) {
-    return parseInt(status) === 1 ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-secondary">Inactive</span>'
+    return parseInt(status) === 1 ? '<span class="lims-status badge badge-success">Active</span>' : '<span class="lims-status badge badge-secondary">Inactive</span>'
 }
 
 function laboratoryNullableValue(value) {

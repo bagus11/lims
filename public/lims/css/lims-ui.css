@@ -23,6 +23,13 @@
     background-color: #e9ecef;
     color: #5a6474;
 }
+/* badge aktif/nonaktif di halaman master: varian lunak Argon terlalu samar,
+   tulisannya nyaris hilang di latar putih tabel */
+.lims-status.badge-success,
+.laboratory-status.badge-success {
+    background-color: #d6f0e0;
+    color: #1b6b43;
+}
 
 /* ---- Tombol ikon di dalam tabel: geometri seragam ---- */
 table td .btn-sm {

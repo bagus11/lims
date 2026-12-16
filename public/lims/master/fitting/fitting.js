@@ -341,8 +341,8 @@ $(document).on('click', '.btn-delete-fitting', function () {
 
 function statusFittingBadge(status) {
     return parseInt(status) === 1
-        ? '<span class="badge badge-success">Aktif</span>'
-        : '<span class="badge badge-secondary">Nonaktif</span>'
+        ? '<span class="lims-status badge badge-success">Aktif</span>'
+        : '<span class="lims-status badge badge-secondary">Nonaktif</span>'
 }
 
 function loadFittingLogs(fittingId) {
